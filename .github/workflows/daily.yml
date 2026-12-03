@@ -53,6 +53,7 @@ jobs:
         run: |
           git config user.name "leader-bot"
           git config user.email "leader-bot@users.noreply.github.com"
-          git add docs/data/days.json
+          git add docs/data/days.json docs/data/leaders.csv
           git diff --cached --quiet || git commit -m "달력 갱신 $(date -u +%Y-%m-%d)"
+          git pull --rebase origin main
           git push

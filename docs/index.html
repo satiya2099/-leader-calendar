@@ -96,6 +96,7 @@
 
 <div class="card"><div class="stats" id="stats"></div></div>
 <div class="card" id="detail"></div>
+<div class="card" id="history"></div>
 <div class="card" id="forecast"></div>
 <div class="card" id="weekday"></div>
 
@@ -132,7 +133,7 @@ async function load() {
 }
 
 function render() {
-  renderCalendar(); renderStats(); renderDetail(); renderForecast(); renderWeekday();
+  renderCalendar(); renderStats(); renderDetail(); renderHistory(); renderForecast(); renderWeekday();
 }
 
 function renderCalendar() {
@@ -205,6 +206,30 @@ function renderDetail() {
         <div class="sub">장전 +${L.pre_gain}% (등록가 $${L.reg_price}, 전일 $${L.prev_close}) · 종가 ${L.close_gain >= 0 ? "+" : ""}${L.close_gain}%<br>
           장전 거래량 ${fmtNum(L.pre_volume)}주 · 거래대금 $${fmtNum(L.pre_dollar)} · 평소 대비 ${L.rvol ?? "-"}배 · 발행주식 ${fmtNum(L.shares)}</div>
       </div>`).join("");
+}
+
+function renderHistory() {
+  const el = document.getElementById("history");
+  const ds = monthDays().filter(d => d.status === "ok").slice().reverse();
+  const title = `${view.getMonth() + 1}월 대장주 기록`;
+  if (!ds.length) { el.innerHTML = `<h2>${title}</h2><div class="sub">이 달에 기록된 대장주가 없어요.</div>`; return; }
+  const all = ds.flatMap(d => d.leaders);
+  const avg = (all.reduce((a, L) => a + L.max_gain, 0) / all.length).toFixed(1);
+  const top = all.reduce((a, L) => L.max_gain > a.max_gain ? L : a, all[0]);
+  const topDay = ds.find(d => d.leaders.includes(top));
+  const rows = ds.map(d => {
+    const dt = new Date(d.date + "T12:00:00");
+    return d.leaders.map((L, i) => `<tr${i === 0 ? ' style="border-top:2px solid var(--line)"' : ""}>
+      <td>${i === 0 ? `${dt.getMonth() + 1}/${dt.getDate()}` : ""}</td><td>${i + 1}</td>
+      <td style="font-weight:700">${L.ticker}</td><td>+${L.pre_gain}%</td>
+      <td style="font-weight:800;color:${L.max_gain >= 100 ? "var(--good)" : "inherit"}">+${L.max_gain}%</td>
+      <td><span class="pill ${L.verdict}">${VERDICT[L.verdict]}</span></td></tr>`).join("");
+  }).join("");
+  el.innerHTML = `<h2>${title}</h2>
+    <div class="sub" style="margin:0 0 8px">대장주 ${all.length}개 · 평균 최고 상승률 <b>+${avg}%</b> ·
+      최고 기록 <b>${top.ticker} +${top.max_gain}%</b> (${topDay.date.slice(5).replace("-", "/")})</div>
+    <table><tr><th>날짜</th><th>순위</th><th>종목</th><th>장전</th><th>최고<br>상승률</th><th>판정</th></tr>${rows}</table>
+    <div class="sub" style="margin-top:8px"><a href="data/leaders.csv" download style="color:inherit">전체 기록 내려받기 (엑셀용 CSV)</a></div>`;
 }
 
 function verdictOf(d) { return d.status === "ok" ? d.verdict : d.status === "no_leader" ? "bad" : null; }

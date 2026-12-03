@@ -411,6 +411,24 @@ def main():
     days["updated"] = datetime.now(ET).isoformat(timespec="minutes")
     save_json(DATA_FILE, days)
 
+    # 대장주 전체 기록 (엑셀·구글시트에서 열 수 있는 CSV)
+    import csv
+    csv_path = DATA_FILE.parent / "leaders.csv"
+    with open(csv_path, "w", newline="", encoding="utf-8-sig") as f:
+        w = csv.writer(f)
+        w.writerow(["날짜", "순위", "종목", "회사명", "전일종가", "등록가(09:29)", "장전상승률%",
+                    "최고상승률%", "종가상승률%", "3위안유지(분)", "먹을포인트(회)",
+                    "장전거래량", "장전거래대금$", "평소대비배수", "발행주식수", "합격수", "판정", "그날판정"])
+        names = {"good": "좋음", "normal": "보통", "bad": "나쁨"}
+        for day in days["days"]:
+            if day.get("status") != "ok":
+                continue
+            for i, L in enumerate(day["leaders"], 1):
+                w.writerow([day["date"], i, L["ticker"], L["name"], L["prev_close"], L["reg_price"],
+                            L["pre_gain"], L["max_gain"], L["close_gain"], L["hold_min"], L["points"],
+                            L["pre_volume"], L["pre_dollar"], L["rvol"], L["shares"], L["passes"],
+                            names[L["verdict"]], names[day["verdict"]]])
+
 
 if __name__ == "__main__":
     main()
