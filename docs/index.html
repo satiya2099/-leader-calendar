@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="대장주 달력">
+<title>대장주 달력</title>
+<style>
+  :root {
+    --bg: #f6f5f1; --card: #ffffff; --ink: #1d1d1b; --muted: #77756e; --line: #e4e2db;
+    --good: #2f9e5b; --good-bg: #e3f4ea; --normal: #c98a12; --normal-bg: #fbf0d9;
+    --bad: #d2463c; --bad-bg: #fbe4e1; --none: #9a978f; --none-bg: #eeede8;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #151514; --card: #1f1f1d; --ink: #f0efe9; --muted: #a09d95; --line: #33322f;
+      --good-bg: #1d3727; --normal-bg: #3a2f17; --bad-bg: #3d1f1c; --none-bg: #2a2a27;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", sans-serif;
+    padding: env(safe-area-inset-top) 14px 40px; }
+  header { display: flex; align-items: center; justify-content: space-between; padding: 18px 2px 10px; }
+  h1 { font-size: 20px; margin: 0; letter-spacing: -0.3px; }
+  .updated { font-size: 12px; color: var(--muted); }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 14px; margin-bottom: 12px; }
+  .nav { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+  .nav button { background: none; border: 1px solid var(--line); color: var(--ink); border-radius: 10px;
+    width: 40px; height: 36px; font-size: 18px; }
+  .nav .month { font-size: 17px; font-weight: 700; }
+  .grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; }
+  .wd { text-align: center; font-size: 12px; color: var(--muted); padding-bottom: 2px; }
+  .wd.sun { color: var(--bad); } .wd.sat { color: #3b6fd8; }
+  .day { aspect-ratio: 1 / 1.08; border-radius: 10px; padding: 5px 4px; font-size: 12px;
+    display: flex; flex-direction: column; justify-content: space-between; border: 1.5px solid transparent; }
+  .day .n { font-weight: 600; }
+  .day .tag { font-size: 10.5px; font-weight: 700; text-align: center; white-space: nowrap; overflow: hidden; }
+  .day.good { background: var(--good-bg); color: var(--good); }
+  .day.normal { background: var(--normal-bg); color: var(--normal); }
+  .day.bad { background: var(--bad-bg); color: var(--bad); }
+  .day.no_leader { background: var(--none-bg); color: var(--none); }
+  .day.empty { color: var(--muted); opacity: .45; }
+  .day.today { border-color: var(--ink); }
+  .day.sel { outline: 2px solid var(--ink); outline-offset: 1px; }
+  .legend { display: flex; gap: 12px; flex-wrap: wrap; font-size: 12px; color: var(--muted); margin-top: 10px; }
+  .dot { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 4px; vertical-align: -1px; }
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; text-align: center; }
+  .stats b { display: block; font-size: 20px; }
+  .stats span { font-size: 11.5px; color: var(--muted); }
+  h2 { font-size: 15px; margin: 0 0 10px; }
+  .leader { border-top: 1px solid var(--line); padding: 10px 0 4px; }
+  .leader:first-of-type { border-top: none; padding-top: 0; }
+  .lt { display: flex; justify-content: space-between; align-items: baseline; }
+  .lt .tk { font-size: 17px; font-weight: 800; }
+  .lt .nm { font-size: 12px; color: var(--muted); margin-left: 6px; }
+  .pill { font-size: 11.5px; font-weight: 700; padding: 3px 8px; border-radius: 999px; }
+  .pill.good { background: var(--good-bg); color: var(--good); }
+  .pill.normal { background: var(--normal-bg); color: var(--normal); }
+  .pill.bad { background: var(--bad-bg); color: var(--bad); }
+  .metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 8px; }
+  .m { background: var(--bg); border-radius: 10px; padding: 7px 8px; }
+  .m small { display: block; font-size: 11px; color: var(--muted); }
+  .m b { font-size: 15px; }
+  .m.ok b::after { content: " ✓"; color: var(--good); }
+  .sub { font-size: 12px; color: var(--muted); margin-top: 6px; line-height: 1.5; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  td, th { padding: 6px 4px; text-align: center; border-bottom: 1px solid var(--line); }
+  th { font-weight: 600; color: var(--muted); font-size: 12px; }
+  .forecast { font-size: 14px; line-height: 1.6; }
+  .forecast .big { font-size: 22px; font-weight: 800; }
+  .note { font-size: 11.5px; color: var(--muted); line-height: 1.5; }
+</style>
+</head>
+<body>
+<header>
+  <h1>🇺🇸 대장주 달력</h1>
+  <div class="updated" id="updated"></div>
+</header>
+
+<div class="card">
+  <div class="nav">
+    <button id="prev" aria-label="이전 달">‹</button>
+    <div class="month" id="month"></div>
+    <button id="next" aria-label="다음 달">›</button>
+  </div>
+  <div class="grid" id="grid"></div>
+  <div class="legend">
+    <span><i class="dot" style="background:var(--good)"></i>좋음</span>
+    <span><i class="dot" style="background:var(--normal)"></i>보통</span>
+    <span><i class="dot" style="background:var(--bad)"></i>나쁨</span>
+    <span><i class="dot" style="background:var(--none)"></i>대장 없음</span>
+  </div>
+</div>
+
+<div class="card"><div class="stats" id="stats"></div></div>
+<div class="card" id="detail"></div>
+<div class="card" id="forecast"></div>
+<div class="card" id="weekday"></div>
+
+<p class="note">한국 시간 기준 매일 아침 자동 갱신 (미국 날짜로 표시). 데이터: Massive 무료 플랜.
+  유통주식수는 발행주식수로 대체한 근사치예요. 투자 판단은 본인 책임이에요.</p>
+
+<script>
+const VERDICT = { good: "좋음", normal: "보통", bad: "나쁨", no_leader: "대장 없음", holiday: "휴장" };
+const WD = ["일", "월", "화", "수", "목", "금", "토"];
+let DATA = { days: [], config: {} }, byDate = {}, view, selected;
+
+const pad = n => String(n).padStart(2, "0");
+const ymd = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+const fmtNum = n => n == null ? "-" : n >= 1e6 ? (n / 1e6).toFixed(1) + "M" : n >= 1e3 ? (n / 1e3).toFixed(0) + "K" : String(n);
+const fmtHold = m => m >= 60 ? `${Math.floor(m / 60)}시간 ${m % 60}분` : `${m}분`;
+
+function nyToday() {
+  const s = new Date().toLocaleString("en-US", { timeZone: "America/New_York" });
+  return new Date(s);
+}
+
+async function load() {
+  try {
+    const r = await fetch("data/days.json?t=" + Date.now(), { cache: "no-store" });
+    DATA = await r.json();
+  } catch (e) { DATA = { days: [], config: {} }; }
+  byDate = Object.fromEntries((DATA.days || []).map(d => [d.date, d]));
+  const last = (DATA.days || []).filter(d => d.status !== "holiday").slice(-1)[0];
+  const base = last ? new Date(last.date + "T12:00:00") : nyToday();
+  view = new Date(base.getFullYear(), base.getMonth(), 1);
+  selected = last ? last.date : null;
+  document.getElementById("updated").textContent = DATA.updated ? "갱신 " + DATA.updated.slice(5, 16).replace("T", " ") + " (미 동부)" : "아직 데이터 없음";
+  render();
+}
+
+function render() {
+  renderCalendar(); renderStats(); renderDetail(); renderForecast(); renderWeekday();
+}
+
+function renderCalendar() {
+  const y = view.getFullYear(), m = view.getMonth();
+  document.getElementById("month").textContent = `${y}년 ${m + 1}월`;
+  const g = document.getElementById("grid");
+  g.innerHTML = WD.map((w, i) => `<div class="wd ${i === 0 ? "sun" : i === 6 ? "sat" : ""}">${w}</div>`).join("");
+  const first = new Date(y, m, 1).getDay();
+  const days = new Date(y, m + 1, 0).getDate();
+  const today = ymd(nyToday());
+  for (let i = 0; i < first; i++) g.insertAdjacentHTML("beforeend", "<div></div>");
+  for (let d = 1; d <= days; d++) {
+    const key = `${y}-${pad(m + 1)}-${pad(d)}`;
+    const rec = byDate[key];
+    let cls = "empty", tag = "";
+    if (rec) {
+      if (rec.status === "ok") { cls = rec.verdict; tag = rec.best; }
+      else if (rec.status === "no_leader") { cls = "no_leader"; tag = "없음"; }
+      else if (rec.status === "holiday") { cls = "empty"; tag = "휴장"; }
+    }
+    const el = document.createElement("div");
+    el.className = `day ${cls} ${key === today ? "today" : ""} ${key === selected ? "sel" : ""}`;
+    el.innerHTML = `<span class="n">${d}</span><span class="tag">${tag}</span>`;
+    if (rec) el.onclick = () => { selected = key; render(); };
+    g.appendChild(el);
+  }
+}
+
+function monthDays() {
+  const y = view.getFullYear(), m = pad(view.getMonth() + 1);
+  return (DATA.days || []).filter(d => d.date.startsWith(`${y}-${m}`) && d.status !== "holiday");
+}
+
+function renderStats() {
+  const ds = monthDays();
+  const c = k => ds.filter(d => (d.status === "ok" ? d.verdict : d.status) === k).length;
+  document.getElementById("stats").innerHTML =
+    `<div><b style="color:var(--good)">${c("good")}</b><span>좋음</span></div>` +
+    `<div><b style="color:var(--normal)">${c("normal")}</b><span>보통</span></div>` +
+    `<div><b style="color:var(--bad)">${c("bad")}</b><span>나쁨</span></div>` +
+    `<div><b style="color:var(--none)">${c("no_leader")}</b><span>대장 없음</span></div>`;
+}
+
+function renderDetail() {
+  const el = document.getElementById("detail");
+  const rec = selected && byDate[selected];
+  if (!rec) {
+    el.innerHTML = `<h2>날짜를 눌러보세요</h2><div class="sub">첫 데이터는 다음 거래일 아침에 들어와요.</div>`;
+    return;
+  }
+  const dt = new Date(rec.date + "T12:00:00");
+  const title = `${dt.getMonth() + 1}월 ${dt.getDate()}일 (${WD[dt.getDay()]})`;
+  if (rec.status !== "ok") {
+    el.innerHTML = `<h2>${title} · ${VERDICT[rec.status]}</h2><div class="sub">${rec.status === "no_leader"
+      ? "조건(상승률·거래량·유통주식수)을 모두 만족한 종목이 없었어요. 쉬어가는 날 신호일 수 있어요." : "미국 증시 휴장일이에요."}</div>`;
+    return;
+  }
+  const cfg = DATA.config || {};
+  const holdPass = cfg.hold_pass_min || 120, ptPass = cfg.points_pass || 2, gainPass = (cfg.max_gain_pass || 1) * 100;
+  el.innerHTML = `<h2>${title} · <span class="pill ${rec.verdict}">${VERDICT[rec.verdict]}</span></h2>` +
+    rec.leaders.map((L, i) => `
+      <div class="leader">
+        <div class="lt"><div><span class="tk">${i + 1}. ${L.ticker}</span><span class="nm">${(L.name || "").slice(0, 22)}</span></div>
+          <span class="pill ${L.verdict}">${VERDICT[L.verdict]} ${L.passes}/3</span></div>
+        <div class="metrics">
+          <div class="m ${L.hold_min >= holdPass ? "ok" : ""}"><small>3위 안 유지</small><b>${fmtHold(L.hold_min)}</b></div>
+          <div class="m ${L.points >= ptPass ? "ok" : ""}"><small>먹을 포인트</small><b>${L.points}회</b></div>
+          <div class="m ${L.max_gain >= gainPass ? "ok" : ""}"><small>최고 상승률</small><b>+${L.max_gain}%</b></div>
+        </div>
+        <div class="sub">장전 +${L.pre_gain}% (등록가 $${L.reg_price}, 전일 $${L.prev_close}) · 종가 ${L.close_gain >= 0 ? "+" : ""}${L.close_gain}%<br>
+          장전 거래량 ${fmtNum(L.pre_volume)}주 · 거래대금 $${fmtNum(L.pre_dollar)} · 평소 대비 ${L.rvol ?? "-"}배 · 발행주식 ${fmtNum(L.shares)}</div>
+      </div>`).join("");
+}
+
+function verdictOf(d) { return d.status === "ok" ? d.verdict : d.status === "no_leader" ? "bad" : null; }
+
+function renderForecast() {
+  const el = document.getElementById("forecast");
+  const all = (DATA.days || []).filter(d => verdictOf(d));
+  const recent = all.slice(-60);
+  if (recent.length < 10) {
+    el.innerHTML = `<h2>다음 거래일 예상</h2><div class="sub">거래일 10일 이상 쌓이면 예상이 나와요. (현재 ${recent.length}일)</div>`;
+    return;
+  }
+  // 다음 거래일 요일
+  const last = recent[recent.length - 1];
+  const n = new Date(last.date + "T12:00:00");
+  do { n.setDate(n.getDate() + 1); } while (n.getDay() === 0 || n.getDay() === 6);
+  const wd = n.getDay();
+  const isGood = d => verdictOf(d) === "good";
+  const base = recent.filter(isGood).length / recent.length;
+  const sameWd = recent.filter(d => new Date(d.date + "T12:00:00").getDay() === wd);
+  const pWd = sameWd.length ? sameWd.filter(isGood).length / sameWd.length : base;
+  const prevV = verdictOf(last);
+  const after = []; for (let i = 1; i < recent.length; i++) if (verdictOf(recent[i - 1]) === prevV) after.push(recent[i]);
+  const pAfter = after.length ? after.filter(isGood).length / after.length : base;
+  const score = Math.round(((pWd + pAfter + base) / 3) * 100);
+  const label = score >= 40 ? ["좋음 가능성 높음", "good"] : score >= 20 ? ["보통", "normal"] : ["쉬어가기", "bad"];
+  el.innerHTML = `<h2>다음 거래일 예상 · ${n.getMonth() + 1}/${n.getDate()} (${WD[wd]})</h2>
+    <div class="forecast"><span class="big">${score}%</span> <span class="pill ${label[1]}">${label[0]}</span>
+    <div class="sub">최근 ${recent.length}거래일 '좋음' 비율 ${Math.round(base * 100)}% ·
+      ${WD[wd]}요일 '좋음' 비율 ${Math.round(pWd * 100)}% (${sameWd.length}일) ·
+      전날이 '${VERDICT[prevV]}'였던 다음 날 '좋음' 비율 ${Math.round(pAfter * 100)}% (${after.length}일)</div></div>
+    <div class="note" style="margin-top:8px">과거 비율의 평균일 뿐이라 정확한 예측은 아니에요. 데이터가 쌓일수록 믿을 만해져요.</div>`;
+}
+
+function renderWeekday() {
+  const el = document.getElementById("weekday");
+  const all = (DATA.days || []).filter(d => verdictOf(d));
+  if (!all.length) { el.innerHTML = `<h2>요일별 성적</h2><div class="sub">데이터가 쌓이면 표시돼요.</div>`; return; }
+  const rows = [1, 2, 3, 4, 5].map(w => {
+    const ds = all.filter(d => new Date(d.date + "T12:00:00").getDay() === w);
+    const c = k => ds.filter(d => verdictOf(d) === k).length;
+    const pts = ds.flatMap(d => d.leaders || []).map(L => L.points);
+    const avgPt = pts.length ? (pts.reduce((a, b) => a + b, 0) / pts.length).toFixed(1) : "-";
+    const rate = ds.length ? Math.round(c("good") / ds.length * 100) + "%" : "-";
+    return `<tr><td>${WD[w]}</td><td>${ds.length}</td><td style="color:var(--good)">${c("good")}</td><td>${c("normal")}</td><td style="color:var(--bad)">${c("bad")}</td><td>${avgPt}</td><td><b>${rate}</b></td></tr>`;
+  }).join("");
+  el.innerHTML = `<h2>요일별 성적 (전체 기간)</h2><table><tr><th>요일</th><th>일수</th><th>좋음</th><th>보통</th><th>나쁨*</th><th>평균<br>포인트</th><th>좋음<br>비율</th></tr>${rows}</table>
+    <div class="note" style="margin-top:6px">* 나쁨에 '대장 없음' 포함</div>`;
+}
+
+document.getElementById("prev").onclick = () => { view.setMonth(view.getMonth() - 1); render(); };
+document.getElementById("next").onclick = () => { view.setMonth(view.getMonth() + 1); render(); };
+load();
+</script>
+</body>
+</html>

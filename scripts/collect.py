@@ -1,0 +1,416 @@
+"""
+미국 초소형 대장주 달력 - 매일 데이터 수집 및 분석
+
+Massive(구 Polygon.io) 무료 플랜 기준 (분당 5회 호출 제한)
+환경변수 MASSIVE_API_KEY 필요
+
+사용법:
+  python scripts/collect.py              # 최근 거래일 중 아직 처리 안 된 날 처리
+  python scripts/collect.py 2026-12-03   # 특정 날짜 처리
+"""
+
+import json
+import os
+import sys
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+from datetime import date, datetime, timedelta
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+ET = ZoneInfo("America/New_York")
+ROOT = Path(__file__).resolve().parent.parent
+DATA_FILE = ROOT / "docs" / "data" / "days.json"
+CACHE_DIR = ROOT / ".cache"
+VOL_CACHE = CACHE_DIR / "volume_history.json"
+REF_CACHE = CACHE_DIR / "ticker_reference.json"
+
+# ---------------- 기준값 (프로젝트 문서와 동일) ----------------
+CONFIG = {
+    "price_min": 0.5,             # 주가 하한 ($)
+    "price_max": 20.0,            # 주가 상한 ($)
+    "float_max": 20_000_000,      # 유통주식수 상한 (무료 플랜은 발행주식수로 대체)
+    "pre_volume_min": 1_000_000,  # 프리마켓 누적 거래량 (주)
+    "pre_dollar_min": 5_000_000,  # 프리마켓 거래대금 ($)
+    "rvol_min": 5.0,              # 평소(20일 평균) 대비 당일 거래량 배수
+    "rvol_days": 20,
+    "leaders": 3,                 # 상승률 1~3위
+    "hold_pass_min": 120,         # 유지력 합격: 3위 안 2시간 이상
+    "dip_pct": 0.10,              # 눌림 -10%
+    "bounce_pct": 0.10,           # 반등 +10%
+    "points_pass": 2,             # 먹을 포인트 2회 이상
+    "max_gain_pass": 1.00,        # 최고 상승률 100% 이상
+    "candidate_gain_min": 0.20,   # 후보 1차 거름: 전일 종가 대비 20% 이상 오른 적 있음
+    "candidate_limit": 25,        # 분봉 조회할 최대 후보 수 (호출 수 제한 때문)
+    "allowed_types": {"CS", "ADRC", "ADRP", "ADRS"},  # 보통주와 ADR만
+}
+
+API_BASE = "https://api.polygon.io"  # Massive와 동일 API (api.massive.com 도 가능)
+CALL_GAP = 12.5                      # 분당 5회 → 12초 간격
+_last_call = 0.0
+
+
+def api_get(path, params=None):
+    """Massive API 호출 (호출 간격 자동 조절, 429 재시도)."""
+    global _last_call
+    key = os.environ.get("MASSIVE_API_KEY")
+    if not key:
+        sys.exit("MASSIVE_API_KEY 환경변수가 없습니다.")
+    params = dict(params or {})
+    params["apiKey"] = key
+    url = f"{API_BASE}{path}?{urllib.parse.urlencode(params)}"
+    for attempt in range(5):
+        wait = CALL_GAP - (time.time() - _last_call)
+        if wait > 0:
+            time.sleep(wait)
+        _last_call = time.time()
+        try:
+            with urllib.request.urlopen(url, timeout=60) as r:
+                return json.loads(r.read().decode())
+        except urllib.error.HTTPError as e:
+            if e.code == 429:
+                time.sleep(30)
+                continue
+            if e.code in (403, 404):
+                return {"status": "ERROR", "code": e.code, "results": []}
+            if attempt == 4:
+                raise
+            time.sleep(10)
+        except urllib.error.URLError:
+            if attempt == 4:
+                raise
+            time.sleep(10)
+    return {"results": []}
+
+
+# ---------------- 저장소 ----------------
+def load_json(path, default):
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except Exception:
+        return default
+
+
+def save_json(path, obj, compact=False):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    if compact:
+        path.write_text(json.dumps(obj, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    else:
+        path.write_text(json.dumps(obj, ensure_ascii=False, indent=1), encoding="utf-8")
+
+
+# ---------------- 종목 거르기 ----------------
+def looks_like_excluded_symbol(t):
+    """워런트·유닛·라이츠·우선주 등 티커 모양으로 1차 제외."""
+    if not t.isalpha() or not t.isupper():
+        return True  # 'ABC.WS', 'ABC.U', 'ABCpA' 같은 형태
+    if len(t) == 5 and t[-1] in "WURQ":
+        return True  # 나스닥 5글자 접미사 (W 워런트, U 유닛, R 라이츠, Q 파산)
+    return False
+
+
+def grouped_daily(d):
+    """전 종목 일봉 1회 호출."""
+    res = api_get(f"/v2/aggs/grouped/locale/us/market/stocks/{d.isoformat()}", {"adjusted": "false"})
+    return {r["T"]: r for r in res.get("results") or []}
+
+
+def prev_trading_day(d):
+    x = d - timedelta(days=1)
+    while x.weekday() >= 5:
+        x -= timedelta(days=1)
+    return x
+
+
+def get_reference(ticker, refs):
+    """종목 유형과 발행주식수 (30일 캐시)."""
+    today = date.today().isoformat()
+    c = refs.get(ticker)
+    if c and (date.fromisoformat(today) - date.fromisoformat(c["fetched"])).days < 30:
+        return c
+    res = api_get(f"/v3/reference/tickers/{ticker}")
+    r = res.get("results") or {}
+    shares = r.get("share_class_shares_outstanding") or r.get("weighted_shares_outstanding")
+    c = {"type": r.get("type"), "shares": shares, "name": r.get("name", ""), "fetched": today}
+    refs[ticker] = c
+    return c
+
+
+def minute_bars(ticker, d_prev, d):
+    """전일 장후 ~ 당일 장후까지 1분봉 (1회 호출)."""
+    res = api_get(
+        f"/v2/aggs/ticker/{ticker}/range/1/minute/{d_prev.isoformat()}/{d.isoformat()}",
+        {"adjusted": "false", "sort": "asc", "limit": 50000},
+    )
+    bars = []
+    for b in res.get("results") or []:
+        t = datetime.fromtimestamp(b["t"] / 1000, ET)
+        bars.append({"t": t, "o": b["o"], "h": b["h"], "l": b["l"], "c": b["c"], "v": b.get("v", 0)})
+    return bars
+
+
+# ---------------- 분석 ----------------
+def session_windows(d_prev, d):
+    ah_start = datetime(d_prev.year, d_prev.month, d_prev.day, 16, 0, tzinfo=ET)
+    pre_start = datetime(d.year, d.month, d.day, 4, 0, tzinfo=ET)
+    open_t = datetime(d.year, d.month, d.day, 9, 30, tzinfo=ET)
+    day_end = datetime(d.year, d.month, d.day, 20, 0, tzinfo=ET)
+    return ah_start, pre_start, open_t, day_end
+
+
+def count_points(bars, dip, bounce):
+    """고점 대비 -dip 눌림 후 저점 대비 +bounce 반등 = 1회."""
+    if not bars:
+        return 0
+    points = 0
+    high = bars[0]["h"]
+    low = None
+    for b in bars:
+        if low is None:
+            high = max(high, b["h"])
+            if b["l"] <= high * (1 - dip):
+                low = b["l"]
+        else:
+            low = min(low, b["l"])
+            if b["h"] >= low * (1 + bounce):
+                points += 1
+                high = b["h"]
+                low = None
+    return points
+
+
+def rank_minutes(series, prev_close, start, end):
+    """분마다 후보들의 상승률 순위를 계산 → 종목별 3위 안 머문 분 수."""
+    # series: {ticker: [bars]} / 각 분의 마지막 가격으로 순위 (가격이 없으면 직전 가격 유지)
+    idx = {t: 0 for t in series}
+    last = {t: None for t in series}
+    in_top = {t: 0 for t in series}
+    m = start
+    one = timedelta(minutes=1)
+    while m < end:
+        for t, bars in series.items():
+            i = idx[t]
+            while i < len(bars) and bars[i]["t"] <= m:
+                last[t] = bars[i]["c"]
+                i += 1
+            idx[t] = i
+        gains = [(last[t] / prev_close[t] - 1, t) for t in series if last[t] is not None]
+        gains.sort(reverse=True)
+        for _, t in gains[: CONFIG["leaders"]]:
+            in_top[t] += 1
+        m += one
+    return in_top
+
+
+def verdict(passes):
+    if passes == 3:
+        return "good"
+    if passes >= 1:
+        return "normal"
+    return "bad"
+
+
+def analyze_day(d, vol_hist, refs):
+    d_prev = prev_trading_day(d)
+    today = grouped_daily(d)
+    if not today:
+        # 데이터가 아직 안 올라온 것일 수 있음 → 2일 지나도 없으면 휴장으로 기록
+        if (datetime.now(ET).date() - d).days < 2:
+            return None
+        return {"date": d.isoformat(), "status": "holiday"}
+    prev = grouped_daily(d_prev)
+    tries = 0
+    while not prev and tries < 4:  # 전일이 휴장이면 더 앞으로
+        d_prev = prev_trading_day(d_prev)
+        prev = grouped_daily(d_prev)
+        tries += 1
+
+    # 거래량 기록 갱신 (평소 거래량 계산용, 저가주만 저장해서 용량 절약)
+    vol_hist[d.isoformat()] = {t: int(r["v"]) for t, r in today.items() if r.get("c", 99) <= 40}
+    for k in sorted(vol_hist)[: -CONFIG["rvol_days"] - 1]:
+        del vol_hist[k]
+
+    # 1차 후보: 일봉 기준
+    cands = []
+    for t, r in today.items():
+        p = prev.get(t)
+        if not p or looks_like_excluded_symbol(t):
+            continue
+        pc = p["c"]
+        if not (CONFIG["price_min"] <= pc <= CONFIG["price_max"] * 1.5):
+            continue
+        if r.get("v", 0) < CONFIG["pre_volume_min"]:
+            continue
+        best = max(r["o"], r["h"]) / pc - 1
+        if best >= CONFIG["candidate_gain_min"]:
+            cands.append((best, t, pc, r))
+    cands.sort(reverse=True)
+    cands = cands[: CONFIG["candidate_limit"] * 2]
+
+    # 2차: 종목 유형·발행주식수
+    kept = []
+    for best, t, pc, r in cands:
+        ref = get_reference(t, refs)
+        if ref.get("type") not in CONFIG["allowed_types"]:
+            continue
+        if ref.get("shares") and ref["shares"] > CONFIG["float_max"]:
+            continue
+        kept.append((best, t, pc, r, ref))
+        if len(kept) >= CONFIG["candidate_limit"]:
+            break
+
+    if not kept:
+        return {"date": d.isoformat(), "status": "no_leader", "leaders": [], "candidates": 0}
+
+    ah_start, pre_start, open_t, day_end = session_windows(d_prev, d)
+
+    series, prev_close, info = {}, {}, {}
+    for best, t, pc, r, ref in kept:
+        bars = [b for b in minute_bars(t, d_prev, d) if ah_start <= b["t"] < day_end]
+        if not bars:
+            continue
+        series[t] = bars
+        prev_close[t] = pc
+        info[t] = (r, ref)
+
+    # 대장 선정: 장 시작 직전(09:29) 상승률 순위 + 거래량 조건
+    rows = []
+    for t, bars in series.items():
+        ext = [b for b in bars if b["t"] < open_t]
+        if not ext:
+            continue
+        pre_vol = sum(b["v"] for b in ext)
+        pre_dollar = sum(b["v"] * b["c"] for b in ext)
+        reg_price = ext[-1]["c"]
+        pre_gain = reg_price / prev_close[t] - 1
+        past = [vol_hist[k].get(t) for k in sorted(vol_hist) if k < d.isoformat()]
+        past = [v for v in past if v]
+        avg_vol = sum(past) / len(past) if past else None
+        day_vol = info[t][0].get("v", 0)
+        rvol = day_vol / avg_vol if avg_vol else None
+        rows.append({
+            "ticker": t, "name": info[t][1].get("name", ""), "pre_gain": pre_gain,
+            "reg_price": reg_price, "prev_close": prev_close[t], "pre_volume": pre_vol,
+            "pre_dollar": pre_dollar, "rvol": rvol, "shares": info[t][1].get("shares"),
+        })
+
+    def qualifies(x):
+        if not (CONFIG["price_min"] <= x["reg_price"] <= CONFIG["price_max"]):
+            return False
+        if x["pre_volume"] < CONFIG["pre_volume_min"] or x["pre_dollar"] < CONFIG["pre_dollar_min"]:
+            return False
+        if x["rvol"] is not None and x["rvol"] < CONFIG["rvol_min"]:
+            return False
+        return x["pre_gain"] > 0
+
+    rows.sort(key=lambda x: x["pre_gain"], reverse=True)
+    leaders = [x for x in rows if qualifies(x)][: CONFIG["leaders"]]
+    if not leaders:
+        return {"date": d.isoformat(), "status": "no_leader", "leaders": [], "candidates": len(rows)}
+
+    # 등록 후(09:30~20:00) 3위 안 유지 시간: 모든 후보 대상으로 분 단위 순위
+    in_top = rank_minutes(series, prev_close, open_t, day_end)
+
+    out = []
+    for x in leaders:
+        t = x["ticker"]
+        day_bars = [b for b in series[t] if b["t"] >= pre_start]
+        after_reg = [b for b in series[t] if b["t"] >= open_t]
+        max_high = max(b["h"] for b in day_bars) if day_bars else x["reg_price"]
+        max_gain = max_high / x["prev_close"] - 1
+        points = count_points(after_reg, CONFIG["dip_pct"], CONFIG["bounce_pct"])
+        hold = in_top.get(t, 0)
+        passes = int(hold >= CONFIG["hold_pass_min"]) + int(points >= CONFIG["points_pass"]) \
+            + int(max_gain >= CONFIG["max_gain_pass"])
+        close = after_reg[-1]["c"] if after_reg else x["reg_price"]
+        out.append({
+            "ticker": t,
+            "name": x["name"],
+            "prev_close": round(x["prev_close"], 4),
+            "reg_price": round(x["reg_price"], 4),
+            "pre_gain": round(x["pre_gain"] * 100, 1),
+            "pre_volume": int(x["pre_volume"]),
+            "pre_dollar": int(x["pre_dollar"]),
+            "rvol": round(x["rvol"], 1) if x["rvol"] else None,
+            "shares": x["shares"],
+            "hold_min": hold,
+            "points": points,
+            "max_gain": round(max_gain * 100, 1),
+            "close_gain": round((close / x["prev_close"] - 1) * 100, 1),
+            "passes": passes,
+            "verdict": verdict(passes),
+        })
+
+    best = max(out, key=lambda r: (r["passes"], r["max_gain"]))
+    return {
+        "date": d.isoformat(),
+        "status": "ok",
+        "verdict": best["verdict"],
+        "best": best["ticker"],
+        "leaders": out,
+        "candidates": len(rows),
+        "rvol_days_available": len([k for k in vol_hist if k < d.isoformat()]),
+    }
+
+
+def backfill_volume(vol_hist, before, days):
+    """처음 실행 시 평소 거래량 계산용 과거 일봉 채우기."""
+    d = before
+    n = 0
+    while len([k for k in vol_hist if k < before.isoformat()]) < days and n < days + 10:
+        d = prev_trading_day(d)
+        n += 1
+        if d.isoformat() in vol_hist:
+            continue
+        g = grouped_daily(d)
+        if g:
+            vol_hist[d.isoformat()] = {t: int(r["v"]) for t, r in g.items() if r.get("c", 99) <= 40}
+            print(f"  거래량 기록 채움: {d}")
+
+
+def main():
+    days = load_json(DATA_FILE, {"updated": None, "config": {}, "days": []})
+    by_date = {x["date"]: x for x in days["days"]}
+    vol_hist = load_json(VOL_CACHE, {})
+    refs = load_json(REF_CACHE, {})
+
+    if len(sys.argv) > 1:
+        targets = [date.fromisoformat(a) for a in sys.argv[1:]]
+    else:
+        now = datetime.now(ET)
+        last = now.date() if now.hour >= 20 else now.date() - timedelta(days=1)
+        targets = []
+        d = last
+        for _ in range(7):  # 최근 일주일 중 빠진 날 처리
+            if d.weekday() < 5 and d.isoformat() not in by_date:
+                targets.append(d)
+            d -= timedelta(days=1)
+        targets.sort()
+
+    if not targets:
+        print("처리할 날짜가 없습니다.")
+        return
+
+    for d in targets:
+        print(f"[{d}] 분석 시작")
+        backfill_volume(vol_hist, d, CONFIG["rvol_days"])
+        result = analyze_day(d, vol_hist, refs)
+        if result is None:
+            print(f"[{d}] 아직 데이터가 없어 다음 실행 때 다시 시도합니다.")
+            continue
+        by_date[d.isoformat()] = result
+        print(f"[{d}] {result['status']} {result.get('verdict', '')} {result.get('best', '')}")
+        save_json(VOL_CACHE, vol_hist, compact=True)
+        save_json(REF_CACHE, refs, compact=True)
+
+    cfg = {k: (sorted(v) if isinstance(v, set) else v) for k, v in CONFIG.items()}
+    days["days"] = sorted(by_date.values(), key=lambda x: x["date"])
+    days["config"] = cfg
+    days["updated"] = datetime.now(ET).isoformat(timespec="minutes")
+    save_json(DATA_FILE, days)
+
+
+if __name__ == "__main__":
+    main()
