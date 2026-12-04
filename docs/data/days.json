@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-03T18:42-05:00",
+ "updated": "2026-12-03T20:19-05:00",
  "config": {
   "price_min": 0.5,
   "price_max": 20.0,
@@ -14,6 +14,13 @@
   "bounce_pct": 0.1,
   "points_pass": 2,
   "max_gain_pass": 1.0,
+  "rabbit_drop": 0.5,
+  "rabbit_peak_by": [
+   10,
+   0
+  ],
+  "rabbit_avg_days": 20,
+  "rabbit_min_days": 5,
   "candidate_gain_min": 0.2,
   "candidate_limit": 25,
   "allowed_types": [
@@ -24,6 +31,471 @@
   ]
  },
  "days": [
+  {
+   "date": "2026-11-17",
+   "status": "ok",
+   "verdict": "good",
+   "best": "GP",
+   "leaders": [
+    {
+     "ticker": "GP",
+     "name": "GreenPower Motor Company Inc. Common Shares",
+     "prev_close": 1.41,
+     "reg_price": 2.7,
+     "pre_gain": 91.5,
+     "pre_volume": 62881426,
+     "pre_dollar": 173585666,
+     "rvol": 11.9,
+     "shares": 2100709,
+     "hold_min": 630,
+     "points": 7,
+     "max_gain": 152.5,
+     "close_gain": 98.7,
+     "passes": 3,
+     "verdict": "good",
+     "rabbit": false
+    },
+    {
+     "ticker": "PAVS",
+     "name": "Paranovus Entertainment Technology Ltd. Class A Ordinary Shares",
+     "prev_close": 2.26,
+     "reg_price": 3.78,
+     "pre_gain": 67.3,
+     "pre_volume": 9173579,
+     "pre_dollar": 30552077,
+     "rvol": 390.7,
+     "shares": 856897,
+     "hold_min": 6,
+     "points": 11,
+     "max_gain": 81.9,
+     "close_gain": 6.2,
+     "passes": 1,
+     "verdict": "normal",
+     "rabbit": true
+    },
+    {
+     "ticker": "AYTU",
+     "name": "AYTU BioPharma, Inc. Common Stock",
+     "prev_close": 1.82,
+     "reg_price": 2.6697,
+     "pre_gain": 46.7,
+     "pre_volume": 2438561,
+     "pre_dollar": 6408073,
+     "rvol": 44.7,
+     "shares": 10868208,
+     "hold_min": 603,
+     "points": 0,
+     "max_gain": 46.7,
+     "close_gain": 45.6,
+     "passes": 1,
+     "verdict": "normal",
+     "rabbit": false
+    }
+   ],
+   "candidates": 13,
+   "rabbits": [
+    {
+     "ticker": "PAVS",
+     "peak_gain": 81.9,
+     "peak_time": "09:19",
+     "drop": 53.5,
+     "bottom_time": "10:25"
+    },
+    {
+     "ticker": "BRFH",
+     "peak_gain": 73.5,
+     "peak_time": "07:07",
+     "drop": 51.7,
+     "bottom_time": "07:12"
+    }
+   ],
+   "rabbit_count": 2,
+   "rabbit_base": 13,
+   "rvol_days_available": 20,
+   "rabbit_avg": null,
+   "bad": null
+  },
+  {
+   "date": "2026-11-18",
+   "status": "ok",
+   "verdict": "normal",
+   "best": "CUE",
+   "leaders": [
+    {
+     "ticker": "HIHO",
+     "name": "Highway Holdings Ltd",
+     "prev_close": 1.23,
+     "reg_price": 1.9,
+     "pre_gain": 54.5,
+     "pre_volume": 35009929,
+     "pre_dollar": 58849471,
+     "rvol": 10.9,
+     "shares": 4626676,
+     "hold_min": 29,
+     "points": 3,
+     "max_gain": 60.2,
+     "close_gain": 26.0,
+     "passes": 1,
+     "verdict": "normal",
+     "rabbit": false
+    },
+    {
+     "ticker": "GMM",
+     "name": "Global Mofy AI Limited Class A Ordinary Shares",
+     "prev_close": 1.39,
+     "reg_price": 1.71,
+     "pre_gain": 23.0,
+     "pre_volume": 17250317,
+     "pre_dollar": 29583883,
+     "rvol": 6.9,
+     "shares": 12751007,
+     "hold_min": 5,
+     "points": 6,
+     "max_gain": 51.8,
+     "close_gain": 24.5,
+     "passes": 1,
+     "verdict": "normal",
+     "rabbit": false
+    },
+    {
+     "ticker": "CUE",
+     "name": "Cue Biopharma, Inc.",
+     "prev_close": 2.83,
+     "reg_price": 3.39,
+     "pre_gain": 19.8,
+     "pre_volume": 1876540,
+     "pre_dollar": 6138826,
+     "rvol": 38.7,
+     "shares": 7264414,
+     "hold_min": 600,
+     "points": 4,
+     "max_gain": 94.0,
+     "close_gain": 69.3,
+     "passes": 2,
+     "verdict": "normal",
+     "rabbit": false
+    }
+   ],
+   "candidates": 14,
+   "rabbits": [],
+   "rabbit_count": 0,
+   "rabbit_base": 15,
+   "rvol_days_available": 21,
+   "rabbit_avg": null,
+   "bad": null
+  },
+  {
+   "date": "2026-11-19",
+   "status": "ok",
+   "verdict": "good",
+   "best": "SEAT",
+   "leaders": [
+    {
+     "ticker": "SEAT",
+     "name": "Vivid Seats Inc. Class A Common Stock",
+     "prev_close": 1.28,
+     "reg_price": 2.52,
+     "pre_gain": 96.9,
+     "pre_volume": 65710951,
+     "pre_dollar": 144970844,
+     "rvol": 949.3,
+     "shares": 11458476,
+     "hold_min": 630,
+     "points": 5,
+     "max_gain": 122.7,
+     "close_gain": 57.0,
+     "passes": 3,
+     "verdict": "good",
+     "rabbit": false
+    },
+    {
+     "ticker": "INHD",
+     "name": "Inno Holdings Inc. Common Stock",
+     "prev_close": 2.3,
+     "reg_price": 3.14,
+     "pre_gain": 36.5,
+     "pre_volume": 17642958,
+     "pre_dollar": 60605219,
+     "rvol": 72.4,
+     "shares": 2520581,
+     "hold_min": 88,
+     "points": 5,
+     "max_gain": 106.1,
+     "close_gain": 12.2,
+     "passes": 2,
+     "verdict": "normal",
+     "rabbit": false
+    },
+    {
+     "ticker": "GNLN",
+     "name": "Greenlane Holdings, Inc. Class A Common Stock",
+     "prev_close": 0.601,
+     "reg_price": 0.7613,
+     "pre_gain": 26.7,
+     "pre_volume": 29982934,
+     "pre_dollar": 24990807,
+     "rvol": 1856.3,
+     "shares": 694544,
+     "hold_min": 4,
+     "points": 4,
+     "max_gain": 108.0,
+     "close_gain": 16.5,
+     "passes": 2,
+     "verdict": "normal",
+     "rabbit": false
+    }
+   ],
+   "candidates": 13,
+   "rabbits": [
+    {
+     "ticker": "LGHL",
+     "peak_gain": 165.1,
+     "peak_time": "04:04",
+     "drop": 72.8,
+     "bottom_time": "11:39"
+    }
+   ],
+   "rabbit_count": 1,
+   "rabbit_base": 13,
+   "rvol_days_available": 22,
+   "rabbit_avg": null,
+   "bad": null
+  },
+  {
+   "date": "2026-11-20",
+   "status": "ok",
+   "verdict": "good",
+   "best": "MEDS",
+   "leaders": [
+    {
+     "ticker": "MEDS",
+     "name": "DataMeds AI, Inc. Common Stock",
+     "prev_close": 0.7277,
+     "reg_price": 1.01,
+     "pre_gain": 38.8,
+     "pre_volume": 38601170,
+     "pre_dollar": 40991473,
+     "rvol": 53.2,
+     "shares": 5724857,
+     "hold_min": 630,
+     "points": 17,
+     "max_gain": 165.2,
+     "close_gain": 113.0,
+     "passes": 3,
+     "verdict": "good",
+     "rabbit": false
+    },
+    {
+     "ticker": "SEGG",
+     "name": "Sports Entertainment Gaming Global Corporation Common Stock",
+     "prev_close": 0.6945,
+     "reg_price": 0.8742,
+     "pre_gain": 25.9,
+     "pre_volume": 18593945,
+     "pre_dollar": 15969713,
+     "rvol": 13.0,
+     "shares": 4205728,
+     "hold_min": 8,
+     "points": 8,
+     "max_gain": 40.6,
+     "close_gain": 18.1,
+     "passes": 1,
+     "verdict": "normal",
+     "rabbit": false
+    },
+    {
+     "ticker": "VWAV",
+     "name": "VisionWave Holdings, Inc. Common Stock",
+     "prev_close": 0.6616,
+     "reg_price": 0.7901,
+     "pre_gain": 19.4,
+     "pre_volume": 89656454,
+     "pre_dollar": 90661507,
+     "rvol": 58.3,
+     "shares": 3245660,
+     "hold_min": 0,
+     "points": 17,
+     "max_gain": 107.1,
+     "close_gain": -80.4,
+     "passes": 2,
+     "verdict": "normal",
+     "rabbit": true
+    }
+   ],
+   "candidates": 8,
+   "rabbits": [
+    {
+     "ticker": "VWAV",
+     "peak_gain": 107.1,
+     "peak_time": "09:06",
+     "drop": 90.9,
+     "bottom_time": "19:43"
+    }
+   ],
+   "rabbit_count": 1,
+   "rabbit_base": 8,
+   "rvol_days_available": 23,
+   "rabbit_avg": null,
+   "bad": null
+  },
+  {
+   "date": "2026-11-21",
+   "status": "holiday"
+  },
+  {
+   "date": "2026-11-24",
+   "status": "ok",
+   "verdict": "good",
+   "best": "LGHL",
+   "leaders": [
+    {
+     "ticker": "LGHL",
+     "name": "Lion Group Holding Ltd. American Depositary Share",
+     "prev_close": 0.6522,
+     "reg_price": 0.8901,
+     "pre_gain": 36.5,
+     "pre_volume": 16674170,
+     "pre_dollar": 19271428,
+     "rvol": 15.7,
+     "shares": 25786,
+     "hold_min": 321,
+     "points": 8,
+     "max_gain": 153.0,
+     "close_gain": 47.2,
+     "passes": 3,
+     "verdict": "good",
+     "rabbit": true
+    },
+    {
+     "ticker": "APUS",
+     "name": "Apimeds Pharmaceuticals US, Inc.",
+     "prev_close": 1.5,
+     "reg_price": 1.96,
+     "pre_gain": 30.7,
+     "pre_volume": 10734605,
+     "pre_dollar": 21712408,
+     "rvol": 109.6,
+     "shares": 1847626,
+     "hold_min": 485,
+     "points": 2,
+     "max_gain": 113.3,
+     "close_gain": 107.5,
+     "passes": 3,
+     "verdict": "good",
+     "rabbit": false
+    },
+    {
+     "ticker": "BDRX",
+     "name": "Biodexa Pharmaceuticals plc American Depositary Shs",
+     "prev_close": 1.96,
+     "reg_price": 2.15,
+     "pre_gain": 9.7,
+     "pre_volume": 2295817,
+     "pre_dollar": 5251701,
+     "rvol": 69.3,
+     "shares": 524240,
+     "hold_min": 18,
+     "points": 3,
+     "max_gain": 51.0,
+     "close_gain": 18.8,
+     "passes": 1,
+     "verdict": "normal",
+     "rabbit": false
+    }
+   ],
+   "candidates": 14,
+   "rabbits": [
+    {
+     "ticker": "LGHL",
+     "peak_gain": 153.0,
+     "peak_time": "04:07",
+     "drop": 55.8,
+     "bottom_time": "12:29"
+    }
+   ],
+   "rabbit_count": 1,
+   "rabbit_base": 15,
+   "rvol_days_available": 25,
+   "rabbit_avg": null,
+   "bad": null
+  },
+  {
+   "date": "2026-11-25",
+   "status": "ok",
+   "verdict": "good",
+   "best": "NRSN",
+   "leaders": [
+    {
+     "ticker": "NRSN",
+     "name": "NeuroSense Therapeutics Ltd. Ordinary Shares",
+     "prev_close": 1.1,
+     "reg_price": 2.13,
+     "pre_gain": 93.6,
+     "pre_volume": 34549691,
+     "pre_dollar": 108339006,
+     "rvol": 2186.4,
+     "shares": 1896902,
+     "hold_min": 619,
+     "points": 15,
+     "max_gain": 325.5,
+     "close_gain": 61.9,
+     "passes": 3,
+     "verdict": "good",
+     "rabbit": true
+    },
+    {
+     "ticker": "BNAI",
+     "name": "Brand Engagement Network Inc. Common Stock",
+     "prev_close": 6.65,
+     "reg_price": 8.1601,
+     "pre_gain": 22.7,
+     "pre_volume": 5157915,
+     "pre_dollar": 41073898,
+     "rvol": 9.1,
+     "shares": 7488046,
+     "hold_min": 22,
+     "points": 4,
+     "max_gain": 41.7,
+     "close_gain": 17.5,
+     "passes": 1,
+     "verdict": "normal",
+     "rabbit": false
+    },
+    {
+     "ticker": "APUS",
+     "name": "Apimeds Pharmaceuticals US, Inc.",
+     "prev_close": 2.31,
+     "reg_price": 2.83,
+     "pre_gain": 22.5,
+     "pre_volume": 3726653,
+     "pre_dollar": 10201182,
+     "rvol": 15.2,
+     "shares": 1847626,
+     "hold_min": 41,
+     "points": 4,
+     "max_gain": 48.5,
+     "close_gain": 14.3,
+     "passes": 1,
+     "verdict": "normal",
+     "rabbit": false
+    }
+   ],
+   "candidates": 19,
+   "rabbits": [
+    {
+     "ticker": "NRSN",
+     "peak_gain": 325.5,
+     "peak_time": "08:11",
+     "drop": 66.5,
+     "bottom_time": "13:52"
+    }
+   ],
+   "rabbit_count": 1,
+   "rabbit_base": 21,
+   "rvol_days_available": 26,
+   "rabbit_avg": 1.0,
+   "bad": false
+  },
   {
    "date": "2026-11-26",
    "status": "holiday"
@@ -42,14 +514,15 @@
      "pre_gain": 86.6,
      "pre_volume": 26421951,
      "pre_dollar": 76873823,
-     "rvol": 415.4,
+     "rvol": 474.9,
      "shares": 3742188,
      "hold_min": 118,
      "points": 4,
      "max_gain": 109.3,
      "close_gain": 29.1,
      "passes": 2,
-     "verdict": "normal"
+     "verdict": "normal",
+     "rabbit": false
     },
     {
      "ticker": "MNDR",
@@ -59,14 +532,15 @@
      "pre_gain": 54.5,
      "pre_volume": 31971995,
      "pre_dollar": 28412218,
-     "rvol": 83.7,
+     "rvol": 100.3,
      "shares": 888592,
      "hold_min": 630,
      "points": 7,
      "max_gain": 137.7,
      "close_gain": 100.1,
      "passes": 3,
-     "verdict": "good"
+     "verdict": "good",
+     "rabbit": false
     },
     {
      "ticker": "RETO",
@@ -76,18 +550,24 @@
      "pre_gain": 33.0,
      "pre_volume": 6094154,
      "pre_dollar": 31132631,
-     "rvol": 31.4,
+     "rvol": 37.6,
      "shares": 296239,
      "hold_min": 70,
      "points": 4,
      "max_gain": 130.4,
      "close_gain": 30.9,
      "passes": 2,
-     "verdict": "normal"
+     "verdict": "normal",
+     "rabbit": false
     }
    ],
    "candidates": 14,
-   "rvol_days_available": 20
+   "rabbits": [],
+   "rabbit_count": 0,
+   "rabbit_base": 14,
+   "rvol_days_available": 27,
+   "rabbit_avg": 1.0,
+   "bad": false
   },
   {
    "date": "2026-11-30",
@@ -103,14 +583,33 @@
      "pre_gain": 85.4,
      "pre_volume": 10832514,
      "pre_dollar": 49016277,
-     "rvol": 1010.5,
+     "rvol": 31.4,
      "shares": 566645,
      "hold_min": 264,
      "points": 6,
      "max_gain": 297.9,
      "close_gain": 47.5,
      "passes": 3,
-     "verdict": "good"
+     "verdict": "good",
+     "rabbit": true
+    },
+    {
+     "ticker": "AEHL",
+     "name": "Antelope Enterprise Holdings Limited Class A Ordinary Shares",
+     "prev_close": 12.9,
+     "reg_price": 19.52,
+     "pre_gain": 51.3,
+     "pre_volume": 2966905,
+     "pre_dollar": 55083807,
+     "rvol": 6.5,
+     "shares": 16459359,
+     "hold_min": 148,
+     "points": 11,
+     "max_gain": 98.2,
+     "close_gain": -3.1,
+     "passes": 2,
+     "verdict": "normal",
+     "rabbit": true
     },
     {
      "ticker": "VESI",
@@ -127,28 +626,32 @@
      "max_gain": 87.3,
      "close_gain": 27.1,
      "passes": 1,
-     "verdict": "normal"
-    },
-    {
-     "ticker": "MNDR",
-     "name": "Mobile-health Network Solutions Class A Ordinary Shares",
-     "prev_close": 0.9216,
-     "reg_price": 1.15,
-     "pre_gain": 24.8,
-     "pre_volume": 14151242,
-     "pre_dollar": 19888339,
-     "rvol": 6.4,
-     "shares": 888592,
-     "hold_min": 69,
-     "points": 2,
-     "max_gain": 89.9,
-     "close_gain": 38.1,
-     "passes": 1,
-     "verdict": "normal"
+     "verdict": "normal",
+     "rabbit": false
     }
    ],
    "candidates": 17,
-   "rvol_days_available": 20
+   "rabbits": [
+    {
+     "ticker": "HCAI",
+     "peak_gain": 297.9,
+     "peak_time": "08:28",
+     "drop": 69.0,
+     "bottom_time": "08:48"
+    },
+    {
+     "ticker": "AEHL",
+     "peak_gain": 98.2,
+     "peak_time": "09:39",
+     "drop": 52.5,
+     "bottom_time": "18:16"
+    }
+   ],
+   "rabbit_count": 2,
+   "rabbit_base": 17,
+   "rvol_days_available": 28,
+   "rabbit_avg": 0.86,
+   "bad": true
   },
   {
    "date": "2026-12-01",
@@ -164,14 +667,15 @@
      "pre_gain": 113.0,
      "pre_volume": 24270762,
      "pre_dollar": 93314009,
-     "rvol": 847.6,
+     "rvol": 1182.2,
      "shares": 695341,
      "hold_min": 630,
      "points": 52,
      "max_gain": 961.1,
      "close_gain": 677.3,
      "passes": 3,
-     "verdict": "good"
+     "verdict": "good",
+     "rabbit": false
     },
     {
      "ticker": "TDIC",
@@ -181,14 +685,15 @@
      "pre_gain": 18.5,
      "pre_volume": 16829939,
      "pre_dollar": 29280829,
-     "rvol": 448.9,
+     "rvol": 36.1,
      "shares": 3713583,
      "hold_min": 41,
      "points": 7,
      "max_gain": 96.3,
      "close_gain": 83.7,
      "passes": 1,
-     "verdict": "normal"
+     "verdict": "normal",
+     "rabbit": false
     },
     {
      "ticker": "TWG",
@@ -198,18 +703,24 @@
      "pre_gain": 16.8,
      "pre_volume": 12551307,
      "pre_dollar": 20691742,
-     "rvol": 25.4,
+     "rvol": 10.6,
      "shares": 627465,
      "hold_min": 0,
      "points": 2,
      "max_gain": 65.6,
      "close_gain": 48.8,
      "passes": 1,
-     "verdict": "normal"
+     "verdict": "normal",
+     "rabbit": false
     }
    ],
    "candidates": 18,
-   "rvol_days_available": 20
+   "rabbits": [],
+   "rabbit_count": 0,
+   "rabbit_base": 18,
+   "rvol_days_available": 29,
+   "rabbit_avg": 1.0,
+   "bad": false
   },
   {
    "date": "2026-12-02",
@@ -225,14 +736,15 @@
      "pre_gain": 141.1,
      "pre_volume": 44317654,
      "pre_dollar": 214209001,
-     "rvol": 52.0,
+     "rvol": 37.2,
      "shares": 627465,
      "hold_min": 611,
      "points": 13,
      "max_gain": 377.8,
      "close_gain": 109.5,
      "passes": 3,
-     "verdict": "good"
+     "verdict": "good",
+     "rabbit": true
     },
     {
      "ticker": "EZGO",
@@ -242,14 +754,15 @@
      "pre_gain": 137.1,
      "pre_volume": 37768188,
      "pre_dollar": 92865475,
-     "rvol": 1102.6,
+     "rvol": 1157.1,
      "shares": 1768650,
      "hold_min": 630,
      "points": 26,
      "max_gain": 375.0,
      "close_gain": 244.4,
      "passes": 3,
-     "verdict": "good"
+     "verdict": "good",
+     "rabbit": false
     },
     {
      "ticker": "AIXI",
@@ -259,18 +772,39 @@
      "pre_gain": 63.6,
      "pre_volume": 31934217,
      "pre_dollar": 68622719,
-     "rvol": 258.7,
+     "rvol": 29.1,
      "shares": 565211,
      "hold_min": 15,
      "points": 10,
      "max_gain": 112.1,
      "close_gain": 67.2,
      "passes": 2,
-     "verdict": "normal"
+     "verdict": "normal",
+     "rabbit": false
     }
    ],
    "candidates": 18,
-   "rvol_days_available": 20
+   "rabbits": [
+    {
+     "ticker": "UK",
+     "peak_gain": 103.6,
+     "peak_time": "09:04",
+     "drop": 71.2,
+     "bottom_time": "19:57"
+    },
+    {
+     "ticker": "TWG",
+     "peak_gain": 377.8,
+     "peak_time": "07:09",
+     "drop": 65.3,
+     "bottom_time": "12:13"
+    }
+   ],
+   "rabbit_count": 2,
+   "rabbit_base": 18,
+   "rvol_days_available": 30,
+   "rabbit_avg": 0.89,
+   "bad": true
   }
  ]
 }

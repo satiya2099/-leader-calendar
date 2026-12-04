@@ -1,13 +1,31 @@
-﻿날짜,순위,종목,회사명,전일종가,등록가(09:29),장전상승률%,최고상승률%,종가상승률%,3위안유지(분),먹을포인트(회),장전거래량,장전거래대금$,평소대비배수,발행주식수,합격수,판정,그날판정
-2026-11-27,1,UFG,Uni-Fuels Holdings Limited Class A Ordinary Shares,1.72,3.21,86.6,109.3,29.1,118,4,26421951,76873823,415.4,3742188,2,보통,좋음
-2026-11-27,2,MNDR,Mobile-health Network Solutions Class A Ordinary Shares,0.5048,0.78,54.5,137.7,100.1,630,7,31971995,28412218,83.7,888592,3,좋음,좋음
-2026-11-27,3,RETO,"ReTo Eco-Solutions, Inc. Class A Shares",3.82,5.08,33.0,130.4,30.9,70,4,6094154,31132631,31.4,296239,2,보통,좋음
-2026-11-30,1,HCAI,"Huachen AI Parking Management Technology Holding Co., Ltd. Ordinary Shares",2.4,4.4498,85.4,297.9,47.5,264,6,10832514,49016277,1010.5,566645,3,좋음,좋음
-2026-11-30,2,VESI,"Vesicor Therapeutics Holdings, Inc. Class A Common Stock",0.7634,1.15,50.6,87.3,27.1,22,5,37584370,45935024,18.8,11338046,1,보통,좋음
-2026-11-30,3,MNDR,Mobile-health Network Solutions Class A Ordinary Shares,0.9216,1.15,24.8,89.9,38.1,69,2,14151242,19888339,6.4,888592,1,보통,좋음
-2026-12-01,1,JEM,707 Cayman Holdings Limited Ordinary Shares,1.85,3.94,113.0,961.1,677.3,630,52,24270762,93314009,847.6,695341,3,좋음,좋음
-2026-12-01,2,TDIC,Dreamland Limited Class A Ordinary Shares,1.35,1.6,18.5,96.3,83.7,41,7,16829939,29280829,448.9,3713583,1,보통,좋음
-2026-12-01,3,TWG,Top Wealth Group Holding Limited Class A Ordinary Shares,1.25,1.46,16.8,65.6,48.8,0,2,12551307,20691742,25.4,627465,1,보통,좋음
-2026-12-02,1,TWG,Top Wealth Group Holding Limited Class A Ordinary Shares,1.58,3.81,141.1,377.8,109.5,611,13,44317654,214209001,52.0,627465,3,좋음,좋음
-2026-12-02,2,EZGO,EZGO Technologies Ltd. Ordinary Shares,1.24,2.94,137.1,375.0,244.4,630,26,37768188,92865475,1102.6,1768650,3,좋음,좋음
-2026-12-02,3,AIXI,XIAO-I Corporation American Depositary Shares,1.4,2.29,63.6,112.1,67.2,15,10,31934217,68622719,258.7,565211,2,보통,좋음
+﻿날짜,순위,종목,회사명,전일종가,등록가(09:29),장전상승률%,최고상승률%,종가상승률%,3위안유지(분),먹을포인트(회),장전거래량,장전거래대금$,평소대비배수,발행주식수,합격수,판정,그날판정,토끼여부,그날토끼수,그날배드
+2026-11-17,1,GP,GreenPower Motor Company Inc. Common Shares,1.41,2.7,91.5,152.5,98.7,630,7,62881426,173585666,11.9,2100709,3,좋음,좋음,,2,기록부족
+2026-11-17,2,PAVS,Paranovus Entertainment Technology Ltd. Class A Ordinary Shares,2.26,3.78,67.3,81.9,6.2,6,11,9173579,30552077,390.7,856897,1,보통,좋음,토끼,2,기록부족
+2026-11-17,3,AYTU,"AYTU BioPharma, Inc. Common Stock",1.82,2.6697,46.7,46.7,45.6,603,0,2438561,6408073,44.7,10868208,1,보통,좋음,,2,기록부족
+2026-11-18,1,HIHO,Highway Holdings Ltd,1.23,1.9,54.5,60.2,26.0,29,3,35009929,58849471,10.9,4626676,1,보통,보통,,0,기록부족
+2026-11-18,2,GMM,Global Mofy AI Limited Class A Ordinary Shares,1.39,1.71,23.0,51.8,24.5,5,6,17250317,29583883,6.9,12751007,1,보통,보통,,0,기록부족
+2026-11-18,3,CUE,"Cue Biopharma, Inc.",2.83,3.39,19.8,94.0,69.3,600,4,1876540,6138826,38.7,7264414,2,보통,보통,,0,기록부족
+2026-11-19,1,SEAT,Vivid Seats Inc. Class A Common Stock,1.28,2.52,96.9,122.7,57.0,630,5,65710951,144970844,949.3,11458476,3,좋음,좋음,,1,기록부족
+2026-11-19,2,INHD,Inno Holdings Inc. Common Stock,2.3,3.14,36.5,106.1,12.2,88,5,17642958,60605219,72.4,2520581,2,보통,좋음,,1,기록부족
+2026-11-19,3,GNLN,"Greenlane Holdings, Inc. Class A Common Stock",0.601,0.7613,26.7,108.0,16.5,4,4,29982934,24990807,1856.3,694544,2,보통,좋음,,1,기록부족
+2026-11-20,1,MEDS,"DataMeds AI, Inc. Common Stock",0.7277,1.01,38.8,165.2,113.0,630,17,38601170,40991473,53.2,5724857,3,좋음,좋음,,1,기록부족
+2026-11-20,2,SEGG,Sports Entertainment Gaming Global Corporation Common Stock,0.6945,0.8742,25.9,40.6,18.1,8,8,18593945,15969713,13.0,4205728,1,보통,좋음,,1,기록부족
+2026-11-20,3,VWAV,"VisionWave Holdings, Inc. Common Stock",0.6616,0.7901,19.4,107.1,-80.4,0,17,89656454,90661507,58.3,3245660,2,보통,좋음,토끼,1,기록부족
+2026-11-24,1,LGHL,Lion Group Holding Ltd. American Depositary Share,0.6522,0.8901,36.5,153.0,47.2,321,8,16674170,19271428,15.7,25786,3,좋음,좋음,토끼,1,기록부족
+2026-11-24,2,APUS,"Apimeds Pharmaceuticals US, Inc.",1.5,1.96,30.7,113.3,107.5,485,2,10734605,21712408,109.6,1847626,3,좋음,좋음,,1,기록부족
+2026-11-24,3,BDRX,Biodexa Pharmaceuticals plc American Depositary Shs,1.96,2.15,9.7,51.0,18.8,18,3,2295817,5251701,69.3,524240,1,보통,좋음,,1,기록부족
+2026-11-25,1,NRSN,NeuroSense Therapeutics Ltd. Ordinary Shares,1.1,2.13,93.6,325.5,61.9,619,15,34549691,108339006,2186.4,1896902,3,좋음,좋음,토끼,1,
+2026-11-25,2,BNAI,Brand Engagement Network Inc. Common Stock,6.65,8.1601,22.7,41.7,17.5,22,4,5157915,41073898,9.1,7488046,1,보통,좋음,,1,
+2026-11-25,3,APUS,"Apimeds Pharmaceuticals US, Inc.",2.31,2.83,22.5,48.5,14.3,41,4,3726653,10201182,15.2,1847626,1,보통,좋음,,1,
+2026-11-27,1,UFG,Uni-Fuels Holdings Limited Class A Ordinary Shares,1.72,3.21,86.6,109.3,29.1,118,4,26421951,76873823,474.9,3742188,2,보통,좋음,,0,
+2026-11-27,2,MNDR,Mobile-health Network Solutions Class A Ordinary Shares,0.5048,0.78,54.5,137.7,100.1,630,7,31971995,28412218,100.3,888592,3,좋음,좋음,,0,
+2026-11-27,3,RETO,"ReTo Eco-Solutions, Inc. Class A Shares",3.82,5.08,33.0,130.4,30.9,70,4,6094154,31132631,37.6,296239,2,보통,좋음,,0,
+2026-11-30,1,HCAI,"Huachen AI Parking Management Technology Holding Co., Ltd. Ordinary Shares",2.4,4.4498,85.4,297.9,47.5,264,6,10832514,49016277,31.4,566645,3,좋음,좋음,토끼,2,배드
+2026-11-30,2,AEHL,Antelope Enterprise Holdings Limited Class A Ordinary Shares,12.9,19.52,51.3,98.2,-3.1,148,11,2966905,55083807,6.5,16459359,2,보통,좋음,토끼,2,배드
+2026-11-30,3,VESI,"Vesicor Therapeutics Holdings, Inc. Class A Common Stock",0.7634,1.15,50.6,87.3,27.1,22,5,37584370,45935024,18.8,11338046,1,보통,좋음,,2,배드
+2026-12-01,1,JEM,707 Cayman Holdings Limited Ordinary Shares,1.85,3.94,113.0,961.1,677.3,630,52,24270762,93314009,1182.2,695341,3,좋음,좋음,,0,
+2026-12-01,2,TDIC,Dreamland Limited Class A Ordinary Shares,1.35,1.6,18.5,96.3,83.7,41,7,16829939,29280829,36.1,3713583,1,보통,좋음,,0,
+2026-12-01,3,TWG,Top Wealth Group Holding Limited Class A Ordinary Shares,1.25,1.46,16.8,65.6,48.8,0,2,12551307,20691742,10.6,627465,1,보통,좋음,,0,
+2026-12-02,1,TWG,Top Wealth Group Holding Limited Class A Ordinary Shares,1.58,3.81,141.1,377.8,109.5,611,13,44317654,214209001,37.2,627465,3,좋음,좋음,토끼,2,배드
+2026-12-02,2,EZGO,EZGO Technologies Ltd. Ordinary Shares,1.24,2.94,137.1,375.0,244.4,630,26,37768188,92865475,1157.1,1768650,3,좋음,좋음,,2,배드
+2026-12-02,3,AIXI,XIAO-I Corporation American Depositary Shares,1.4,2.29,63.6,112.1,67.2,15,10,31934217,68622719,29.1,565211,2,보통,좋음,,2,배드
