@@ -51,6 +51,15 @@
   .grade.super { background: var(--bad); color: #fff; }
   .grade.leader { background: var(--ink); color: var(--card); }
   .grade.candidate { background: var(--none-bg); color: var(--none); }
+  .chartwrap { position: relative; }
+  .chartwrap svg { width: 100%; height: auto; display: block; touch-action: pan-y; }
+  .tip { position: absolute; pointer-events: none; background: var(--card); border: 1px solid var(--line);
+    border-radius: 10px; padding: 7px 9px; font-size: 12px; line-height: 1.5; box-shadow: 0 4px 14px rgba(0,0,0,.12);
+    white-space: nowrap; display: none; z-index: 2; }
+  .lg { display: flex; gap: 14px; font-size: 12px; color: var(--muted); margin-bottom: 6px; flex-wrap: wrap; }
+  .lg i { display: inline-block; width: 14px; height: 3px; border-radius: 2px; vertical-align: 3px; margin-right: 5px; }
+  :root { --up: #d2463c; --down: #3b6fd8; }
+  @media (prefers-color-scheme: dark) { :root { --up: #e0605a; --down: #6b93e8; } }
   .day.empty { color: var(--muted); opacity: .45; }
   .day.today { border-color: var(--ink); }
   .day.sel { outline: 2px solid var(--ink); outline-offset: 1px; }
@@ -109,6 +118,7 @@
 
 <div class="card"><div class="stats" id="stats"></div></div>
 <div class="card" id="detail"></div>
+<div class="card" id="chart"></div>
 <div class="card" id="history"></div>
 <div class="card" id="forecast"></div>
 <div class="card" id="weekday"></div>
@@ -146,7 +156,7 @@ async function load() {
 }
 
 function render() {
-  renderCalendar(); renderStats(); renderDetail(); renderHistory(); renderForecast(); renderWeekday();
+  renderCalendar(); renderStats(); renderDetail(); renderChart(); renderHistory(); renderForecast(); renderWeekday();
 }
 
 function renderCalendar() {
@@ -244,6 +254,67 @@ function leaderCards(rec) {
         <div class="sub">장전 +${L.pre_gain}% (등록가 $${L.reg_price}, 전일 $${L.prev_close}) · 종가 ${L.close_gain >= 0 ? "+" : ""}${L.close_gain}%<br>
           장전 거래량 ${fmtNum(L.pre_volume)}주 · 거래대금 $${fmtNum(L.pre_dollar)} · 평소 대비 ${L.rvol ?? "-"}배 · 발행주식 ${fmtNum(L.shares)}</div>
       </div>`).join("");
+}
+
+function madDrop(r) { return Math.round((1 - (1 + r.crash_gain / 100) / (1 + r.top_gain / 100)) * 1000) / 10; }
+
+function renderChart() {
+  const el = document.getElementById("chart");
+  const ds = (DATA.days || []).filter(d => d.status === "ok" || d.status === "no_leader").slice(-30);
+  if (ds.length < 2) { el.innerHTML = `<h2>대장 vs 미친 토끼</h2><div class="sub">거래일 2일 이상 쌓이면 그래프가 나와요.</div>`; return; }
+  const pts = ds.map(d => {
+    const g = (d.leaders || []).filter(L => L.grade === "leader" || L.grade === "super");
+    const top = g.length ? g.reduce((a, L) => L.max_gain > a.max_gain ? L : a) : null;
+    const mads = d.mad_rabbits || [];
+    const worst = mads.length ? mads.reduce((a, r) => madDrop(r) > madDrop(a) ? r : a) : null;
+    return { d, up: top ? top.max_gain : 0, upL: top, down: worst ? madDrop(worst) : 0, downR: worst, madN: mads.length };
+  });
+  const W = 340, padL = 34, padR = 8, H1 = 120, H2 = 80, gap = 18, top0 = 20;
+  const plotW = W - padL - padR, n = pts.length, step = plotW / Math.max(1, n - 1);
+  const x = i => padL + i * step;
+  const maxUp = Math.max(200, ...pts.map(p => p.up)), maxDown = Math.max(40, ...pts.map(p => p.down));
+  const zeroY = top0 + H1, yUp = v => zeroY - v / maxUp * H1;
+  const z2 = zeroY + gap, yDn = v => z2 + v / maxDown * H2;
+  const H = z2 + H2 + 22;
+  const nice = (m, k) => { const s = Math.pow(10, Math.floor(Math.log10(m / k))); const c = [1, 2, 5, 10].map(f => f * s).find(f => m / f <= k); return c; };
+  const t1 = nice(maxUp, 5), t2 = nice(maxDown, 4);
+  let g = "";
+  for (let v = t1; v <= maxUp; v += t1) g += `<line x1="${padL}" x2="${W - padR}" y1="${yUp(v)}" y2="${yUp(v)}" stroke="var(--line)" stroke-width="1"/><text x="${padL - 4}" y="${yUp(v) + 3}" font-size="9" text-anchor="end" fill="var(--muted)">+${v}%</text>`;
+  for (let v = t2; v <= maxDown; v += t2) g += `<line x1="${padL}" x2="${W - padR}" y1="${yDn(v)}" y2="${yDn(v)}" stroke="var(--line)" stroke-width="1"/><text x="${padL - 4}" y="${yDn(v) + 3}" font-size="9" text-anchor="end" fill="var(--muted)">-${v}%</text>`;
+  g += `<line x1="${padL}" x2="${W - padR}" y1="${zeroY}" y2="${zeroY}" stroke="var(--muted)" stroke-width="1"/><text x="${padL - 4}" y="${zeroY + 3}" font-size="9" text-anchor="end" fill="var(--muted)">0</text>`;
+  g += `<line x1="${padL}" x2="${W - padR}" y1="${z2}" y2="${z2}" stroke="var(--muted)" stroke-width="1"/><text x="${padL - 4}" y="${z2 + 3}" font-size="9" text-anchor="end" fill="var(--muted)">0</text>`;
+  const line = (f, c) => `<polyline fill="none" stroke="${c}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" points="${pts.map((p, i) => `${x(i)},${f(p)}`).join(" ")}"/>`;
+  g += line(p => yUp(p.up), "var(--up)") + line(p => yDn(p.down), "var(--down)");
+  pts.forEach((p, i) => {
+    const sup = p.upL && p.upL.grade === "super";
+    g += p.up ? `<circle cx="${x(i)}" cy="${yUp(p.up)}" r="${sup ? 5 : 3.5}" fill="var(--up)" stroke="var(--card)" stroke-width="2"/>`
+              : `<circle cx="${x(i)}" cy="${zeroY}" r="3" fill="var(--card)" stroke="var(--up)" stroke-width="1.5"/>`;
+    if (sup) g += `<text x="${x(i)}" y="${yUp(p.up) - 8}" font-size="9" font-weight="700" text-anchor="middle" fill="var(--ink)">S</text>`;
+    if (p.down) g += `<circle cx="${x(i)}" cy="${yDn(p.down)}" r="${p.madN > 1 ? 5 : 3.5}" fill="var(--down)" stroke="var(--card)" stroke-width="2"/>`;
+  });
+  const lab = [0, Math.floor((n - 1) / 2), n - 1];
+  lab.forEach(i => { const dt = pts[i].d.date.slice(5).replace("-", "/"); g += `<text x="${x(i)}" y="${H - 6}" font-size="9" text-anchor="${i === 0 ? "start" : i === n - 1 ? "end" : "middle"}" fill="var(--muted)">${dt}</text>`; });
+  g += `<line id="xh" x1="0" x2="0" y1="${top0}" y2="${z2 + H2}" stroke="var(--muted)" stroke-width="1" stroke-dasharray="3 3" style="display:none"/>`;
+  g += `<rect id="hit" x="${padL - step / 2}" y="0" width="${plotW + step}" height="${H}" fill="transparent"/>`;
+  el.innerHTML = `<h2>대장 vs 미친 토끼 (최근 ${n}거래일)</h2>
+    <div class="lg"><span><i style="background:var(--up)"></i>대장 최고 상승률 (위)</span><span><i style="background:var(--down)"></i>미친 토끼 낙폭 (아래)</span><span>S = 슈퍼대장 · 빈 점 = 대장 없음</span></div>
+    <div class="chartwrap"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="날짜별 대장 최고 상승률과 미친 토끼 낙폭">${g}</svg><div class="tip"></div></div>
+    <div class="note">위·아래는 눈금이 달라요. 미친 토끼 낙폭 = 급등 꼭대기 대비 추락 폭 (그날 가장 크게 빠진 종목)</div>`;
+  const svg = el.querySelector("svg"), tip = el.querySelector(".tip"), xh = el.querySelector("#xh");
+  const show = ev => {
+    const r = svg.getBoundingClientRect(), sx = (ev.clientX - r.left) / r.width * W;
+    const i = Math.max(0, Math.min(n - 1, Math.round((sx - padL) / step))), p = pts[i];
+    xh.setAttribute("x1", x(i)); xh.setAttribute("x2", x(i)); xh.style.display = "";
+    const dt = new Date(p.d.date + "T12:00:00");
+    tip.innerHTML = `<b>${dt.getMonth() + 1}/${dt.getDate()} (${WD[dt.getDay()]})</b><br>` +
+      (p.upL ? `<span style="color:var(--up)">●</span> ${p.upL.ticker} +${p.upL.max_gain}% ${p.upL.grade === "super" ? "슈퍼대장" : "대장"}` : `<span style="color:var(--up)">○</span> 대장 없음`) + "<br>" +
+      (p.downR ? `<span style="color:var(--down)">●</span> ${p.downR.ticker} -${p.down}% (${p.downR.top_time}→${p.downR.crash_time})${p.madN > 1 ? ` 외 ${p.madN - 1}` : ""}` : `<span style="color:var(--down)">○</span> 미친 토끼 없음`);
+    tip.style.display = "block";
+    const px = x(i) / W * r.width, tw = tip.offsetWidth;
+    tip.style.left = Math.max(0, Math.min(r.width - tw, px - tw / 2)) + "px"; tip.style.top = "0px";
+  };
+  svg.addEventListener("pointermove", show); svg.addEventListener("pointerdown", show);
+  svg.addEventListener("pointerleave", () => { tip.style.display = "none"; xh.style.display = "none"; });
 }
 
 function renderHistory() {
