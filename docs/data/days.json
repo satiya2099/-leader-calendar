@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-03T21:02-05:00",
+ "updated": "2026-12-03T21:45-05:00",
  "config": {
   "price_min": 0.5,
   "price_max": 20.0,
@@ -918,6 +918,75 @@
    "rvol_days_available": 30,
    "rabbit_avg": 0.91,
    "bad": true
+  },
+  {
+   "date": "2026-12-03",
+   "status": "ok",
+   "verdict": "good",
+   "best": "CCTG",
+   "leaders": [
+    {
+     "ticker": "FGL",
+     "name": "Founder Group Limited Class A Ordinary Shares",
+     "prev_close": 0.5255,
+     "reg_price": 1.04,
+     "pre_gain": 97.9,
+     "pre_volume": 87612138,
+     "pre_dollar": 94797528,
+     "rvol": 37.7,
+     "shares": 75558,
+     "hold_min": 630,
+     "points": 15,
+     "max_gain": 179.7,
+     "close_gain": 145.5,
+     "passes": 3,
+     "verdict": "good",
+     "rabbit": false
+    },
+    {
+     "ticker": "GIXI",
+     "name": "Gix Internet Ltd. Ordinary Shares",
+     "prev_close": 3.09,
+     "reg_price": 5.54,
+     "pre_gain": 79.3,
+     "pre_volume": 8342764,
+     "pre_dollar": 44746458,
+     "rvol": 57.0,
+     "shares": 2492351,
+     "hold_min": 17,
+     "points": 9,
+     "max_gain": 123.3,
+     "close_gain": 17.2,
+     "passes": 2,
+     "verdict": "normal",
+     "rabbit": false
+    },
+    {
+     "ticker": "CCTG",
+     "name": "CCSC Technology International Holdings Limited Class A Ordinary Shares",
+     "prev_close": 5.005,
+     "reg_price": 7.91,
+     "pre_gain": 58.0,
+     "pre_volume": 5751397,
+     "pre_dollar": 58742444,
+     "rvol": 14.5,
+     "shares": 679009,
+     "hold_min": 630,
+     "points": 22,
+     "max_gain": 219.7,
+     "close_gain": 127.4,
+     "passes": 3,
+     "verdict": "good",
+     "rabbit": false
+    }
+   ],
+   "candidates": 15,
+   "rabbits": [],
+   "rabbit_count": 0,
+   "rabbit_base": 15,
+   "rvol_days_available": 32,
+   "rabbit_avg": 1.0,
+   "bad": false
   }
  ]
 }
