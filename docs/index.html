@@ -44,6 +44,13 @@
   .day { position: relative; }
   .day .rb { position: absolute; top: 3px; right: 3px; font-size: 11px; }
   .rabbit { font-size: 12.5px; padding: 6px 0; border-top: 1px dashed var(--line); }
+  .day.super { box-shadow: inset 0 0 0 2.5px var(--bad); }
+  .day.super .tag { color: var(--bad); }
+  .day .mb { position: absolute; top: 3px; right: 16px; font-size: 10px; }
+  .grade { font-size: 11px; font-weight: 800; padding: 2px 6px; border-radius: 6px; margin-left: 6px; vertical-align: 2px; }
+  .grade.super { background: var(--bad); color: #fff; }
+  .grade.leader { background: var(--ink); color: var(--card); }
+  .grade.candidate { background: var(--none-bg); color: var(--none); }
   .day.empty { color: var(--muted); opacity: .45; }
   .day.today { border-color: var(--ink); }
   .day.sel { outline: 2px solid var(--ink); outline-offset: 1px; }
@@ -95,6 +102,8 @@
     <span><i class="dot" style="background:var(--bad)"></i>나쁨</span>
     <span><i class="dot" style="background:var(--none)"></i>대장 없음</span>
     <span>🐰 배드 (토끼 많은 날)</span>
+    <span><i class="dot" style="background:none;box-shadow:inset 0 0 0 2px var(--bad)"></i>슈퍼대장 출현</span>
+    <span>⚡ 미친 토끼</span>
   </div>
 </div>
 
@@ -159,8 +168,8 @@ function renderCalendar() {
       else if (rec.status === "holiday") { cls = "empty"; tag = "휴장"; }
     }
     const el = document.createElement("div");
-    el.className = `day ${cls} ${key === today ? "today" : ""} ${key === selected ? "sel" : ""}`;
-    el.innerHTML = `<span class="n">${d}</span>${rec && rec.bad ? '<span class="rb">🐰</span>' : ''}<span class="tag">${tag}</span>`;
+    el.className = `day ${cls} ${rec && rec.super ? "super" : ""} ${key === today ? "today" : ""} ${key === selected ? "sel" : ""}`;
+    el.innerHTML = `<span class="n">${d}</span>${rec && rec.bad ? '<span class="rb">🐰</span>' : ''}${rec && rec.mad_count ? '<span class="mb">⚡</span>' : ''}<span class="tag">${tag}</span>`;
     if (rec) el.onclick = () => { selected = key; render(); };
     g.appendChild(el);
   }
@@ -179,7 +188,7 @@ function renderStats() {
     `<div><b style="color:var(--normal)">${c("normal")}</b><span>보통</span></div>` +
     `<div><b style="color:var(--bad)">${c("bad")}</b><span>나쁨</span></div>` +
     `<div><b style="color:var(--none)">${c("no_leader")}</b><span>대장 없음</span></div>` +
-    `<div style="grid-column:1/-1;font-size:13px;color:var(--muted);margin-top:6px">🐰 배드 ${ds.filter(d => d.bad).length}일 · 토끼 ${ds.reduce((a, d) => a + (d.rabbit_count || 0), 0)}마리</div>`;
+    `<div style="grid-column:1/-1;font-size:13px;color:var(--muted);margin-top:6px"><span style="color:var(--bad);font-weight:700">슈퍼대장 ${ds.filter(d => d.super).length}일</span> · 🐰 배드 ${ds.filter(d => d.bad).length}일 · 토끼 ${ds.reduce((a, d) => a + (d.rabbit_count || 0), 0)}마리 · ⚡ 미친 토끼 ${ds.reduce((a, d) => a + (d.mad_count || 0), 0)}마리</div>`;
 }
 
 function rabbitBlock(rec) {
@@ -189,7 +198,10 @@ function rabbitBlock(rec) {
     : `토끼 ${rec.rabbit_count}마리 (평균은 5거래일 쌓이면 계산)`;
   const list = (rec.rabbits || []).map(r =>
     `<div class="sub">🐰 <b>${r.ticker}</b> 최고 +${r.peak_gain}% (${r.peak_time}) → 고점 대비 -${r.drop}% (${r.bottom_time})</div>`).join("");
-  return `<div class="rabbit">${head}<div class="note">후보 ${rec.rabbit_base || 0}개 중 10시 전 고점 후 -50% 이상 빠진 종목</div>${list}</div>`;
+  const mads = (rec.mad_rabbits || []).map(r =>
+    `<div class="sub">⚡ <b>${r.ticker}</b> ${r.start_time}→${r.top_time} +${r.spike}% 급등 → ${r.minutes}분 만에 ${r.crash_gain}% (${r.crash_time})</div>`).join("");
+  const madHead = rec.mad_count != null ? `<div style="margin-top:6px">⚡ 미친 토끼 ${rec.mad_count}마리</div><div class="note">5분 안 +30% 급등 후 15분 안에 전일 종가 대비 -5% 이하로 추락</div>` : "";
+  return `<div class="rabbit">${head}<div class="note">후보 ${rec.rabbit_base || 0}개 중 10시 전 고점 후 -50% 이상 빠진 종목</div>${list}${madHead}${mads}</div>`;
 }
 
 function renderDetail() {
@@ -201,6 +213,10 @@ function renderDetail() {
   }
   const dt = new Date(rec.date + "T12:00:00");
   const title = `${dt.getMonth() + 1}월 ${dt.getDate()}일 (${WD[dt.getDay()]})`;
+  if (rec.status === "no_leader" && (rec.leaders || []).length) {
+    el.innerHTML = `<h2>${title} · 대장 없음</h2><div class="sub" style="margin:-4px 0 8px">장전 1~3위가 모두 최고 상승률 180%에 못 미쳤어요.</div>` + leaderCards(rec) + rabbitBlock(rec);
+    return;
+  }
   if (rec.status !== "ok") {
     el.innerHTML = `<h2>${title} · ${VERDICT[rec.status]}</h2><div class="sub">${rec.status === "no_leader"
       ? "조건(상승률·거래량·유통주식수)을 모두 만족한 종목이 없었어요. 쉬어가는 날 신호일 수 있어요." : "미국 증시 휴장일이에요."}</div>` + rabbitBlock(rec);
@@ -208,10 +224,17 @@ function renderDetail() {
   }
   const cfg = DATA.config || {};
   const holdPass = cfg.hold_pass_min || 120, ptPass = cfg.points_pass || 2, gainPass = (cfg.max_gain_pass || 1) * 100;
-  el.innerHTML = `<h2>${title} · <span class="pill ${rec.verdict}">${VERDICT[rec.verdict]}</span>${rec.bad ? " 🐰" : ""}</h2>` +
-    rec.leaders.map((L, i) => `
+  el.innerHTML = `<h2>${title} · <span class="pill ${rec.verdict}">${VERDICT[rec.verdict]}</span>${rec.bad ? " 🐰" : ""}${rec.super ? ' <span class="grade super">슈퍼대장</span>' : ""}</h2>` +
+    leaderCards(rec) + rabbitBlock(rec);
+}
+
+const GRADE = { super: "슈퍼대장", leader: "대장", candidate: "후보" };
+function leaderCards(rec) {
+  const cfg = DATA.config || {};
+  const holdPass = cfg.hold_pass_min || 120, ptPass = cfg.points_pass || 2, gainPass = (cfg.max_gain_pass || 1) * 100;
+  return rec.leaders.map((L, i) => `
       <div class="leader">
-        <div class="lt"><div><span class="tk">${i + 1}. ${L.ticker}${L.rabbit ? " 🐰" : ""}</span><span class="nm">${(L.name || "").slice(0, 22)}</span></div>
+        <div class="lt"><div><span class="tk">${i + 1}. ${L.ticker}${L.rabbit ? " 🐰" : ""}${L.mad ? " ⚡" : ""}</span>${L.grade ? `<span class="grade ${L.grade}">${GRADE[L.grade]}</span>` : ""}<span class="nm">${(L.name || "").slice(0, 22)}</span></div>
           <span class="pill ${L.verdict}">${VERDICT[L.verdict]} ${L.passes}/3</span></div>
         <div class="metrics">
           <div class="m ${L.hold_min >= holdPass ? "ok" : ""}"><small>3위 안 유지</small><b>${fmtHold(L.hold_min)}</b></div>
@@ -220,15 +243,16 @@ function renderDetail() {
         </div>
         <div class="sub">장전 +${L.pre_gain}% (등록가 $${L.reg_price}, 전일 $${L.prev_close}) · 종가 ${L.close_gain >= 0 ? "+" : ""}${L.close_gain}%<br>
           장전 거래량 ${fmtNum(L.pre_volume)}주 · 거래대금 $${fmtNum(L.pre_dollar)} · 평소 대비 ${L.rvol ?? "-"}배 · 발행주식 ${fmtNum(L.shares)}</div>
-      </div>`).join("") + rabbitBlock(rec);
+      </div>`).join("");
 }
 
 function renderHistory() {
   const el = document.getElementById("history");
-  const ds = monthDays().filter(d => d.status === "ok").slice().reverse();
+  const ds = monthDays().filter(d => (d.leaders || []).length).slice().reverse();
   const title = `${view.getMonth() + 1}월 대장주 기록`;
   if (!ds.length) { el.innerHTML = `<h2>${title}</h2><div class="sub">이 달에 기록된 대장주가 없어요.</div>`; return; }
-  const all = ds.flatMap(d => d.leaders);
+  const all = ds.flatMap(d => d.leaders).filter(L => L.grade !== "candidate");
+  if (!all.length) { el.innerHTML = `<h2>${title}</h2><div class="sub">이 달에 180% 이상 오른 대장주가 없어요.</div>`; return; }
   const avg = (all.reduce((a, L) => a + L.max_gain, 0) / all.length).toFixed(1);
   const top = all.reduce((a, L) => L.max_gain > a.max_gain ? L : a, all[0]);
   const topDay = ds.find(d => d.leaders.includes(top));
@@ -236,12 +260,12 @@ function renderHistory() {
     const dt = new Date(d.date + "T12:00:00");
     return d.leaders.map((L, i) => `<tr${i === 0 ? ' style="border-top:2px solid var(--line)"' : ""}>
       <td>${i === 0 ? `${dt.getMonth() + 1}/${dt.getDate()}${d.bad ? "🐰" : ""}` : ""}</td><td>${i + 1}</td>
-      <td style="font-weight:700">${L.ticker}${L.rabbit ? "🐰" : ""}</td><td>+${L.pre_gain}%</td>
-      <td style="font-weight:800;color:${L.max_gain >= 100 ? "var(--good)" : "inherit"}">+${L.max_gain}%</td>
-      <td><span class="pill ${L.verdict}">${VERDICT[L.verdict]}</span></td></tr>`).join("");
+      <td style="font-weight:700;color:${L.grade === "super" ? "var(--bad)" : L.grade === "candidate" ? "var(--muted)" : "inherit"}">${L.ticker}${L.rabbit ? "🐰" : ""}${L.mad ? "⚡" : ""}<div style="font-size:10px;font-weight:600">${GRADE[L.grade] || ""}</div></td><td>+${L.pre_gain}%</td>
+      <td style="font-weight:800;color:${L.grade === "super" ? "var(--bad)" : L.grade === "leader" ? "var(--good)" : "var(--muted)"}">+${L.max_gain}%</td>
+      <td>${L.grade === "candidate" ? "-" : `<span class="pill ${L.verdict}">${VERDICT[L.verdict]}</span>`}</td></tr>`).join("");
   }).join("");
   el.innerHTML = `<h2>${title}</h2>
-    <div class="sub" style="margin:0 0 8px">대장주 ${all.length}개 · 평균 최고 상승률 <b>+${avg}%</b> ·
+    <div class="sub" style="margin:0 0 8px">대장주 ${all.length}개 (슈퍼대장 ${all.filter(L => L.grade === "super").length}개) · 평균 최고 상승률 <b>+${avg}%</b> ·
       최고 기록 <b>${top.ticker} +${top.max_gain}%</b> (${topDay.date.slice(5).replace("-", "/")})</div>
     <table><tr><th>날짜</th><th>순위</th><th>종목</th><th>장전</th><th>최고<br>상승률</th><th>판정</th></tr>${rows}</table>
     <div class="sub" style="margin-top:8px"><a href="data/leaders.csv" download style="color:inherit">전체 기록 내려받기 (엑셀용 CSV)</a></div>`;

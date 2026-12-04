@@ -46,6 +46,12 @@ CONFIG = {
     "rabbit_peak_by": (10, 0),    # 토끼: 고점이 본장 시작 30분 안(10:00 ET 전)에 나옴
     "rabbit_avg_days": 20,        # 배드: 최근 20거래일 평균 토끼 수보다 많으면
     "rabbit_min_days": 5,         # 배드 판정에 필요한 최소 기록 일수
+    "leader_min_gain": 1.80,      # 대장: 장전 1~3위 중 최고 상승률 180% 이상
+    "super_gain": 3.00,           # 슈퍼대장: 최고 상승률 300% 초과
+    "mad_spike": 0.30,            # 미친 토끼: 5분 안에 +30% 이상 급등
+    "mad_spike_min": 5,
+    "mad_crash_min": 15,          # 꼭대기 후 15분 안에
+    "mad_crash_level": -0.05,     # 전일 종가 대비 -5% 이하로 곤두박질
     "candidate_gain_min": 0.20,   # 후보 1차 거름: 전일 종가 대비 20% 이상 오른 적 있음
     "candidate_limit": 25,        # 분봉 조회할 최대 후보 수 (호출 수 제한 때문)
     "allowed_types": {"CS", "ADRC", "ADRP", "ADRS"},  # 보통주와 ADR만
@@ -240,6 +246,47 @@ def find_rabbits(series, prev_close, d):
     return out
 
 
+def find_mad_rabbits(series, prev_close, d):
+    """5분 안에 +30% 이상 급등 → 꼭대기 후 15분 안에 전일 종가 대비 -5% 이하로 추락."""
+    pre_start = datetime(d.year, d.month, d.day, 4, 0, tzinfo=ET)
+    spike_w = timedelta(minutes=CONFIG["mad_spike_min"])
+    crash_w = timedelta(minutes=CONFIG["mad_crash_min"])
+    out = []
+    for t, bars in series.items():
+        day = [b for b in bars if b["t"] >= pre_start]
+        floor = prev_close[t] * (1 + CONFIG["mad_crash_level"])
+        found = None
+        lo = 0
+        for i, b in enumerate(day):
+            while day[lo]["t"] < b["t"] - spike_w:
+                lo += 1
+            window = day[lo:i + 1]
+            j = min(range(len(window)), key=lambda k: window[k]["l"])
+            start = window[j]
+            if start["t"] >= b["t"] or b["h"] < start["l"] * (1 + CONFIG["mad_spike"]):
+                continue
+            for c in day[i + 1:]:
+                if c["t"] > b["t"] + crash_w:
+                    break
+                if c["l"] <= floor:
+                    found = {
+                        "ticker": t,
+                        "start_time": start["t"].strftime("%H:%M"),
+                        "spike": round((b["h"] / start["l"] - 1) * 100, 1),
+                        "top_time": b["t"].strftime("%H:%M"),
+                        "top_gain": round((b["h"] / prev_close[t] - 1) * 100, 1),
+                        "crash_time": c["t"].strftime("%H:%M"),
+                        "crash_gain": round((c["l"] / prev_close[t] - 1) * 100, 1),
+                        "minutes": int((c["t"] - b["t"]).total_seconds() // 60),
+                    }
+                    break
+            if found:
+                break
+        if found:
+            out.append(found)
+    return out
+
+
 def mark_bad_days(day_list):
     """최근 평균보다 토끼가 많은 날 = 배드."""
     hist = []
@@ -316,7 +363,7 @@ def analyze_day(d, vol_hist, refs):
 
     if not kept:
         return {"date": d.isoformat(), "status": "no_leader", "leaders": [], "candidates": 0,
-                "rabbits": [], "rabbit_count": 0, "rabbit_base": 0}
+                "rabbits": [], "rabbit_count": 0, "rabbit_base": 0, "mad_rabbits": [], "mad_count": 0}
 
     ah_start, pre_start, open_t, day_end = session_windows(d_prev, d)
 
@@ -330,7 +377,9 @@ def analyze_day(d, vol_hist, refs):
         info[t] = (r, ref)
 
     rabbits = find_rabbits(series, prev_close, d)
-    rabbit_info = {"rabbits": rabbits, "rabbit_count": len(rabbits), "rabbit_base": len(series)}
+    mads = find_mad_rabbits(series, prev_close, d)
+    rabbit_info = {"rabbits": rabbits, "rabbit_count": len(rabbits), "rabbit_base": len(series),
+                   "mad_rabbits": mads, "mad_count": len(mads)}
 
     # 대장 선정: 장 시작 직전(09:29) 상승률 순위 + 거래량 조건
     rows = []
@@ -399,12 +448,20 @@ def analyze_day(d, vol_hist, refs):
             "passes": passes,
             "verdict": verdict(passes),
             "rabbit": any(r["ticker"] == t for r in rabbits),
+            "mad": any(r["ticker"] == t for r in mads),
+            "grade": "super" if max_gain > CONFIG["super_gain"]
+                     else "leader" if max_gain >= CONFIG["leader_min_gain"] else "candidate",
         })
 
-    best = max(out, key=lambda r: (r["passes"], r["max_gain"]))
+    graded = [r for r in out if r["grade"] != "candidate"]
+    if not graded:
+        return {"date": d.isoformat(), "status": "no_leader", "leaders": out, "candidates": len(rows),
+                **rabbit_info, "super": False}
+    best = max(graded, key=lambda r: (r["passes"], r["max_gain"]))
     return {
         "date": d.isoformat(),
         "status": "ok",
+        "super": any(r["grade"] == "super" for r in graded),
         "verdict": best["verdict"],
         "best": best["ticker"],
         "leaders": out,
@@ -437,18 +494,20 @@ def write_csv(days):
         w = csv.writer(f)
         w.writerow(["날짜", "순위", "종목", "회사명", "전일종가", "등록가(09:29)", "장전상승률%",
                     "최고상승률%", "종가상승률%", "3위안유지(분)", "먹을포인트(회)",
-                    "장전거래량", "장전거래대금$", "평소대비배수", "발행주식수", "합격수", "판정", "그날판정", "토끼여부", "그날토끼수", "그날배드"])
+                    "장전거래량", "장전거래대금$", "평소대비배수", "발행주식수", "합격수", "판정", "그날판정", "토끼여부", "그날토끼수", "그날배드", "등급", "미친토끼여부", "그날미친토끼수"])
         names = {"good": "좋음", "normal": "보통", "bad": "나쁨"}
         for day in days["days"]:
-            if day.get("status") != "ok":
+            if day.get("status") not in ("ok", "no_leader") or not day.get("leaders"):
                 continue
             for i, L in enumerate(day["leaders"], 1):
                 w.writerow([day["date"], i, L["ticker"], L["name"], L["prev_close"], L["reg_price"],
                             L["pre_gain"], L["max_gain"], L["close_gain"], L["hold_min"], L["points"],
                             L["pre_volume"], L["pre_dollar"], L["rvol"], L["shares"], L["passes"],
-                            names[L["verdict"]], names[day["verdict"]],
+                            names[L["verdict"]], names.get(day.get("verdict"), "대장없음"),
                             "토끼" if L.get("rabbit") else "", day.get("rabbit_count", ""),
-                            {True: "배드", False: "", None: "기록부족"}.get(day.get("bad"), "")])
+                            {True: "배드", False: "", None: "기록부족"}.get(day.get("bad"), ""),
+                            {"super": "슈퍼대장", "leader": "대장", "candidate": "후보"}.get(L.get("grade"), ""),
+                            "미친토끼" if L.get("mad") else "", day.get("mad_count", "")])
 
 
 def main():
