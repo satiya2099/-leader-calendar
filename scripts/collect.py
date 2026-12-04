@@ -453,12 +453,13 @@ def write_csv(days):
 
 def main():
     days = load_json(DATA_FILE, {"updated": None, "config": {}, "days": []})
-    by_date = {x["date"]: x for x in days["days"]}
+    # 주말 기록은 제외 (잘못 넣은 날짜 정리)
+    by_date = {x["date"]: x for x in days["days"] if date.fromisoformat(x["date"]).weekday() < 5}
     vol_hist = load_json(VOL_CACHE, {})
     refs = load_json(REF_CACHE, {})
 
     if len(sys.argv) > 1:
-        targets = [date.fromisoformat(a) for a in sys.argv[1:]]
+        targets = [date.fromisoformat(a) for a in sys.argv[1:] if date.fromisoformat(a).weekday() < 5]
     else:
         now = datetime.now(ET)
         last = now.date() if now.hour >= 20 else now.date() - timedelta(days=1)
