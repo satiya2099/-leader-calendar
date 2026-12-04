@@ -40,6 +40,7 @@ jobs:
       - name: 분석 실행
         env:
           MASSIVE_API_KEY: ${{ secrets.MASSIVE_API_KEY }}
+          PYTHONUNBUFFERED: "1"
         run: python scripts/collect.py ${{ github.event.inputs.dates }}
 
       - name: 캐시 저장
