@@ -254,7 +254,7 @@ function leaderCards(rec) {
   return rec.leaders.map((L, i) => `
       <div class="leader">
         <div class="lt"><div><span class="tk">${i + 1}. ${L.ticker}${L.rabbit ? " 🐰" : ""}${L.mad ? " ⚡" : ""}</span>${L.grade ? `<span class="grade ${L.grade}">${GRADE[L.grade]}</span>` : ""}<span class="nm">${(L.name || "").slice(0, 22)}</span></div>
-          <span class="pill ${L.verdict}">${VERDICT[L.verdict]} ${L.passes}/3</span></div>
+          ${L.grade === "candidate" ? `<span class="pill" style="background:var(--none-bg);color:var(--none)">판정 제외</span>` : `<span class="pill ${L.verdict}">${VERDICT[L.verdict]} ${L.passes}/3</span>`}</div>
         <div class="metrics">
           <div class="m ${L.hold_min >= holdPass ? "ok" : ""}"><small>3위 안 유지</small><b>${fmtHold(L.hold_min)}</b></div>
           <div class="m ${L.points >= ptPass ? "ok" : ""}"><small>먹을 포인트</small><b>${L.points}회</b></div>
