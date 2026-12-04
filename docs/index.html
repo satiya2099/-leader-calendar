@@ -256,59 +256,81 @@ function leaderCards(rec) {
       </div>`).join("");
 }
 
-function madDrop(r) { return Math.round((1 - (1 + r.crash_gain / 100) / (1 + r.top_gain / 100)) * 1000) / 10; }
+function smoothPath(P) {
+  // 모노톤 큐빅: 자연스러운 곡선이면서 0 아래로 튀지 않음
+  const n = P.length; if (n < 2) return "";
+  const dx = [], m = [], t = [];
+  for (let i = 0; i < n - 1; i++) { dx[i] = P[i + 1][0] - P[i][0]; m[i] = (P[i + 1][1] - P[i][1]) / dx[i]; }
+  t[0] = m[0]; t[n - 1] = m[n - 2];
+  for (let i = 1; i < n - 1; i++) t[i] = m[i - 1] * m[i] <= 0 ? 0 : (m[i - 1] + m[i]) / 2;
+  for (let i = 0; i < n - 1; i++) {
+    if (m[i] === 0) { t[i] = 0; t[i + 1] = 0; continue; }
+    const a = t[i] / m[i], b = t[i + 1] / m[i], h = a * a + b * b;
+    if (h > 9) { const k = 3 / Math.sqrt(h); t[i] = k * a * m[i]; t[i + 1] = k * b * m[i]; }
+  }
+  let d = `M${P[0][0]},${P[0][1]}`;
+  for (let i = 0; i < n - 1; i++) {
+    const h = dx[i] / 3;
+    d += ` C${P[i][0] + h},${P[i][1] + t[i] * h} ${P[i + 1][0] - h},${P[i + 1][1] - t[i + 1] * h} ${P[i + 1][0]},${P[i + 1][1]}`;
+  }
+  return d;
+}
 
 function renderChart() {
   const el = document.getElementById("chart");
-  const ds = (DATA.days || []).filter(d => d.status === "ok" || d.status === "no_leader").slice(-30);
-  if (ds.length < 2) { el.innerHTML = `<h2>대장 vs 미친 토끼</h2><div class="sub">거래일 2일 이상 쌓이면 그래프가 나와요.</div>`; return; }
-  const pts = ds.map(d => {
-    const g = (d.leaders || []).filter(L => L.grade === "leader" || L.grade === "super");
-    const top = g.length ? g.reduce((a, L) => L.max_gain > a.max_gain ? L : a) : null;
-    const mads = d.mad_rabbits || [];
-    const worst = mads.length ? mads.reduce((a, r) => madDrop(r) > madDrop(a) ? r : a) : null;
-    return { d, up: top ? top.max_gain : 0, upL: top, down: worst ? madDrop(worst) : 0, downR: worst, madN: mads.length };
+  const ds = (DATA.days || []).filter(d => d.status === "ok" || d.status === "no_leader").slice(-22);
+  const title = `대장 vs 미친 토끼 출현 추세`;
+  if (ds.length < 3) { el.innerHTML = `<h2>${title}</h2><div class="sub">거래일 3일 이상 쌓이면 그래프가 나와요.</div>`; return; }
+  const K = 5; // 5거래일 이동평균
+  const raw = ds.map(d => ({
+    d,
+    lead: (d.leaders || []).filter(L => L.grade === "leader" || L.grade === "super").length,
+    sup: (d.leaders || []).filter(L => L.grade === "super").length,
+    mad: d.mad_count || 0,
+  }));
+  raw.forEach((p, i) => {
+    const w = raw.slice(Math.max(0, i - K + 1), i + 1);
+    p.leadAvg = w.reduce((a, q) => a + q.lead, 0) / w.length;
+    p.madAvg = w.reduce((a, q) => a + q.mad, 0) / w.length;
   });
-  const W = 340, padL = 34, padR = 8, H1 = 120, H2 = 80, gap = 18, top0 = 20;
-  const plotW = W - padL - padR, n = pts.length, step = plotW / Math.max(1, n - 1);
-  const x = i => padL + i * step;
-  const maxUp = Math.max(200, ...pts.map(p => p.up)), maxDown = Math.max(40, ...pts.map(p => p.down));
-  const zeroY = top0 + H1, yUp = v => zeroY - v / maxUp * H1;
-  const z2 = zeroY + gap, yDn = v => z2 + v / maxDown * H2;
-  const H = z2 + H2 + 22;
-  const nice = (m, k) => { const s = Math.pow(10, Math.floor(Math.log10(m / k))); const c = [1, 2, 5, 10].map(f => f * s).find(f => m / f <= k); return c; };
-  const t1 = nice(maxUp, 5), t2 = nice(maxDown, 4);
+  const W = 340, padL = 26, padR = 10, top0 = 14, Hp = 170, n = raw.length;
+  const plotW = W - padL - padR, step = plotW / (n - 1), x = i => padL + i * step;
+  const maxV = Math.max(3, ...raw.map(p => Math.max(p.lead, p.mad)));
+  const y = v => top0 + Hp - v / maxV * Hp, H = top0 + Hp + 24;
   let g = "";
-  for (let v = t1; v <= maxUp; v += t1) g += `<line x1="${padL}" x2="${W - padR}" y1="${yUp(v)}" y2="${yUp(v)}" stroke="var(--line)" stroke-width="1"/><text x="${padL - 4}" y="${yUp(v) + 3}" font-size="9" text-anchor="end" fill="var(--muted)">+${v}%</text>`;
-  for (let v = t2; v <= maxDown; v += t2) g += `<line x1="${padL}" x2="${W - padR}" y1="${yDn(v)}" y2="${yDn(v)}" stroke="var(--line)" stroke-width="1"/><text x="${padL - 4}" y="${yDn(v) + 3}" font-size="9" text-anchor="end" fill="var(--muted)">-${v}%</text>`;
-  g += `<line x1="${padL}" x2="${W - padR}" y1="${zeroY}" y2="${zeroY}" stroke="var(--muted)" stroke-width="1"/><text x="${padL - 4}" y="${zeroY + 3}" font-size="9" text-anchor="end" fill="var(--muted)">0</text>`;
-  g += `<line x1="${padL}" x2="${W - padR}" y1="${z2}" y2="${z2}" stroke="var(--muted)" stroke-width="1"/><text x="${padL - 4}" y="${z2 + 3}" font-size="9" text-anchor="end" fill="var(--muted)">0</text>`;
-  const line = (f, c) => `<polyline fill="none" stroke="${c}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" points="${pts.map((p, i) => `${x(i)},${f(p)}`).join(" ")}"/>`;
-  g += line(p => yUp(p.up), "var(--up)") + line(p => yDn(p.down), "var(--down)");
-  pts.forEach((p, i) => {
-    const sup = p.upL && p.upL.grade === "super";
-    g += p.up ? `<circle cx="${x(i)}" cy="${yUp(p.up)}" r="${sup ? 5 : 3.5}" fill="var(--up)" stroke="var(--card)" stroke-width="2"/>`
-              : `<circle cx="${x(i)}" cy="${zeroY}" r="3" fill="var(--card)" stroke="var(--up)" stroke-width="1.5"/>`;
-    if (sup) g += `<text x="${x(i)}" y="${yUp(p.up) - 8}" font-size="9" font-weight="700" text-anchor="middle" fill="var(--ink)">S</text>`;
-    if (p.down) g += `<circle cx="${x(i)}" cy="${yDn(p.down)}" r="${p.madN > 1 ? 5 : 3.5}" fill="var(--down)" stroke="var(--card)" stroke-width="2"/>`;
+  for (let v = 0; v <= maxV; v++) g += `<line x1="${padL}" x2="${W - padR}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)" stroke-width="1"/><text x="${padL - 6}" y="${y(v) + 3}" font-size="9" text-anchor="end" fill="var(--muted)">${v}</text>`;
+  // 하루하루 실제 개수는 옅은 점
+  raw.forEach((p, i) => {
+    if (p.lead) g += `<circle cx="${x(i) - 2.5}" cy="${y(p.lead)}" r="3" fill="var(--up)" opacity=".35"/>`;
+    if (p.mad) g += `<circle cx="${x(i) + 2.5}" cy="${y(p.mad)}" r="3" fill="var(--down)" opacity=".35"/>`;
   });
-  const lab = [0, Math.floor((n - 1) / 2), n - 1];
-  lab.forEach(i => { const dt = pts[i].d.date.slice(5).replace("-", "/"); g += `<text x="${x(i)}" y="${H - 6}" font-size="9" text-anchor="${i === 0 ? "start" : i === n - 1 ? "end" : "middle"}" fill="var(--muted)">${dt}</text>`; });
-  g += `<line id="xh" x1="0" x2="0" y1="${top0}" y2="${z2 + H2}" stroke="var(--muted)" stroke-width="1" stroke-dasharray="3 3" style="display:none"/>`;
-  g += `<rect id="hit" x="${padL - step / 2}" y="0" width="${plotW + step}" height="${H}" fill="transparent"/>`;
-  el.innerHTML = `<h2>대장 vs 미친 토끼 (최근 ${n}거래일)</h2>
-    <div class="lg"><span><i style="background:var(--up)"></i>대장 최고 상승률 (위)</span><span><i style="background:var(--down)"></i>미친 토끼 낙폭 (아래)</span><span>S = 슈퍼대장 · 빈 점 = 대장 없음</span></div>
-    <div class="chartwrap"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="날짜별 대장 최고 상승률과 미친 토끼 낙폭">${g}</svg><div class="tip"></div></div>
-    <div class="note">위·아래는 눈금이 달라요. 미친 토끼 낙폭 = 급등 꼭대기 대비 추락 폭 (그날 가장 크게 빠진 종목)</div>`;
+  const area = (key, c) => { const P = raw.map((p, i) => [x(i), y(p[key])]); const d = smoothPath(P);
+    return `<path d="${d} L${x(n - 1)},${y(0)} L${x(0)},${y(0)} Z" fill="${c}" opacity=".10"/><path d="${d}" fill="none" stroke="${c}" stroke-width="2.5" stroke-linecap="round"/>`; };
+  g += area("leadAvg", "var(--up)") + area("madAvg", "var(--down)");
+  const last = raw[n - 1];
+  g += `<circle cx="${x(n - 1)}" cy="${y(last.leadAvg)}" r="4" fill="var(--up)" stroke="var(--card)" stroke-width="2"/>`;
+  g += `<circle cx="${x(n - 1)}" cy="${y(last.madAvg)}" r="4" fill="var(--down)" stroke="var(--card)" stroke-width="2"/>`;
+  [0, Math.floor((n - 1) / 2), n - 1].forEach(i => { g += `<text x="${x(i)}" y="${H - 6}" font-size="9" text-anchor="${i === 0 ? "start" : i === n - 1 ? "end" : "middle"}" fill="var(--muted)">${raw[i].d.date.slice(5).replace("-", "/")}</text>`; });
+  g += `<line id="xh" x1="0" x2="0" y1="${top0}" y2="${y(0)}" stroke="var(--muted)" stroke-width="1" stroke-dasharray="3 3" style="display:none"/>`;
+  // 최근 추세: 5일 전 평균과 비교
+  const prev = raw[Math.max(0, n - 6)];
+  const trend = (a, b) => a - b > 0.15 ? "↗ 늘어나는 중" : b - a > 0.15 ? "↘ 줄어드는 중" : "→ 비슷함";
+  el.innerHTML = `<h2>${title} (최근 ${n}거래일)</h2>
+    <div class="lg"><span><i style="background:var(--up)"></i>대장 출현 (5일 평균)</span><span><i style="background:var(--down)"></i>미친 토끼 출현 (5일 평균)</span><span>옅은 점 = 그날 실제 개수</span></div>
+    <div class="chartwrap"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="날짜별 대장과 미친 토끼 출현 횟수의 5일 평균 추세">${g}</svg><div class="tip"></div></div>
+    <div class="sub">대장 하루 평균 <b>${last.leadAvg.toFixed(1)}개</b> ${trend(last.leadAvg, prev.leadAvg)} ·
+      미친 토끼 하루 평균 <b>${last.madAvg.toFixed(1)}마리</b> ${trend(last.madAvg, prev.madAvg)}</div>`;
   const svg = el.querySelector("svg"), tip = el.querySelector(".tip"), xh = el.querySelector("#xh");
   const show = ev => {
     const r = svg.getBoundingClientRect(), sx = (ev.clientX - r.left) / r.width * W;
-    const i = Math.max(0, Math.min(n - 1, Math.round((sx - padL) / step))), p = pts[i];
+    const i = Math.max(0, Math.min(n - 1, Math.round((sx - padL) / step))), p = raw[i];
     xh.setAttribute("x1", x(i)); xh.setAttribute("x2", x(i)); xh.style.display = "";
     const dt = new Date(p.d.date + "T12:00:00");
+    const leads = (p.d.leaders || []).filter(L => L.grade !== "candidate").map(L => L.ticker + (L.grade === "super" ? "(S)" : "")).join(", ");
+    const mads = (p.d.mad_rabbits || []).map(r => r.ticker).join(", ");
     tip.innerHTML = `<b>${dt.getMonth() + 1}/${dt.getDate()} (${WD[dt.getDay()]})</b><br>` +
-      (p.upL ? `<span style="color:var(--up)">●</span> ${p.upL.ticker} +${p.upL.max_gain}% ${p.upL.grade === "super" ? "슈퍼대장" : "대장"}` : `<span style="color:var(--up)">○</span> 대장 없음`) + "<br>" +
-      (p.downR ? `<span style="color:var(--down)">●</span> ${p.downR.ticker} -${p.down}% (${p.downR.top_time}→${p.downR.crash_time})${p.madN > 1 ? ` 외 ${p.madN - 1}` : ""}` : `<span style="color:var(--down)">○</span> 미친 토끼 없음`);
+      `<span style="color:var(--up)">●</span> 대장 ${p.lead}개${leads ? " · " + leads : ""} <span style="color:var(--muted)">(평균 ${p.leadAvg.toFixed(1)})</span><br>` +
+      `<span style="color:var(--down)">●</span> 미친 토끼 ${p.mad}마리${mads ? " · " + mads : ""} <span style="color:var(--muted)">(평균 ${p.madAvg.toFixed(1)})</span>`;
     tip.style.display = "block";
     const px = x(i) / W * r.width, tw = tip.offsetWidth;
     tip.style.left = Math.max(0, Math.min(r.width - tw, px - tw / 2)) + "px"; tip.style.top = "0px";
