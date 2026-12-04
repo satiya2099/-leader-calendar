@@ -43,6 +43,13 @@ CONFIG = {
     "points_pass": 2,             # 먹을 포인트 2회 이상
     "max_gain_pass": 1.00,        # 최고 상승률 100% 이상
     "rabbit_drop": 0.50,          # 토끼: 고점 대비 -50% 이상 하락
+    # 함정 (2026-12-05 사용자 정의: 가짜 돌파, 거래정지 뒤 급락, 장전 상승 후 본장 직후 밀림)
+    "fake_break_pct": 0.03,       # 가짜 돌파: 그때까지 고점을 3% 이상 넘었다가
+    "fake_drop_pct": 0.10,        #   10분 안에 새 고점 대비 -10% 이상 밀림
+    "fake_window_min": 10,
+    "halt_gap_min": 5,            # 거래정지 추정: 본장 중 분봉이 5분 이상 비어 있음
+    "halt_drop_pct": 0.10,        # 정지 풀린 뒤 10분 안에 정지 직전 가격 대비 -10% 이상
+    "open_fade_pct": 0.15,        # 장전 상승 후 본장 30분 안에 09:29 가격 대비 -15% 이상 밀림
     "rabbit_peak_by": (10, 0),    # 토끼: 고점이 본장 시작 30분 안(10:00 ET 전)에 나옴
     "rabbit_avg_days": 20,        # 배드: 최근 20거래일 평균 토끼 수보다 많으면
     "rabbit_min_days": 5,         # 배드 판정에 필요한 최소 기록 일수
@@ -288,6 +295,59 @@ def find_mad_rabbits(series, prev_close, d):
     return out
 
 
+def find_traps(bars, d, reg_price):
+    """상승 유도 함정 포인트: 가짜 돌파 횟수, 거래정지 뒤 급락 횟수, 장전 상승 후 본장 직후 밀림."""
+    pre_start = datetime(d.year, d.month, d.day, 4, 0, tzinfo=ET)
+    open_t = datetime(d.year, d.month, d.day, 9, 30, tzinfo=ET)
+    close_t = datetime(d.year, d.month, d.day, 16, 0, tzinfo=ET)
+    day = [b for b in bars if b["t"] >= pre_start]
+    fw = timedelta(minutes=CONFIG["fake_window_min"])
+    # 1) 가짜 돌파
+    fakes, times, run_high, last_fake = 0, [], None, None
+    for i, b in enumerate(day):
+        if run_high is None:
+            run_high = b["h"]
+            continue
+        if b["h"] >= run_high * (1 + CONFIG["fake_break_pct"]):
+            new_high = b["h"]
+            if last_fake is None or b["t"] > last_fake:
+                for c in day[i + 1:]:
+                    if c["t"] > b["t"] + fw:
+                        break
+                    if c["l"] <= new_high * (1 - CONFIG["fake_drop_pct"]):
+                        fakes += 1
+                        times.append(b["t"].strftime("%H:%M"))
+                        last_fake = c["t"]
+                        break
+        run_high = max(run_high, b["h"])
+    # 2) 거래정지(분봉 공백) 뒤 급락
+    halts, halt_dumps, halt_times = 0, 0, []
+    gap = timedelta(minutes=CONFIG["halt_gap_min"])
+    reg = [b for b in day if open_t <= b["t"] < close_t]
+    for i in range(1, len(reg)):
+        if reg[i]["t"] - reg[i - 1]["t"] >= gap:
+            halts += 1
+            before = reg[i - 1]["c"]
+            for c in reg[i:]:
+                if c["t"] > reg[i]["t"] + fw:
+                    break
+                if c["l"] <= before * (1 - CONFIG["halt_drop_pct"]):
+                    halt_dumps += 1
+                    halt_times.append(reg[i]["t"].strftime("%H:%M"))
+                    break
+    # 3) 장전 상승 후 본장 30분 안에 밀림
+    first30 = [b for b in day if open_t <= b["t"] < open_t + timedelta(minutes=30)]
+    open_low = min((b["l"] for b in first30), default=reg_price)
+    open_fade = 1 - open_low / reg_price if reg_price else 0
+    fade = open_fade >= CONFIG["open_fade_pct"]
+    return {
+        "fake_breaks": fakes, "fake_times": times[:8],
+        "halts": halts, "halt_dumps": halt_dumps, "halt_times": halt_times[:8],
+        "open_fade": round(open_fade * 100, 1), "open_fade_trap": fade,
+        "trap_points": fakes + halt_dumps + int(fade),
+    }
+
+
 def mark_bad_days(day_list):
     """최근 평균보다 토끼가 많은 날 = 배드."""
     hist = []
@@ -437,6 +497,7 @@ def analyze_day(d, vol_hist, refs):
         max_high = max(b["h"] for b in day_bars) if day_bars else x["reg_price"]
         max_gain = max_high / x["prev_close"] - 1
         points = count_points(after_reg, CONFIG["dip_pct"], CONFIG["bounce_pct"])
+        traps = find_traps(series[t], d, x["reg_price"])
         hold = in_top.get(t, 0)
         passes = int(hold >= CONFIG["hold_pass_min"]) + int(points >= CONFIG["points_pass"]) \
             + int(max_gain >= CONFIG["max_gain_pass"])
@@ -453,6 +514,7 @@ def analyze_day(d, vol_hist, refs):
             "shares": x["shares"],
             "hold_min": hold,
             "points": points,
+            **traps,
             "max_gain": round(max_gain * 100, 1),
             "close_gain": round((close / x["prev_close"] - 1) * 100, 1),
             "passes": passes,
@@ -475,6 +537,7 @@ def analyze_day(d, vol_hist, refs):
         "status": "ok",
         "super": any(r["grade"] in ("super", "ultra") for r in graded),
         "ultra": any(r["grade"] == "ultra" for r in graded),
+        "trap_points": sum(r["trap_points"] for r in graded),
         "verdict": best["verdict"],
         "best": best["ticker"],
         "leaders": out,
@@ -507,7 +570,7 @@ def write_csv(days):
         w = csv.writer(f)
         w.writerow(["날짜", "순위", "종목", "회사명", "전일종가", "등록가(09:29)", "장전상승률%",
                     "최고상승률%", "종가상승률%", "3위안유지(분)", "먹을포인트(회)",
-                    "장전거래량", "장전거래대금$", "평소대비배수", "발행주식수", "합격수", "판정", "그날판정", "토끼여부", "그날토끼수", "그날배드", "등급", "미친토끼여부", "그날미친토끼수", "출처"])
+                    "장전거래량", "장전거래대금$", "평소대비배수", "발행주식수", "합격수", "판정", "그날판정", "토끼여부", "그날토끼수", "그날배드", "등급", "미친토끼여부", "그날미친토끼수", "출처", "가짜돌파", "거래정지", "정지후급락", "개장밀림%", "함정포인트"])
         names = {"good": "좋음", "normal": "보통", "bad": "나쁨"}
         for day in days["days"]:
             if day.get("status") not in ("ok", "no_leader") or not day.get("leaders"):
@@ -520,7 +583,9 @@ def write_csv(days):
                             "토끼" if L.get("rabbit") else "", day.get("rabbit_count", ""),
                             {True: "배드", False: "", None: "기록부족"}.get(day.get("bad"), ""),
                             {"ultra": "초슈퍼대장", "super": "슈퍼대장", "leader": "대장", "candidate": "후보"}.get(L.get("grade"), ""),
-                            "미친토끼" if L.get("mad") else "", day.get("mad_count", ""), L.get("source", "장전")])
+                            "미친토끼" if L.get("mad") else "", day.get("mad_count", ""), L.get("source", "장전"),
+                            L.get("fake_breaks", ""), L.get("halts", ""), L.get("halt_dumps", ""),
+                            L.get("open_fade", ""), L.get("trap_points", "")])
 
 
 def main():

@@ -117,6 +117,7 @@
     <span><i class="dot" style="background:none;box-shadow:inset 0 0 0 2px var(--bad)"></i>슈퍼대장 (300%↑)</span>
     <span><i class="dot" style="background:var(--bad)"></i>★ 초슈퍼대장 (1000%↑)</span>
     <span>⚡ 미친 토끼</span>
+    <span>🪤 함정장 (가짜 돌파·정지 후 급락·개장 밀림 많은 날)</span>
   </div>
 </div>
 
@@ -164,6 +165,14 @@ function render() {
   renderCalendar(); renderStats(); renderDetail(); renderChart(); renderHistory(); renderForecast(); renderWeekday();
 }
 
+function trapInfo(rec) {
+  // 함정장: 그날 함정 포인트가 최근 20거래일 평균의 1.5배 이상이면서 3점 이상
+  if (!rec || rec.trap_points == null) return null;
+  const all = (DATA.days || []).filter(d => d.trap_points != null && d.date < rec.date).slice(-20);
+  const avg = all.length ? all.reduce((a, d) => a + d.trap_points, 0) / all.length : null;
+  const hot = rec.trap_points >= 3 && (avg == null || rec.trap_points >= avg * 1.5);
+  return { pts: rec.trap_points, avg, hot };
+}
 function gradeOf(L) { return L.max_gain >= 1000 ? "ultra" : L.grade; }
 function isUltraDay(rec) { return !!rec && (rec.leaders || []).some(L => L.grade !== "candidate" && L.max_gain >= 1000); }
 function prepGrades() { (DATA.days || []).forEach(d => (d.leaders || []).forEach(L => { L.grade = gradeOf(L); })); }
@@ -188,7 +197,7 @@ function renderCalendar() {
     }
     const el = document.createElement("div");
     el.className = `day ${cls} ${rec && rec.super ? "super" : ""} ${isUltraDay(rec) ? "ultra" : ""} ${key === today ? "today" : ""} ${key === selected ? "sel" : ""}`;
-    el.innerHTML = `<span class="n">${d}</span>${rec && rec.bad ? '<span class="rb">🐰</span>' : ''}${rec && rec.mad_count ? '<span class="mb">⚡</span>' : ''}${isUltraDay(rec) ? '<span class="rb" style="right:auto;left:22px">★</span>' : ''}<span class="tag">${tag}</span>`;
+    el.innerHTML = `<span class="n">${d}</span>${rec && rec.bad ? '<span class="rb">🐰</span>' : ''}${rec && rec.mad_count ? '<span class="mb">⚡</span>' : ''}${isUltraDay(rec) ? '<span class="rb" style="right:auto;left:22px">★</span>' : ''}${trapInfo(rec)?.hot ? '<span class="rb" style="top:auto;bottom:16px;right:3px">🪤</span>' : ''}<span class="tag">${tag}</span>`;
     if (rec) el.onclick = () => { selected = key; render(); };
     g.appendChild(el);
   }
@@ -207,7 +216,7 @@ function renderStats() {
     `<div><b style="color:var(--normal)">${c("normal")}</b><span>보통</span></div>` +
     `<div><b style="color:var(--bad)">${c("bad")}</b><span>나쁨</span></div>` +
     `<div><b style="color:var(--none)">${c("no_leader")}</b><span>대장 없음</span></div>` +
-    `<div style="grid-column:1/-1;font-size:13px;color:var(--muted);margin-top:6px"><span style="color:var(--bad);font-weight:700">슈퍼대장 ${ds.filter(d => d.super).length}일</span> · 🐰 배드 ${ds.filter(d => d.bad).length}일 · 토끼 ${ds.reduce((a, d) => a + (d.rabbit_count || 0), 0)}마리 · ⚡ 미친 토끼 ${ds.reduce((a, d) => a + (d.mad_count || 0), 0)}마리</div>`;
+    `<div style="grid-column:1/-1;font-size:13px;color:var(--muted);margin-top:6px"><span style="color:var(--bad);font-weight:700">슈퍼대장 ${ds.filter(d => d.super).length}일</span> · 🐰 배드 ${ds.filter(d => d.bad).length}일 · 토끼 ${ds.reduce((a, d) => a + (d.rabbit_count || 0), 0)}마리 · ⚡ 미친 토끼 ${ds.reduce((a, d) => a + (d.mad_count || 0), 0)}마리 · 🪤 함정장 ${ds.filter(d => trapInfo(d)?.hot).length}일</div>`;
 }
 
 function rabbitBlock(rec) {
@@ -243,7 +252,8 @@ function renderDetail() {
   }
   const cfg = DATA.config || {};
   const holdPass = cfg.hold_pass_min || 120, ptPass = cfg.points_pass || 2, gainPass = (cfg.max_gain_pass || 1) * 100;
-  el.innerHTML = `<h2>${title} · <span class="pill ${rec.verdict}">${VERDICT[rec.verdict]}</span>${rec.bad ? " 🐰" : ""}${rec.super ? ' <span class="grade super">슈퍼대장</span>' : ""}</h2>` +
+  el.innerHTML = `<h2>${title} · <span class="pill ${rec.verdict}">${VERDICT[rec.verdict]}</span>${rec.bad ? " 🐰" : ""}${rec.super ? ' <span class="grade super">슈퍼대장</span>' : ""}${trapInfo(rec)?.hot ? " 🪤" : ""}</h2>` +
+    (trapInfo(rec) ? `<div class="sub" style="margin:-4px 0 8px">🪤 그날 함정 포인트 <b>${trapInfo(rec).pts}점</b>${trapInfo(rec).avg != null ? ` (평소 ${trapInfo(rec).avg.toFixed(1)}점)` : ""}${trapInfo(rec).hot ? " · <b style='color:var(--bad)'>함정장</b>" : ""}</div>` : "") +
     leaderCards(rec) + rabbitBlock(rec);
 }
 
@@ -262,6 +272,7 @@ function leaderCards(rec) {
         </div>
         <div class="sub">장전 +${L.pre_gain}% (등록가 $${L.reg_price}, 전일 $${L.prev_close}) · 종가 ${L.close_gain >= 0 ? "+" : ""}${L.close_gain}%<br>
           장전 거래량 ${fmtNum(L.pre_volume)}주 · 거래대금 $${fmtNum(L.pre_dollar)} · 평소 대비 ${L.rvol ?? "-"}배 · 발행주식 ${fmtNum(L.shares)}</div>
+        ${L.trap_points != null ? `<div class="sub" style="color:${L.trap_points >= 3 ? "var(--bad)" : "var(--muted)"}">🪤 함정 ${L.trap_points}점 · 가짜 돌파 ${L.fake_breaks}회${L.fake_times && L.fake_times.length ? " (" + L.fake_times.join(", ") + ")" : ""} · 정지 후 급락 ${L.halt_dumps}회${L.halts ? `/정지 ${L.halts}회` : ""} · 개장 30분 밀림 ${L.open_fade > 0 ? "-" + L.open_fade + "%" : "없음"}${L.open_fade_trap ? " ⚠" : ""}</div>` : ""}
       </div>`).join("");
 }
 
