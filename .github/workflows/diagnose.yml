@@ -1,0 +1,32 @@
+name: 종목 점검
+
+on:
+  workflow_dispatch:
+    inputs:
+      ticker:
+        description: "종목 (예: INV)"
+        required: true
+      date:
+        description: "날짜 (예: 2026-12-03)"
+        required: true
+
+concurrency:
+  group: diagnose
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 점검
+        env:
+          MASSIVE_API_KEY: ${{ secrets.MASSIVE_API_KEY }}
+          PYTHONUNBUFFERED: "1"
+          TICKER: ${{ github.event.inputs.ticker }}
+          DAY: ${{ github.event.inputs.date }}
+        run: cd scripts && python diagnose.py "$TICKER" "$DAY"
