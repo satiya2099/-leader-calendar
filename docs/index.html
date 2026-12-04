@@ -60,6 +60,9 @@
   .lg i { display: inline-block; width: 14px; height: 3px; border-radius: 2px; vertical-align: 3px; margin-right: 5px; }
   :root { --up: #d2463c; --down: #3b6fd8; }
   @media (prefers-color-scheme: dark) { :root { --up: #e0605a; --down: #6b93e8; } }
+  .day.ultra { background: var(--bad) !important; color: #fff !important; box-shadow: none; }
+  .day.ultra .tag { color: #fff; }
+  .grade.ultra { background: #7a1d16; color: #fff; }
   .day.empty { color: var(--muted); opacity: .45; }
   .day.today { border-color: var(--ink); }
   .day.sel { outline: 2px solid var(--ink); outline-offset: 1px; }
@@ -111,7 +114,8 @@
     <span><i class="dot" style="background:var(--bad)"></i>나쁨</span>
     <span><i class="dot" style="background:var(--none)"></i>대장 없음</span>
     <span>🐰 배드 (토끼 많은 날)</span>
-    <span><i class="dot" style="background:none;box-shadow:inset 0 0 0 2px var(--bad)"></i>슈퍼대장 출현</span>
+    <span><i class="dot" style="background:none;box-shadow:inset 0 0 0 2px var(--bad)"></i>슈퍼대장 (300%↑)</span>
+    <span><i class="dot" style="background:var(--bad)"></i>★ 초슈퍼대장 (1000%↑)</span>
     <span>⚡ 미친 토끼</span>
   </div>
 </div>
@@ -146,6 +150,7 @@ async function load() {
     const r = await fetch("data/days.json?t=" + Date.now(), { cache: "no-store" });
     DATA = await r.json();
   } catch (e) { DATA = { days: [], config: {} }; }
+  prepGrades();
   byDate = Object.fromEntries((DATA.days || []).map(d => [d.date, d]));
   const last = (DATA.days || []).filter(d => d.status !== "holiday").slice(-1)[0];
   const base = last ? new Date(last.date + "T12:00:00") : nyToday();
@@ -158,6 +163,10 @@ async function load() {
 function render() {
   renderCalendar(); renderStats(); renderDetail(); renderChart(); renderHistory(); renderForecast(); renderWeekday();
 }
+
+function gradeOf(L) { return L.max_gain >= 1000 ? "ultra" : L.grade; }
+function isUltraDay(rec) { return !!rec && (rec.leaders || []).some(L => L.grade !== "candidate" && L.max_gain >= 1000); }
+function prepGrades() { (DATA.days || []).forEach(d => (d.leaders || []).forEach(L => { L.grade = gradeOf(L); })); }
 
 function renderCalendar() {
   const y = view.getFullYear(), m = view.getMonth();
@@ -178,8 +187,8 @@ function renderCalendar() {
       else if (rec.status === "holiday") { cls = "empty"; tag = "휴장"; }
     }
     const el = document.createElement("div");
-    el.className = `day ${cls} ${rec && rec.super ? "super" : ""} ${key === today ? "today" : ""} ${key === selected ? "sel" : ""}`;
-    el.innerHTML = `<span class="n">${d}</span>${rec && rec.bad ? '<span class="rb">🐰</span>' : ''}${rec && rec.mad_count ? '<span class="mb">⚡</span>' : ''}<span class="tag">${tag}</span>`;
+    el.className = `day ${cls} ${rec && rec.super ? "super" : ""} ${isUltraDay(rec) ? "ultra" : ""} ${key === today ? "today" : ""} ${key === selected ? "sel" : ""}`;
+    el.innerHTML = `<span class="n">${d}</span>${rec && rec.bad ? '<span class="rb">🐰</span>' : ''}${rec && rec.mad_count ? '<span class="mb">⚡</span>' : ''}${isUltraDay(rec) ? '<span class="rb" style="right:auto;left:22px">★</span>' : ''}<span class="tag">${tag}</span>`;
     if (rec) el.onclick = () => { selected = key; render(); };
     g.appendChild(el);
   }
@@ -238,7 +247,7 @@ function renderDetail() {
     leaderCards(rec) + rabbitBlock(rec);
 }
 
-const GRADE = { super: "슈퍼대장", leader: "대장", candidate: "후보" };
+const GRADE = { ultra: "초슈퍼대장", super: "슈퍼대장", leader: "대장", candidate: "후보" };
 function leaderCards(rec) {
   const cfg = DATA.config || {};
   const holdPass = cfg.hold_pass_min || 120, ptPass = cfg.points_pass || 2, gainPass = (cfg.max_gain_pass || 1) * 100;
@@ -276,15 +285,60 @@ function smoothPath(P) {
   return d;
 }
 
+function findTurns(days, K) {
+  // 5일 평균 기준 흐름 전환점
+  //  ↘ 미친 토끼 감소 시작: 미친 토끼 평균이 오르거나 유지되다 꺾여 내려간 첫날
+  //  ⇅ 추월: 대장 평균이 미친 토끼 평균을 처음 넘어선 날
+  const avg = days.map((d, i) => {
+    const w = days.slice(Math.max(0, i - K + 1), i + 1);
+    const lead = w.reduce((a, q) => a + (q.leaders || []).filter(L => L.grade !== "candidate").length, 0) / w.length;
+    const mad = w.reduce((a, q) => a + (q.mad_count || 0), 0) / w.length;
+    return { lead, mad };
+  });
+  const list = [], byDate = {};
+  for (let i = 2; i < days.length; i++) {
+    const a = avg[i], b = avg[i - 1], c = avg[i - 2];
+    const down = a.mad < b.mad - 1e-9 && b.mad >= c.mad - 1e-9 && b.mad > 0;
+    const cross = a.lead > a.mad && b.lead <= b.mad;
+    if (!down && !cross) continue;
+    // 전환 후 5거래일 안에 슈퍼/초슈퍼 대장이 나왔는지
+    let hit = null;
+    for (let j = i + 1; j < Math.min(days.length, i + 6); j++) {
+      const L = (days[j].leaders || []).find(L => L.grade === "ultra" || L.grade === "super");
+      if (L) { hit = { L, after: j - i, date: days[j].date }; break; }
+    }
+    const t = { date: days[i].date, down, cross, hit, pending: !hit && days.length - 1 - i < 5,
+      label: cross ? "⇅ 흐름 역전: 대장이 미친 토끼를 추월" : "↘ 미친 토끼 감소 시작" };
+    list.push(t); byDate[t.date] = t;
+  }
+  return { list, byDate };
+}
+
+function days_last() { const d = DATA.days || []; return d.length ? d[d.length - 1].date : ""; }
+function turnList(turns) {
+  if (!turns.list.length) return `<div class="note" style="margin-top:6px">아직 흐름 전환점이 없어요.</div>`;
+  const rows = turns.list.slice(-6).reverse().map(t => {
+    const dt = t.date.slice(5).replace("-", "/");
+    const hit = t.hit ? `→ ${t.hit.after + "거래일 뒤"} <b style="color:var(--bad)">${t.hit.L.grade === "ultra" ? "★초슈퍼" : "슈퍼"} ${t.hit.L.ticker} +${t.hit.L.max_gain}%</b>` : t.pending ? `<span style="color:var(--muted)">→ 지켜보는 중 (${t.date === days_last() ? "오늘" : "5거래일 대기"})</span>` : `<span style="color:var(--muted)">→ 5거래일 안 슈퍼대장 없음</span>`;
+    return `<div class="sub" style="margin-top:3px">${dt} ${t.cross ? "⇅ 대장 추월" : "↘ 토끼 감소"} ${hit}</div>`;
+  }).join("");
+  const done = turns.list.filter(t => !t.pending);
+  const hits = done.filter(t => t.hit).length;
+  const rate = done.length ? `<div class="note" style="margin-top:6px">지금까지 전환점 ${done.length}번 중 ${hits}번은 5거래일 안에 슈퍼대장이 나왔어요.</div>` : "";
+  return `<div style="margin-top:10px;font-size:13px;font-weight:700">흐름 전환점</div>${rows}${rate}`;
+}
+
 function renderChart() {
   const el = document.getElementById("chart");
-  const ds = (DATA.days || []).filter(d => d.status === "ok" || d.status === "no_leader").slice(-22);
+  const allDs = (DATA.days || []).filter(d => d.status === "ok" || d.status === "no_leader");
+  const ds = allDs.slice(-22);
   const title = `대장 vs 미친 토끼 출현 추세`;
   if (ds.length < 3) { el.innerHTML = `<h2>${title}</h2><div class="sub">거래일 3일 이상 쌓이면 그래프가 나와요.</div>`; return; }
   const K = 5; // 5거래일 이동평균
+  const turns = findTurns(allDs, K);
   const raw = ds.map(d => ({
     d,
-    lead: (d.leaders || []).filter(L => L.grade === "leader" || L.grade === "super").length,
+    lead: (d.leaders || []).filter(L => L.grade === "leader" || L.grade === "super" || L.grade === "ultra").length,
     sup: (d.leaders || []).filter(L => L.grade === "super").length,
     mad: d.mad_count || 0,
   }));
@@ -306,7 +360,19 @@ function renderChart() {
   });
   const area = (key, c) => { const P = raw.map((p, i) => [x(i), y(p[key])]); const d = smoothPath(P);
     return `<path d="${d} L${x(n - 1)},${y(0)} L${x(0)},${y(0)} Z" fill="${c}" opacity=".10"/><path d="${d}" fill="none" stroke="${c}" stroke-width="2.5" stroke-linecap="round"/>`; };
+  // 전환점: 세로 점선 + 표시
+  raw.forEach((p, i) => {
+    const tp = turns.byDate[p.d.date]; if (!tp) return;
+    g += `<line x1="${x(i)}" x2="${x(i)}" y1="${top0}" y2="${y(0)}" stroke="var(--down)" stroke-width="1.2" stroke-dasharray="2 3" opacity=".8"/>`;
+    g += `<text x="${x(i)}" y="${y(0) - 4}" font-size="10" font-weight="700" text-anchor="middle" fill="var(--ink)">${tp.cross ? "⇅" : "↘"}</text>`;
+  });
   g += area("leadAvg", "var(--up)") + area("madAvg", "var(--down)");
+  // 슈퍼(S)·초슈퍼(★) 출현: 위쪽 띠에 표시
+  raw.forEach((p, i) => {
+    const gs = (p.d.leaders || []).map(L => L.grade);
+    const mk = gs.includes("ultra") ? "★" : gs.includes("super") ? "S" : "";
+    if (mk) g += `<text x="${x(i)}" y="${top0 - 2}" font-size="${mk === "★" ? 13 : 10}" font-weight="800" text-anchor="middle" fill="var(--bad)">${mk}</text>`;
+  });
   const last = raw[n - 1];
   g += `<circle cx="${x(n - 1)}" cy="${y(last.leadAvg)}" r="4" fill="var(--up)" stroke="var(--card)" stroke-width="2"/>`;
   g += `<circle cx="${x(n - 1)}" cy="${y(last.madAvg)}" r="4" fill="var(--down)" stroke="var(--card)" stroke-width="2"/>`;
@@ -316,21 +382,23 @@ function renderChart() {
   const prev = raw[Math.max(0, n - 6)];
   const trend = (a, b) => a - b > 0.15 ? "↗ 늘어나는 중" : b - a > 0.15 ? "↘ 줄어드는 중" : "→ 비슷함";
   el.innerHTML = `<h2>${title} (최근 ${n}거래일)</h2>
-    <div class="lg"><span><i style="background:var(--up)"></i>대장 출현 (5일 평균)</span><span><i style="background:var(--down)"></i>미친 토끼 출현 (5일 평균)</span><span>옅은 점 = 그날 실제 개수</span></div>
+    <div class="lg"><span><i style="background:var(--up)"></i>대장 출현 (5일 평균)</span><span><i style="background:var(--down)"></i>미친 토끼 출현 (5일 평균)</span><span>옅은 점 = 그날 실제 개수</span>
+      <span>↘ 미친 토끼 감소 시작 · ⇅ 대장이 미친 토끼 추월 · 위쪽 <b style="color:var(--bad)">S</b> 슈퍼 / <b style="color:var(--bad)">★</b> 초슈퍼</span></div>
     <div class="chartwrap"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="날짜별 대장과 미친 토끼 출현 횟수의 5일 평균 추세">${g}</svg><div class="tip"></div></div>
     <div class="sub">대장 하루 평균 <b>${last.leadAvg.toFixed(1)}개</b> ${trend(last.leadAvg, prev.leadAvg)} ·
-      미친 토끼 하루 평균 <b>${last.madAvg.toFixed(1)}마리</b> ${trend(last.madAvg, prev.madAvg)}</div>`;
+      미친 토끼 하루 평균 <b>${last.madAvg.toFixed(1)}마리</b> ${trend(last.madAvg, prev.madAvg)}</div>${turnList(turns)}`;
   const svg = el.querySelector("svg"), tip = el.querySelector(".tip"), xh = el.querySelector("#xh");
   const show = ev => {
     const r = svg.getBoundingClientRect(), sx = (ev.clientX - r.left) / r.width * W;
     const i = Math.max(0, Math.min(n - 1, Math.round((sx - padL) / step))), p = raw[i];
     xh.setAttribute("x1", x(i)); xh.setAttribute("x2", x(i)); xh.style.display = "";
     const dt = new Date(p.d.date + "T12:00:00");
-    const leads = (p.d.leaders || []).filter(L => L.grade !== "candidate").map(L => L.ticker + (L.grade === "super" ? "(S)" : "")).join(", ");
+    const leads = (p.d.leaders || []).filter(L => L.grade !== "candidate").map(L => L.ticker + (L.grade === "ultra" ? "(★)" : L.grade === "super" ? "(S)" : "")).join(", ");
     const mads = (p.d.mad_rabbits || []).map(r => r.ticker).join(", ");
     tip.innerHTML = `<b>${dt.getMonth() + 1}/${dt.getDate()} (${WD[dt.getDay()]})</b><br>` +
       `<span style="color:var(--up)">●</span> 대장 ${p.lead}개${leads ? " · " + leads : ""} <span style="color:var(--muted)">(평균 ${p.leadAvg.toFixed(1)})</span><br>` +
-      `<span style="color:var(--down)">●</span> 미친 토끼 ${p.mad}마리${mads ? " · " + mads : ""} <span style="color:var(--muted)">(평균 ${p.madAvg.toFixed(1)})</span>`;
+      `<span style="color:var(--down)">●</span> 미친 토끼 ${p.mad}마리${mads ? " · " + mads : ""} <span style="color:var(--muted)">(평균 ${p.madAvg.toFixed(1)})</span>` +
+      (turns.byDate[p.d.date] ? `<br><b>${turns.byDate[p.d.date].label}</b>` : "");
     tip.style.display = "block";
     const px = x(i) / W * r.width, tw = tip.offsetWidth;
     tip.style.left = Math.max(0, Math.min(r.width - tw, px - tw / 2)) + "px"; tip.style.top = "0px";
@@ -353,12 +421,12 @@ function renderHistory() {
     const dt = new Date(d.date + "T12:00:00");
     return d.leaders.map((L, i) => `<tr${i === 0 ? ' style="border-top:2px solid var(--line)"' : ""}>
       <td>${i === 0 ? `${dt.getMonth() + 1}/${dt.getDate()}${d.bad ? "🐰" : ""}` : ""}</td><td>${i + 1}</td>
-      <td style="font-weight:700;color:${L.grade === "super" ? "var(--bad)" : L.grade === "candidate" ? "var(--muted)" : "inherit"}">${L.ticker}${L.rabbit ? "🐰" : ""}${L.mad ? "⚡" : ""}<div style="font-size:10px;font-weight:600">${GRADE[L.grade] || ""}</div></td><td>+${L.pre_gain}%</td>
-      <td style="font-weight:800;color:${L.grade === "super" ? "var(--bad)" : L.grade === "leader" ? "var(--good)" : "var(--muted)"}">+${L.max_gain}%</td>
+      <td style="font-weight:700;color:${(L.grade === "super" || L.grade === "ultra") ? "var(--bad)" : L.grade === "candidate" ? "var(--muted)" : "inherit"}">${L.ticker}${L.rabbit ? "🐰" : ""}${L.mad ? "⚡" : ""}<div style="font-size:10px;font-weight:600">${GRADE[L.grade] || ""}</div></td><td>+${L.pre_gain}%</td>
+      <td style="font-weight:800;color:${(L.grade === "super" || L.grade === "ultra") ? "var(--bad)" : L.grade === "leader" ? "var(--good)" : "var(--muted)"}">+${L.max_gain}%</td>
       <td>${L.grade === "candidate" ? "-" : `<span class="pill ${L.verdict}">${VERDICT[L.verdict]}</span>`}</td></tr>`).join("");
   }).join("");
   el.innerHTML = `<h2>${title}</h2>
-    <div class="sub" style="margin:0 0 8px">대장주 ${all.length}개 (슈퍼대장 ${all.filter(L => L.grade === "super").length}개) · 평균 최고 상승률 <b>+${avg}%</b> ·
+    <div class="sub" style="margin:0 0 8px">대장주 ${all.length}개 (슈퍼대장 ${all.filter(L => L.grade === "super").length}개 · 초슈퍼대장 ${all.filter(L => L.grade === "ultra").length}개) · 평균 최고 상승률 <b>+${avg}%</b> ·
       최고 기록 <b>${top.ticker} +${top.max_gain}%</b> (${topDay.date.slice(5).replace("-", "/")})</div>
     <table><tr><th>날짜</th><th>순위</th><th>종목</th><th>장전</th><th>최고<br>상승률</th><th>판정</th></tr>${rows}</table>
     <div class="sub" style="margin-top:8px"><a href="data/leaders.csv" download style="color:inherit">전체 기록 내려받기 (엑셀용 CSV)</a></div>`;

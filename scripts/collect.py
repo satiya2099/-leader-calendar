@@ -48,6 +48,7 @@ CONFIG = {
     "rabbit_min_days": 5,         # 배드 판정에 필요한 최소 기록 일수
     "leader_min_gain": 1.80,      # 대장: 장전 1~3위 중 최고 상승률 180% 이상
     "super_gain": 3.00,           # 슈퍼대장: 최고 상승률 300% 초과
+    "ultra_gain": 10.00,          # 초슈퍼대장: 최고 상승률 1000% 이상
     "mad_spike": 0.30,            # 미친 토끼: 5분 안에 +30% 이상 급등
     "mad_spike_min": 5,
     "mad_crash_min": 15,          # 꼭대기 후 15분 안에
@@ -449,7 +450,8 @@ def analyze_day(d, vol_hist, refs):
             "verdict": verdict(passes),
             "rabbit": any(r["ticker"] == t for r in rabbits),
             "mad": any(r["ticker"] == t for r in mads),
-            "grade": "super" if max_gain > CONFIG["super_gain"]
+            "grade": "ultra" if max_gain >= CONFIG["ultra_gain"]
+                     else "super" if max_gain > CONFIG["super_gain"]
                      else "leader" if max_gain >= CONFIG["leader_min_gain"] else "candidate",
         })
 
@@ -461,7 +463,8 @@ def analyze_day(d, vol_hist, refs):
     return {
         "date": d.isoformat(),
         "status": "ok",
-        "super": any(r["grade"] == "super" for r in graded),
+        "super": any(r["grade"] in ("super", "ultra") for r in graded),
+        "ultra": any(r["grade"] == "ultra" for r in graded),
         "verdict": best["verdict"],
         "best": best["ticker"],
         "leaders": out,
@@ -506,7 +509,7 @@ def write_csv(days):
                             names[L["verdict"]], names.get(day.get("verdict"), "대장없음"),
                             "토끼" if L.get("rabbit") else "", day.get("rabbit_count", ""),
                             {True: "배드", False: "", None: "기록부족"}.get(day.get("bad"), ""),
-                            {"super": "슈퍼대장", "leader": "대장", "candidate": "후보"}.get(L.get("grade"), ""),
+                            {"ultra": "초슈퍼대장", "super": "슈퍼대장", "leader": "대장", "candidate": "후보"}.get(L.get("grade"), ""),
                             "미친토끼" if L.get("mad") else "", day.get("mad_count", "")])
 
 
