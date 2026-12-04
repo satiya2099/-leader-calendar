@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-03T21:45-05:00",
+ "updated": "2026-12-03T22:37-05:00",
  "config": {
   "price_min": 0.5,
   "price_max": 20.0,
@@ -21,6 +21,12 @@
   ],
   "rabbit_avg_days": 20,
   "rabbit_min_days": 5,
+  "leader_min_gain": 1.8,
+  "super_gain": 3.0,
+  "mad_spike": 0.3,
+  "mad_spike_min": 5,
+  "mad_crash_min": 15,
+  "mad_crash_level": -0.05,
   "candidate_gain_min": 0.2,
   "candidate_limit": 25,
   "allowed_types": [
@@ -34,6 +40,7 @@
   {
    "date": "2026-11-16",
    "status": "ok",
+   "super": true,
    "verdict": "good",
    "best": "GMM",
    "leaders": [
@@ -53,7 +60,9 @@
      "close_gain": 55.3,
      "passes": 3,
      "verdict": "good",
-     "rabbit": true
+     "rabbit": true,
+     "mad": false,
+     "grade": "super"
     },
     {
      "ticker": "AKAN",
@@ -71,7 +80,9 @@
      "close_gain": 99.3,
      "passes": 3,
      "verdict": "good",
-     "rabbit": false
+     "rabbit": false,
+     "mad": false,
+     "grade": "candidate"
     },
     {
      "ticker": "HIHO",
@@ -89,7 +100,9 @@
      "close_gain": 52.9,
      "passes": 2,
      "verdict": "normal",
-     "rabbit": false
+     "rabbit": false,
+     "mad": false,
+     "grade": "candidate"
     }
    ],
    "candidates": 14,
@@ -111,15 +124,36 @@
    ],
    "rabbit_count": 2,
    "rabbit_base": 14,
+   "mad_rabbits": [
+    {
+     "ticker": "FGL",
+     "start_time": "06:10",
+     "spike": 33.7,
+     "top_time": "06:14",
+     "top_gain": 32.3,
+     "crash_time": "06:29",
+     "crash_gain": -6.9,
+     "minutes": 15
+    },
+    {
+     "ticker": "WBUY",
+     "start_time": "11:56",
+     "spike": 31.7,
+     "top_time": "12:01",
+     "top_gain": 49.1,
+     "crash_time": "12:02",
+     "crash_gain": -5.6,
+     "minutes": 1
+    }
+   ],
+   "mad_count": 2,
    "rvol_days_available": 20,
    "rabbit_avg": null,
    "bad": null
   },
   {
    "date": "2026-11-17",
-   "status": "ok",
-   "verdict": "good",
-   "best": "GP",
+   "status": "no_leader",
    "leaders": [
     {
      "ticker": "GP",
@@ -129,7 +163,7 @@
      "pre_gain": 91.5,
      "pre_volume": 62881426,
      "pre_dollar": 173585666,
-     "rvol": 11.9,
+     "rvol": 12.4,
      "shares": 2100709,
      "hold_min": 630,
      "points": 7,
@@ -137,7 +171,9 @@
      "close_gain": 98.7,
      "passes": 3,
      "verdict": "good",
-     "rabbit": false
+     "rabbit": false,
+     "mad": false,
+     "grade": "candidate"
     },
     {
      "ticker": "PAVS",
@@ -147,7 +183,7 @@
      "pre_gain": 67.3,
      "pre_volume": 9173579,
      "pre_dollar": 30552077,
-     "rvol": 390.7,
+     "rvol": 397.3,
      "shares": 856897,
      "hold_min": 6,
      "points": 11,
@@ -155,7 +191,9 @@
      "close_gain": 6.2,
      "passes": 1,
      "verdict": "normal",
-     "rabbit": true
+     "rabbit": true,
+     "mad": true,
+     "grade": "candidate"
     },
     {
      "ticker": "AYTU",
@@ -165,7 +203,7 @@
      "pre_gain": 46.7,
      "pre_volume": 2438561,
      "pre_dollar": 6408073,
-     "rvol": 44.7,
+     "rvol": 46.6,
      "shares": 10868208,
      "hold_min": 603,
      "points": 0,
@@ -173,7 +211,9 @@
      "close_gain": 45.6,
      "passes": 1,
      "verdict": "normal",
-     "rabbit": false
+     "rabbit": false,
+     "mad": false,
+     "grade": "candidate"
     }
    ],
    "candidates": 13,
@@ -195,15 +235,36 @@
    ],
    "rabbit_count": 2,
    "rabbit_base": 13,
-   "rvol_days_available": 20,
+   "mad_rabbits": [
+    {
+     "ticker": "PAVS",
+     "start_time": "09:27",
+     "spike": 33.3,
+     "top_time": "09:30",
+     "top_gain": 77.0,
+     "crash_time": "09:42",
+     "crash_gain": -8.4,
+     "minutes": 12
+    },
+    {
+     "ticker": "BRFH",
+     "start_time": "07:07",
+     "spike": 30.9,
+     "top_time": "07:08",
+     "top_gain": 32.2,
+     "crash_time": "07:10",
+     "crash_gain": -9.6,
+     "minutes": 2
+    }
+   ],
+   "mad_count": 2,
+   "super": false,
    "rabbit_avg": null,
    "bad": null
   },
   {
    "date": "2026-11-18",
-   "status": "ok",
-   "verdict": "normal",
-   "best": "CUE",
+   "status": "no_leader",
    "leaders": [
     {
      "ticker": "HIHO",
@@ -213,7 +274,7 @@
      "pre_gain": 54.5,
      "pre_volume": 35009929,
      "pre_dollar": 58849471,
-     "rvol": 10.9,
+     "rvol": 11.4,
      "shares": 4626676,
      "hold_min": 29,
      "points": 3,
@@ -221,7 +282,9 @@
      "close_gain": 26.0,
      "passes": 1,
      "verdict": "normal",
-     "rabbit": false
+     "rabbit": false,
+     "mad": false,
+     "grade": "candidate"
     },
     {
      "ticker": "GMM",
@@ -231,7 +294,7 @@
      "pre_gain": 23.0,
      "pre_volume": 17250317,
      "pre_dollar": 29583883,
-     "rvol": 6.9,
+     "rvol": 7.2,
      "shares": 12751007,
      "hold_min": 5,
      "points": 6,
@@ -239,7 +302,9 @@
      "close_gain": 24.5,
      "passes": 1,
      "verdict": "normal",
-     "rabbit": false
+     "rabbit": false,
+     "mad": false,
+     "grade": "candidate"
     },
     {
      "ticker": "CUE",
@@ -249,7 +314,7 @@
      "pre_gain": 19.8,
      "pre_volume": 1876540,
      "pre_dollar": 6138826,
-     "rvol": 38.7,
+     "rvol": 39.8,
      "shares": 7264414,
      "hold_min": 600,
      "points": 4,
@@ -257,22 +322,24 @@
      "close_gain": 69.3,
      "passes": 2,
      "verdict": "normal",
-     "rabbit": false
+     "rabbit": false,
+     "mad": false,
+     "grade": "candidate"
     }
    ],
    "candidates": 14,
    "rabbits": [],
    "rabbit_count": 0,
    "rabbit_base": 15,
-   "rvol_days_available": 21,
+   "mad_rabbits": [],
+   "mad_count": 0,
+   "super": false,
    "rabbit_avg": null,
    "bad": null
   },
   {
    "date": "2026-11-19",
-   "status": "ok",
-   "verdict": "good",
-   "best": "SEAT",
+   "status": "no_leader",
    "leaders": [
     {
      "ticker": "SEAT",
@@ -282,7 +349,7 @@
      "pre_gain": 96.9,
      "pre_volume": 65710951,
      "pre_dollar": 144970844,
-     "rvol": 949.3,
+     "rvol": 972.8,
      "shares": 11458476,
      "hold_min": 630,
      "points": 5,
@@ -290,7 +357,9 @@
      "close_gain": 57.0,
      "passes": 3,
      "verdict": "good",
-     "rabbit": false
+     "rabbit": false,
+     "mad": false,
+     "grade": "candidate"
     },
     {
      "ticker": "INHD",
@@ -300,7 +369,7 @@
      "pre_gain": 36.5,
      "pre_volume": 17642958,
      "pre_dollar": 60605219,
-     "rvol": 72.4,
+     "rvol": 75.2,
      "shares": 2520581,
      "hold_min": 88,
      "points": 5,
@@ -308,7 +377,9 @@
      "close_gain": 12.2,
      "passes": 2,
      "verdict": "normal",
-     "rabbit": false
+     "rabbit": false,
+     "mad": false,
+     "grade": "candidate"
     },
     {
      "ticker": "GNLN",
@@ -318,7 +389,7 @@
      "pre_gain": 26.7,
      "pre_volume": 29982934,
      "pre_dollar": 24990807,
-     "rvol": 1856.3,
+     "rvol": 1878.7,
      "shares": 694544,
      "hold_min": 4,
      "points": 4,
@@ -326,7 +397,9 @@
      "close_gain": 16.5,
      "passes": 2,
      "verdict": "normal",
-     "rabbit": false
+     "rabbit": false,
+     "mad": false,
+     "grade": "candidate"
     }
    ],
    "candidates": 13,
@@ -341,15 +414,26 @@
    ],
    "rabbit_count": 1,
    "rabbit_base": 13,
-   "rvol_days_available": 22,
+   "mad_rabbits": [
+    {
+     "ticker": "LGHL",
+     "start_time": "11:39",
+     "spike": 38.7,
+     "top_time": "11:40",
+     "top_gain": -0.0,
+     "crash_time": "11:41",
+     "crash_gain": -11.0,
+     "minutes": 1
+    }
+   ],
+   "mad_count": 1,
+   "super": false,
    "rabbit_avg": null,
    "bad": null
   },
   {
    "date": "2026-11-20",
-   "status": "ok",
-   "verdict": "good",
-   "best": "MEDS",
+   "status": "no_leader",
    "leaders": [
     {
      "ticker": "MEDS",
@@ -359,7 +443,7 @@
      "pre_gain": 38.8,
      "pre_volume": 38601170,
      "pre_dollar": 40991473,
-     "rvol": 53.2,
+     "rvol": 50.4,
      "shares": 5724857,
      "hold_min": 630,
      "points": 17,
@@ -367,7 +451,9 @@
      "close_gain": 113.0,
      "passes": 3,
      "verdict": "good",
-     "rabbit": false
+     "rabbit": false,
+     "mad": false,
+     "grade": "candidate"
     },
     {
      "ticker": "SEGG",
@@ -377,7 +463,7 @@
      "pre_gain": 25.9,
      "pre_volume": 18593945,
      "pre_dollar": 15969713,
-     "rvol": 13.0,
+     "rvol": 13.6,
      "shares": 4205728,
      "hold_min": 8,
      "points": 8,
@@ -385,7 +471,9 @@
      "close_gain": 18.1,
      "passes": 1,
      "verdict": "normal",
-     "rabbit": false
+     "rabbit": false,
+     "mad": false,
+     "grade": "candidate"
     },
     {
      "ticker": "VWAV",
@@ -395,7 +483,7 @@
      "pre_gain": 19.4,
      "pre_volume": 89656454,
      "pre_dollar": 90661507,
-     "rvol": 58.3,
+     "rvol": 60.7,
      "shares": 3245660,
      "hold_min": 0,
      "points": 17,
@@ -403,7 +491,9 @@
      "close_gain": -80.4,
      "passes": 2,
      "verdict": "normal",
-     "rabbit": true
+     "rabbit": true,
+     "mad": true,
+     "grade": "candidate"
     }
    ],
    "candidates": 8,
@@ -418,15 +508,26 @@
    ],
    "rabbit_count": 1,
    "rabbit_base": 8,
-   "rvol_days_available": 23,
+   "mad_rabbits": [
+    {
+     "ticker": "VWAV",
+     "start_time": "06:02",
+     "spike": 37.9,
+     "top_time": "06:06",
+     "top_gain": 30.0,
+     "crash_time": "06:15",
+     "crash_gain": -5.5,
+     "minutes": 9
+    }
+   ],
+   "mad_count": 1,
+   "super": false,
    "rabbit_avg": null,
    "bad": null
   },
   {
    "date": "2026-11-23",
-   "status": "ok",
-   "verdict": "normal",
-   "best": "MEDS",
+   "status": "no_leader",
    "leaders": [
     {
      "ticker": "MEDS",
@@ -444,22 +545,24 @@
      "close_gain": 14.9,
      "passes": 1,
      "verdict": "normal",
-     "rabbit": false
+     "rabbit": false,
+     "mad": false,
+     "grade": "candidate"
     }
    ],
    "candidates": 5,
    "rabbits": [],
    "rabbit_count": 0,
    "rabbit_base": 5,
-   "rvol_days_available": 25,
+   "mad_rabbits": [],
+   "mad_count": 0,
+   "super": false,
    "rabbit_avg": 1.2,
    "bad": false
   },
   {
    "date": "2026-11-24",
-   "status": "ok",
-   "verdict": "good",
-   "best": "LGHL",
+   "status": "no_leader",
    "leaders": [
     {
      "ticker": "LGHL",
@@ -469,7 +572,7 @@
      "pre_gain": 36.5,
      "pre_volume": 16674170,
      "pre_dollar": 19271428,
-     "rvol": 15.7,
+     "rvol": 16.3,
      "shares": 25786,
      "hold_min": 321,
      "points": 8,
@@ -477,7 +580,9 @@
      "close_gain": 47.2,
      "passes": 3,
      "verdict": "good",
-     "rabbit": true
+     "rabbit": true,
+     "mad": false,
+     "grade": "candidate"
     },
     {
      "ticker": "APUS",
@@ -487,7 +592,7 @@
      "pre_gain": 30.7,
      "pre_volume": 10734605,
      "pre_dollar": 21712408,
-     "rvol": 109.6,
+     "rvol": 111.9,
      "shares": 1847626,
      "hold_min": 485,
      "points": 2,
@@ -495,25 +600,29 @@
      "close_gain": 107.5,
      "passes": 3,
      "verdict": "good",
-     "rabbit": false
+     "rabbit": false,
+     "mad": false,
+     "grade": "candidate"
     },
     {
-     "ticker": "BDRX",
-     "name": "Biodexa Pharmaceuticals plc American Depositary Shs",
-     "prev_close": 1.96,
-     "reg_price": 2.15,
-     "pre_gain": 9.7,
-     "pre_volume": 2295817,
-     "pre_dollar": 5251701,
-     "rvol": 69.3,
-     "shares": 524240,
-     "hold_min": 18,
-     "points": 3,
-     "max_gain": 51.0,
-     "close_gain": 18.8,
-     "passes": 1,
-     "verdict": "normal",
-     "rabbit": false
+     "ticker": "AKAN",
+     "name": "Akanda Corp. Common Shares",
+     "prev_close": 2.58,
+     "reg_price": 3.27,
+     "pre_gain": 26.7,
+     "pre_volume": 6593028,
+     "pre_dollar": 22397808,
+     "rvol": 5.1,
+     "shares": 2388212,
+     "hold_min": 630,
+     "points": 19,
+     "max_gain": 162.4,
+     "close_gain": 101.6,
+     "passes": 3,
+     "verdict": "good",
+     "rabbit": false,
+     "mad": false,
+     "grade": "candidate"
     }
    ],
    "candidates": 14,
@@ -528,13 +637,16 @@
    ],
    "rabbit_count": 1,
    "rabbit_base": 15,
-   "rvol_days_available": 25,
+   "mad_rabbits": [],
+   "mad_count": 0,
+   "super": false,
    "rabbit_avg": 1.0,
    "bad": false
   },
   {
    "date": "2026-11-25",
    "status": "ok",
+   "super": true,
    "verdict": "good",
    "best": "NRSN",
    "leaders": [
@@ -546,7 +658,7 @@
      "pre_gain": 93.6,
      "pre_volume": 34549691,
      "pre_dollar": 108339006,
-     "rvol": 2186.4,
+     "rvol": 2028.6,
      "shares": 1896902,
      "hold_min": 619,
      "points": 15,
@@ -554,7 +666,9 @@
      "close_gain": 61.9,
      "passes": 3,
      "verdict": "good",
-     "rabbit": true
+     "rabbit": true,
+     "mad": false,
+     "grade": "super"
     },
     {
      "ticker": "BNAI",
@@ -564,7 +678,7 @@
      "pre_gain": 22.7,
      "pre_volume": 5157915,
      "pre_dollar": 41073898,
-     "rvol": 9.1,
+     "rvol": 9.5,
      "shares": 7488046,
      "hold_min": 22,
      "points": 4,
@@ -572,7 +686,9 @@
      "close_gain": 17.5,
      "passes": 1,
      "verdict": "normal",
-     "rabbit": false
+     "rabbit": false,
+     "mad": false,
+     "grade": "candidate"
     },
     {
      "ticker": "APUS",
@@ -582,7 +698,7 @@
      "pre_gain": 22.5,
      "pre_volume": 3726653,
      "pre_dollar": 10201182,
-     "rvol": 15.2,
+     "rvol": 15.7,
      "shares": 1847626,
      "hold_min": 41,
      "points": 4,
@@ -590,7 +706,9 @@
      "close_gain": 14.3,
      "passes": 1,
      "verdict": "normal",
-     "rabbit": false
+     "rabbit": false,
+     "mad": false,
+     "grade": "candidate"
     }
    ],
    "candidates": 19,
@@ -605,7 +723,30 @@
    ],
    "rabbit_count": 1,
    "rabbit_base": 21,
-   "rvol_days_available": 26,
+   "mad_rabbits": [
+    {
+     "ticker": "STAK",
+     "start_time": "15:39",
+     "spike": 112.7,
+     "top_time": "15:44",
+     "top_gain": 116.8,
+     "crash_time": "15:59",
+     "crash_gain": -6.1,
+     "minutes": 15
+    },
+    {
+     "ticker": "RADX",
+     "start_time": "09:36",
+     "spike": 36.5,
+     "top_time": "09:41",
+     "top_gain": 63.8,
+     "crash_time": "09:48",
+     "crash_gain": -6.3,
+     "minutes": 7
+    }
+   ],
+   "mad_count": 2,
+   "rvol_days_available": 27,
    "rabbit_avg": 1.0,
    "bad": false
   },
@@ -615,9 +756,7 @@
   },
   {
    "date": "2026-11-27",
-   "status": "ok",
-   "verdict": "good",
-   "best": "MNDR",
+   "status": "no_leader",
    "leaders": [
     {
      "ticker": "UFG",
@@ -627,7 +766,7 @@
      "pre_gain": 86.6,
      "pre_volume": 26421951,
      "pre_dollar": 76873823,
-     "rvol": 474.9,
+     "rvol": 485.3,
      "shares": 3742188,
      "hold_min": 118,
      "points": 4,
@@ -635,7 +774,9 @@
      "close_gain": 29.1,
      "passes": 2,
      "verdict": "normal",
-     "rabbit": false
+     "rabbit": false,
+     "mad": false,
+     "grade": "candidate"
     },
     {
      "ticker": "MNDR",
@@ -645,7 +786,7 @@
      "pre_gain": 54.5,
      "pre_volume": 31971995,
      "pre_dollar": 28412218,
-     "rvol": 100.3,
+     "rvol": 75.8,
      "shares": 888592,
      "hold_min": 630,
      "points": 7,
@@ -653,7 +794,9 @@
      "close_gain": 100.1,
      "passes": 3,
      "verdict": "good",
-     "rabbit": false
+     "rabbit": false,
+     "mad": false,
+     "grade": "candidate"
     },
     {
      "ticker": "RETO",
@@ -663,7 +806,7 @@
      "pre_gain": 33.0,
      "pre_volume": 6094154,
      "pre_dollar": 31132631,
-     "rvol": 37.6,
+     "rvol": 37.7,
      "shares": 296239,
      "hold_min": 70,
      "points": 4,
@@ -671,20 +814,25 @@
      "close_gain": 30.9,
      "passes": 2,
      "verdict": "normal",
-     "rabbit": false
+     "rabbit": false,
+     "mad": false,
+     "grade": "candidate"
     }
    ],
    "candidates": 14,
    "rabbits": [],
    "rabbit_count": 0,
    "rabbit_base": 14,
-   "rvol_days_available": 27,
+   "mad_rabbits": [],
+   "mad_count": 0,
+   "super": false,
    "rabbit_avg": 1.0,
    "bad": false
   },
   {
    "date": "2026-11-30",
    "status": "ok",
+   "super": false,
    "verdict": "good",
    "best": "HCAI",
    "leaders": [
@@ -696,7 +844,7 @@
      "pre_gain": 85.4,
      "pre_volume": 10832514,
      "pre_dollar": 49016277,
-     "rvol": 31.4,
+     "rvol": 31.3,
      "shares": 566645,
      "hold_min": 264,
      "points": 6,
@@ -704,7 +852,9 @@
      "close_gain": 47.5,
      "passes": 3,
      "verdict": "good",
-     "rabbit": true
+     "rabbit": true,
+     "mad": false,
+     "grade": "leader"
     },
     {
      "ticker": "AEHL",
@@ -714,7 +864,7 @@
      "pre_gain": 51.3,
      "pre_volume": 2966905,
      "pre_dollar": 55083807,
-     "rvol": 6.5,
+     "rvol": 6.7,
      "shares": 16459359,
      "hold_min": 148,
      "points": 11,
@@ -722,7 +872,9 @@
      "close_gain": -3.1,
      "passes": 2,
      "verdict": "normal",
-     "rabbit": true
+     "rabbit": true,
+     "mad": false,
+     "grade": "candidate"
     },
     {
      "ticker": "VESI",
@@ -740,7 +892,9 @@
      "close_gain": 27.1,
      "passes": 1,
      "verdict": "normal",
-     "rabbit": false
+     "rabbit": false,
+     "mad": false,
+     "grade": "candidate"
     }
    ],
    "candidates": 17,
@@ -762,13 +916,16 @@
    ],
    "rabbit_count": 2,
    "rabbit_base": 17,
-   "rvol_days_available": 28,
+   "mad_rabbits": [],
+   "mad_count": 0,
+   "rvol_days_available": 29,
    "rabbit_avg": 0.89,
    "bad": true
   },
   {
    "date": "2026-12-01",
    "status": "ok",
+   "super": true,
    "verdict": "good",
    "best": "JEM",
    "leaders": [
@@ -780,7 +937,7 @@
      "pre_gain": 113.0,
      "pre_volume": 24270762,
      "pre_dollar": 93314009,
-     "rvol": 1182.2,
+     "rvol": 1215.8,
      "shares": 695341,
      "hold_min": 630,
      "points": 52,
@@ -788,7 +945,9 @@
      "close_gain": 677.3,
      "passes": 3,
      "verdict": "good",
-     "rabbit": false
+     "rabbit": false,
+     "mad": false,
+     "grade": "super"
     },
     {
      "ticker": "TDIC",
@@ -798,7 +957,7 @@
      "pre_gain": 18.5,
      "pre_volume": 16829939,
      "pre_dollar": 29280829,
-     "rvol": 36.1,
+     "rvol": 37.2,
      "shares": 3713583,
      "hold_min": 41,
      "points": 7,
@@ -806,38 +965,25 @@
      "close_gain": 83.7,
      "passes": 1,
      "verdict": "normal",
-     "rabbit": false
-    },
-    {
-     "ticker": "TWG",
-     "name": "Top Wealth Group Holding Limited Class A Ordinary Shares",
-     "prev_close": 1.25,
-     "reg_price": 1.46,
-     "pre_gain": 16.8,
-     "pre_volume": 12551307,
-     "pre_dollar": 20691742,
-     "rvol": 10.6,
-     "shares": 627465,
-     "hold_min": 0,
-     "points": 2,
-     "max_gain": 65.6,
-     "close_gain": 48.8,
-     "passes": 1,
-     "verdict": "normal",
-     "rabbit": false
+     "rabbit": false,
+     "mad": false,
+     "grade": "candidate"
     }
    ],
    "candidates": 18,
    "rabbits": [],
    "rabbit_count": 0,
    "rabbit_base": 18,
-   "rvol_days_available": 29,
+   "mad_rabbits": [],
+   "mad_count": 0,
+   "rvol_days_available": 30,
    "rabbit_avg": 1.0,
    "bad": false
   },
   {
    "date": "2026-12-02",
    "status": "ok",
+   "super": true,
    "verdict": "good",
    "best": "TWG",
    "leaders": [
@@ -849,7 +995,7 @@
      "pre_gain": 141.1,
      "pre_volume": 44317654,
      "pre_dollar": 214209001,
-     "rvol": 37.2,
+     "rvol": 8.6,
      "shares": 627465,
      "hold_min": 611,
      "points": 13,
@@ -857,7 +1003,9 @@
      "close_gain": 109.5,
      "passes": 3,
      "verdict": "good",
-     "rabbit": true
+     "rabbit": true,
+     "mad": false,
+     "grade": "super"
     },
     {
      "ticker": "EZGO",
@@ -867,7 +1015,7 @@
      "pre_gain": 137.1,
      "pre_volume": 37768188,
      "pre_dollar": 92865475,
-     "rvol": 1157.1,
+     "rvol": 1185.3,
      "shares": 1768650,
      "hold_min": 630,
      "points": 26,
@@ -875,7 +1023,9 @@
      "close_gain": 244.4,
      "passes": 3,
      "verdict": "good",
-     "rabbit": false
+     "rabbit": false,
+     "mad": false,
+     "grade": "super"
     },
     {
      "ticker": "AIXI",
@@ -885,7 +1035,7 @@
      "pre_gain": 63.6,
      "pre_volume": 31934217,
      "pre_dollar": 68622719,
-     "rvol": 29.1,
+     "rvol": 29.5,
      "shares": 565211,
      "hold_min": 15,
      "points": 10,
@@ -893,7 +1043,9 @@
      "close_gain": 67.2,
      "passes": 2,
      "verdict": "normal",
-     "rabbit": false
+     "rabbit": false,
+     "mad": false,
+     "grade": "candidate"
     }
    ],
    "candidates": 18,
@@ -915,13 +1067,27 @@
    ],
    "rabbit_count": 2,
    "rabbit_base": 18,
-   "rvol_days_available": 30,
+   "mad_rabbits": [
+    {
+     "ticker": "BFRG",
+     "start_time": "08:00",
+     "spike": 39.7,
+     "top_time": "08:02",
+     "top_gain": 42.3,
+     "crash_time": "08:10",
+     "crash_gain": -5.6,
+     "minutes": 8
+    }
+   ],
+   "mad_count": 1,
+   "rvol_days_available": 31,
    "rabbit_avg": 0.91,
    "bad": true
   },
   {
    "date": "2026-12-03",
    "status": "ok",
+   "super": false,
    "verdict": "good",
    "best": "CCTG",
    "leaders": [
@@ -941,7 +1107,9 @@
      "close_gain": 145.5,
      "passes": 3,
      "verdict": "good",
-     "rabbit": false
+     "rabbit": false,
+     "mad": false,
+     "grade": "candidate"
     },
     {
      "ticker": "GIXI",
@@ -959,7 +1127,9 @@
      "close_gain": 17.2,
      "passes": 2,
      "verdict": "normal",
-     "rabbit": false
+     "rabbit": false,
+     "mad": false,
+     "grade": "candidate"
     },
     {
      "ticker": "CCTG",
@@ -977,13 +1147,17 @@
      "close_gain": 127.4,
      "passes": 3,
      "verdict": "good",
-     "rabbit": false
+     "rabbit": false,
+     "mad": false,
+     "grade": "leader"
     }
    ],
    "candidates": 15,
    "rabbits": [],
    "rabbit_count": 0,
    "rabbit_base": 15,
+   "mad_rabbits": [],
+   "mad_count": 0,
    "rvol_days_available": 32,
    "rabbit_avg": 1.0,
    "bad": false
