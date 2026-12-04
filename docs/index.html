@@ -41,6 +41,9 @@
   .day.normal { background: var(--normal-bg); color: var(--normal); }
   .day.bad { background: var(--bad-bg); color: var(--bad); }
   .day.no_leader { background: var(--none-bg); color: var(--none); }
+  .day { position: relative; }
+  .day .rb { position: absolute; top: 3px; right: 3px; font-size: 11px; }
+  .rabbit { font-size: 12.5px; padding: 6px 0; border-top: 1px dashed var(--line); }
   .day.empty { color: var(--muted); opacity: .45; }
   .day.today { border-color: var(--ink); }
   .day.sel { outline: 2px solid var(--ink); outline-offset: 1px; }
@@ -91,6 +94,7 @@
     <span><i class="dot" style="background:var(--normal)"></i>보통</span>
     <span><i class="dot" style="background:var(--bad)"></i>나쁨</span>
     <span><i class="dot" style="background:var(--none)"></i>대장 없음</span>
+    <span>🐰 배드 (토끼 많은 날)</span>
   </div>
 </div>
 
@@ -156,7 +160,7 @@ function renderCalendar() {
     }
     const el = document.createElement("div");
     el.className = `day ${cls} ${key === today ? "today" : ""} ${key === selected ? "sel" : ""}`;
-    el.innerHTML = `<span class="n">${d}</span><span class="tag">${tag}</span>`;
+    el.innerHTML = `<span class="n">${d}</span>${rec && rec.bad ? '<span class="rb">🐰</span>' : ''}<span class="tag">${tag}</span>`;
     if (rec) el.onclick = () => { selected = key; render(); };
     g.appendChild(el);
   }
@@ -174,7 +178,18 @@ function renderStats() {
     `<div><b style="color:var(--good)">${c("good")}</b><span>좋음</span></div>` +
     `<div><b style="color:var(--normal)">${c("normal")}</b><span>보통</span></div>` +
     `<div><b style="color:var(--bad)">${c("bad")}</b><span>나쁨</span></div>` +
-    `<div><b style="color:var(--none)">${c("no_leader")}</b><span>대장 없음</span></div>`;
+    `<div><b style="color:var(--none)">${c("no_leader")}</b><span>대장 없음</span></div>` +
+    `<div style="grid-column:1/-1;font-size:13px;color:var(--muted);margin-top:6px">🐰 배드 ${ds.filter(d => d.bad).length}일 · 토끼 ${ds.reduce((a, d) => a + (d.rabbit_count || 0), 0)}마리</div>`;
+}
+
+function rabbitBlock(rec) {
+  if (rec.rabbit_count == null) return "";
+  const head = rec.bad === true ? `🐰 <b>배드</b> · 토끼 ${rec.rabbit_count}마리 (평소 ${rec.rabbit_avg}마리)`
+    : rec.bad === false ? `토끼 ${rec.rabbit_count}마리 (평소 ${rec.rabbit_avg}마리)`
+    : `토끼 ${rec.rabbit_count}마리 (평균은 5거래일 쌓이면 계산)`;
+  const list = (rec.rabbits || []).map(r =>
+    `<div class="sub">🐰 <b>${r.ticker}</b> 최고 +${r.peak_gain}% (${r.peak_time}) → 고점 대비 -${r.drop}% (${r.bottom_time})</div>`).join("");
+  return `<div class="rabbit">${head}<div class="note">후보 ${rec.rabbit_base || 0}개 중 10시 전 고점 후 -50% 이상 빠진 종목</div>${list}</div>`;
 }
 
 function renderDetail() {
@@ -188,15 +203,15 @@ function renderDetail() {
   const title = `${dt.getMonth() + 1}월 ${dt.getDate()}일 (${WD[dt.getDay()]})`;
   if (rec.status !== "ok") {
     el.innerHTML = `<h2>${title} · ${VERDICT[rec.status]}</h2><div class="sub">${rec.status === "no_leader"
-      ? "조건(상승률·거래량·유통주식수)을 모두 만족한 종목이 없었어요. 쉬어가는 날 신호일 수 있어요." : "미국 증시 휴장일이에요."}</div>`;
+      ? "조건(상승률·거래량·유통주식수)을 모두 만족한 종목이 없었어요. 쉬어가는 날 신호일 수 있어요." : "미국 증시 휴장일이에요."}</div>` + rabbitBlock(rec);
     return;
   }
   const cfg = DATA.config || {};
   const holdPass = cfg.hold_pass_min || 120, ptPass = cfg.points_pass || 2, gainPass = (cfg.max_gain_pass || 1) * 100;
-  el.innerHTML = `<h2>${title} · <span class="pill ${rec.verdict}">${VERDICT[rec.verdict]}</span></h2>` +
+  el.innerHTML = `<h2>${title} · <span class="pill ${rec.verdict}">${VERDICT[rec.verdict]}</span>${rec.bad ? " 🐰" : ""}</h2>` +
     rec.leaders.map((L, i) => `
       <div class="leader">
-        <div class="lt"><div><span class="tk">${i + 1}. ${L.ticker}</span><span class="nm">${(L.name || "").slice(0, 22)}</span></div>
+        <div class="lt"><div><span class="tk">${i + 1}. ${L.ticker}${L.rabbit ? " 🐰" : ""}</span><span class="nm">${(L.name || "").slice(0, 22)}</span></div>
           <span class="pill ${L.verdict}">${VERDICT[L.verdict]} ${L.passes}/3</span></div>
         <div class="metrics">
           <div class="m ${L.hold_min >= holdPass ? "ok" : ""}"><small>3위 안 유지</small><b>${fmtHold(L.hold_min)}</b></div>
@@ -205,7 +220,7 @@ function renderDetail() {
         </div>
         <div class="sub">장전 +${L.pre_gain}% (등록가 $${L.reg_price}, 전일 $${L.prev_close}) · 종가 ${L.close_gain >= 0 ? "+" : ""}${L.close_gain}%<br>
           장전 거래량 ${fmtNum(L.pre_volume)}주 · 거래대금 $${fmtNum(L.pre_dollar)} · 평소 대비 ${L.rvol ?? "-"}배 · 발행주식 ${fmtNum(L.shares)}</div>
-      </div>`).join("");
+      </div>`).join("") + rabbitBlock(rec);
 }
 
 function renderHistory() {
@@ -220,8 +235,8 @@ function renderHistory() {
   const rows = ds.map(d => {
     const dt = new Date(d.date + "T12:00:00");
     return d.leaders.map((L, i) => `<tr${i === 0 ? ' style="border-top:2px solid var(--line)"' : ""}>
-      <td>${i === 0 ? `${dt.getMonth() + 1}/${dt.getDate()}` : ""}</td><td>${i + 1}</td>
-      <td style="font-weight:700">${L.ticker}</td><td>+${L.pre_gain}%</td>
+      <td>${i === 0 ? `${dt.getMonth() + 1}/${dt.getDate()}${d.bad ? "🐰" : ""}` : ""}</td><td>${i + 1}</td>
+      <td style="font-weight:700">${L.ticker}${L.rabbit ? "🐰" : ""}</td><td>+${L.pre_gain}%</td>
       <td style="font-weight:800;color:${L.max_gain >= 100 ? "var(--good)" : "inherit"}">+${L.max_gain}%</td>
       <td><span class="pill ${L.verdict}">${VERDICT[L.verdict]}</span></td></tr>`).join("");
   }).join("");
@@ -274,9 +289,9 @@ function renderWeekday() {
     const pts = ds.flatMap(d => d.leaders || []).map(L => L.points);
     const avgPt = pts.length ? (pts.reduce((a, b) => a + b, 0) / pts.length).toFixed(1) : "-";
     const rate = ds.length ? Math.round(c("good") / ds.length * 100) + "%" : "-";
-    return `<tr><td>${WD[w]}</td><td>${ds.length}</td><td style="color:var(--good)">${c("good")}</td><td>${c("normal")}</td><td style="color:var(--bad)">${c("bad")}</td><td>${avgPt}</td><td><b>${rate}</b></td></tr>`;
+    return `<tr><td>${WD[w]}</td><td>${ds.length}</td><td style="color:var(--good)">${c("good")}</td><td>${c("normal")}</td><td style="color:var(--bad)">${c("bad")}</td><td>${avgPt}</td><td>${ds.filter(d => d.bad).length}</td><td><b>${rate}</b></td></tr>`;
   }).join("");
-  el.innerHTML = `<h2>요일별 성적 (전체 기간)</h2><table><tr><th>요일</th><th>일수</th><th>좋음</th><th>보통</th><th>나쁨*</th><th>평균<br>포인트</th><th>좋음<br>비율</th></tr>${rows}</table>
+  el.innerHTML = `<h2>요일별 성적 (전체 기간)</h2><table><tr><th>요일</th><th>일수</th><th>좋음</th><th>보통</th><th>나쁨*</th><th>평균<br>포인트</th><th>🐰</th><th>좋음<br>비율</th></tr>${rows}</table>
     <div class="note" style="margin-top:6px">* 나쁨에 '대장 없음' 포함</div>`;
 }
 

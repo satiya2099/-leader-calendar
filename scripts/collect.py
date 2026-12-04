@@ -42,6 +42,10 @@ CONFIG = {
     "bounce_pct": 0.10,           # 반등 +10%
     "points_pass": 2,             # 먹을 포인트 2회 이상
     "max_gain_pass": 1.00,        # 최고 상승률 100% 이상
+    "rabbit_drop": 0.50,          # 토끼: 고점 대비 -50% 이상 하락
+    "rabbit_peak_by": (10, 0),    # 토끼: 고점이 본장 시작 30분 안(10:00 ET 전)에 나옴
+    "rabbit_avg_days": 20,        # 배드: 최근 20거래일 평균 토끼 수보다 많으면
+    "rabbit_min_days": 5,         # 배드 판정에 필요한 최소 기록 일수
     "candidate_gain_min": 0.20,   # 후보 1차 거름: 전일 종가 대비 20% 이상 오른 적 있음
     "candidate_limit": 25,        # 분봉 조회할 최대 후보 수 (호출 수 제한 때문)
     "allowed_types": {"CS", "ADRC", "ADRP", "ADRS"},  # 보통주와 ADR만
@@ -204,6 +208,55 @@ def rank_minutes(series, prev_close, start, end):
     return in_top
 
 
+def find_rabbits(series, prev_close, d):
+    """급등 후 추가 상승 없이(고점이 10:00 ET 전) 고점 대비 -50% 이상 빠진 종목."""
+    h, m = CONFIG["rabbit_peak_by"]
+    peak_by = datetime(d.year, d.month, d.day, h, m, tzinfo=ET)
+    pre_start = datetime(d.year, d.month, d.day, 4, 0, tzinfo=ET)
+    out = []
+    for t, bars in series.items():
+        day = [b for b in bars if b["t"] >= pre_start]
+        if not day:
+            continue
+        peak_i = max(range(len(day)), key=lambda i: day[i]["h"])
+        peak = day[peak_i]
+        if peak["t"] >= peak_by:
+            continue
+        after = day[peak_i + 1:]
+        if not after:
+            continue
+        bot_i = min(range(len(after)), key=lambda i: after[i]["l"])
+        bottom = after[bot_i]
+        drop = 1 - bottom["l"] / peak["h"]
+        if drop >= CONFIG["rabbit_drop"]:
+            out.append({
+                "ticker": t,
+                "peak_gain": round((peak["h"] / prev_close[t] - 1) * 100, 1),
+                "peak_time": peak["t"].strftime("%H:%M"),
+                "drop": round(drop * 100, 1),
+                "bottom_time": bottom["t"].strftime("%H:%M"),
+            })
+    out.sort(key=lambda r: -r["drop"])
+    return out
+
+
+def mark_bad_days(day_list):
+    """최근 평균보다 토끼가 많은 날 = 배드."""
+    hist = []
+    for day in day_list:
+        if "rabbit_count" not in day:
+            continue
+        prior = hist[-CONFIG["rabbit_avg_days"]:]
+        if len(prior) >= CONFIG["rabbit_min_days"]:
+            avg = sum(prior) / len(prior)
+            day["rabbit_avg"] = round(avg, 2)
+            day["bad"] = day["rabbit_count"] > avg
+        else:
+            day["rabbit_avg"] = None
+            day["bad"] = None
+        hist.append(day["rabbit_count"])
+
+
 def verdict(passes):
     if passes == 3:
         return "good"
@@ -229,7 +282,7 @@ def analyze_day(d, vol_hist, refs):
 
     # 거래량 기록 갱신 (평소 거래량 계산용, 저가주만 저장해서 용량 절약)
     vol_hist[d.isoformat()] = {t: int(r["v"]) for t, r in today.items() if r.get("c", 99) <= 40}
-    for k in sorted(vol_hist)[: -CONFIG["rvol_days"] - 1]:
+    for k in sorted(vol_hist)[: -CONFIG["rvol_days"] - 45]:
         del vol_hist[k]
 
     # 1차 후보: 일봉 기준
@@ -262,7 +315,8 @@ def analyze_day(d, vol_hist, refs):
             break
 
     if not kept:
-        return {"date": d.isoformat(), "status": "no_leader", "leaders": [], "candidates": 0}
+        return {"date": d.isoformat(), "status": "no_leader", "leaders": [], "candidates": 0,
+                "rabbits": [], "rabbit_count": 0, "rabbit_base": 0}
 
     ah_start, pre_start, open_t, day_end = session_windows(d_prev, d)
 
@@ -274,6 +328,9 @@ def analyze_day(d, vol_hist, refs):
         series[t] = bars
         prev_close[t] = pc
         info[t] = (r, ref)
+
+    rabbits = find_rabbits(series, prev_close, d)
+    rabbit_info = {"rabbits": rabbits, "rabbit_count": len(rabbits), "rabbit_base": len(series)}
 
     # 대장 선정: 장 시작 직전(09:29) 상승률 순위 + 거래량 조건
     rows = []
@@ -308,7 +365,7 @@ def analyze_day(d, vol_hist, refs):
     rows.sort(key=lambda x: x["pre_gain"], reverse=True)
     leaders = [x for x in rows if qualifies(x)][: CONFIG["leaders"]]
     if not leaders:
-        return {"date": d.isoformat(), "status": "no_leader", "leaders": [], "candidates": len(rows)}
+        return {"date": d.isoformat(), "status": "no_leader", "leaders": [], "candidates": len(rows), **rabbit_info}
 
     # 등록 후(09:30~20:00) 3위 안 유지 시간: 모든 후보 대상으로 분 단위 순위
     in_top = rank_minutes(series, prev_close, open_t, day_end)
@@ -341,6 +398,7 @@ def analyze_day(d, vol_hist, refs):
             "close_gain": round((close / x["prev_close"] - 1) * 100, 1),
             "passes": passes,
             "verdict": verdict(passes),
+            "rabbit": any(r["ticker"] == t for r in rabbits),
         })
 
     best = max(out, key=lambda r: (r["passes"], r["max_gain"]))
@@ -351,6 +409,7 @@ def analyze_day(d, vol_hist, refs):
         "best": best["ticker"],
         "leaders": out,
         "candidates": len(rows),
+        **rabbit_info,
         "rvol_days_available": len([k for k in vol_hist if k < d.isoformat()]),
     }
 
@@ -378,7 +437,7 @@ def write_csv(days):
         w = csv.writer(f)
         w.writerow(["날짜", "순위", "종목", "회사명", "전일종가", "등록가(09:29)", "장전상승률%",
                     "최고상승률%", "종가상승률%", "3위안유지(분)", "먹을포인트(회)",
-                    "장전거래량", "장전거래대금$", "평소대비배수", "발행주식수", "합격수", "판정", "그날판정"])
+                    "장전거래량", "장전거래대금$", "평소대비배수", "발행주식수", "합격수", "판정", "그날판정", "토끼여부", "그날토끼수", "그날배드"])
         names = {"good": "좋음", "normal": "보통", "bad": "나쁨"}
         for day in days["days"]:
             if day.get("status") != "ok":
@@ -387,7 +446,9 @@ def write_csv(days):
                 w.writerow([day["date"], i, L["ticker"], L["name"], L["prev_close"], L["reg_price"],
                             L["pre_gain"], L["max_gain"], L["close_gain"], L["hold_min"], L["points"],
                             L["pre_volume"], L["pre_dollar"], L["rvol"], L["shares"], L["passes"],
-                            names[L["verdict"]], names[day["verdict"]]])
+                            names[L["verdict"]], names[day["verdict"]],
+                            "토끼" if L.get("rabbit") else "", day.get("rabbit_count", ""),
+                            {True: "배드", False: "", None: "기록부족"}.get(day.get("bad"), "")])
 
 
 def main():
@@ -427,6 +488,7 @@ def main():
 
     cfg = {k: (sorted(v) if isinstance(v, set) else v) for k, v in CONFIG.items()}
     days["days"] = sorted(by_date.values(), key=lambda x: x["date"])
+    mark_bad_days(days["days"])
     days["config"] = cfg
     days["updated"] = datetime.now(ET).isoformat(timespec="minutes")
     save_json(DATA_FILE, days)
