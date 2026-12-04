@@ -31,7 +31,7 @@ REF_CACHE = CACHE_DIR / "ticker_reference.json"
 CONFIG = {
     "price_min": 0.5,             # 주가 하한 ($)
     "price_max": 20.0,            # 주가 상한 ($)
-    "float_max": 20_000_000,      # 유통주식수 상한 (무료 플랜은 발행주식수로 대체)
+    "float_max": None,            # 유통주식수 상한 없음 (2026-12-04 사용자 결정, 이전 2,000만 주)
     "pre_volume_min": 1_000_000,  # 프리마켓 누적 거래량 (주)
     "pre_dollar_min": 5_000_000,  # 프리마켓 거래대금 ($)
     "rvol_min": 5.0,              # 평소(20일 평균) 대비 당일 거래량 배수
@@ -356,7 +356,7 @@ def analyze_day(d, vol_hist, refs):
         ref = get_reference(t, refs)
         if ref.get("type") not in CONFIG["allowed_types"]:
             continue
-        if ref.get("shares") and ref["shares"] > CONFIG["float_max"]:
+        if CONFIG["float_max"] and ref.get("shares") and ref["shares"] > CONFIG["float_max"]:
             continue
         kept.append((best, t, pc, r, ref))
         if len(kept) >= CONFIG["candidate_limit"]:
