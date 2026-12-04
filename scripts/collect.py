@@ -401,6 +401,7 @@ def analyze_day(d, vol_hist, refs):
             "ticker": t, "name": info[t][1].get("name", ""), "pre_gain": pre_gain,
             "reg_price": reg_price, "prev_close": prev_close[t], "pre_volume": pre_vol,
             "pre_dollar": pre_dollar, "rvol": rvol, "shares": info[t][1].get("shares"),
+            "day_gain": max((b["h"] for b in bars if b["t"] >= pre_start), default=reg_price) / prev_close[t] - 1,
         })
 
     def qualifies(x):
@@ -410,10 +411,18 @@ def analyze_day(d, vol_hist, refs):
             return False
         if x["rvol"] is not None and x["rvol"] < CONFIG["rvol_min"]:
             return False
-        return x["pre_gain"] > 0
+        return True
 
-    rows.sort(key=lambda x: x["pre_gain"], reverse=True)
-    leaders = [x for x in rows if qualifies(x)][: CONFIG["leaders"]]
+    # 대장 = 장전 상승률 1~3위 + 그날 장중 최고 상승률 1~3위 (INV처럼 본장에서 터진 종목 포함)
+    ok_rows = [x for x in rows if qualifies(x)]
+    pre_top = sorted([x for x in ok_rows if x["pre_gain"] > 0], key=lambda x: x["pre_gain"], reverse=True)[: CONFIG["leaders"]]
+    day_top = sorted(ok_rows, key=lambda x: x["day_gain"], reverse=True)[: CONFIG["leaders"]]
+    leaders = []
+    for x in pre_top + day_top:
+        if x in leaders:
+            continue
+        x["source"] = ("장전+장중" if x in pre_top and x in day_top else "장전" if x in pre_top else "장중")
+        leaders.append(x)
     if not leaders:
         return {"date": d.isoformat(), "status": "no_leader", "leaders": [], "candidates": len(rows), **rabbit_info}
 
@@ -449,6 +458,7 @@ def analyze_day(d, vol_hist, refs):
             "passes": passes,
             "verdict": verdict(passes),
             "rabbit": any(r["ticker"] == t for r in rabbits),
+            "source": x["source"],
             "mad": any(r["ticker"] == t for r in mads),
             "grade": "ultra" if max_gain >= CONFIG["ultra_gain"]
                      else "super" if max_gain > CONFIG["super_gain"]
@@ -497,7 +507,7 @@ def write_csv(days):
         w = csv.writer(f)
         w.writerow(["날짜", "순위", "종목", "회사명", "전일종가", "등록가(09:29)", "장전상승률%",
                     "최고상승률%", "종가상승률%", "3위안유지(분)", "먹을포인트(회)",
-                    "장전거래량", "장전거래대금$", "평소대비배수", "발행주식수", "합격수", "판정", "그날판정", "토끼여부", "그날토끼수", "그날배드", "등급", "미친토끼여부", "그날미친토끼수"])
+                    "장전거래량", "장전거래대금$", "평소대비배수", "발행주식수", "합격수", "판정", "그날판정", "토끼여부", "그날토끼수", "그날배드", "등급", "미친토끼여부", "그날미친토끼수", "출처"])
         names = {"good": "좋음", "normal": "보통", "bad": "나쁨"}
         for day in days["days"]:
             if day.get("status") not in ("ok", "no_leader") or not day.get("leaders"):
@@ -510,7 +520,7 @@ def write_csv(days):
                             "토끼" if L.get("rabbit") else "", day.get("rabbit_count", ""),
                             {True: "배드", False: "", None: "기록부족"}.get(day.get("bad"), ""),
                             {"ultra": "초슈퍼대장", "super": "슈퍼대장", "leader": "대장", "candidate": "후보"}.get(L.get("grade"), ""),
-                            "미친토끼" if L.get("mad") else "", day.get("mad_count", "")])
+                            "미친토끼" if L.get("mad") else "", day.get("mad_count", ""), L.get("source", "장전")])
 
 
 def main():

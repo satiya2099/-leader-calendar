@@ -233,7 +233,7 @@ function renderDetail() {
   const dt = new Date(rec.date + "T12:00:00");
   const title = `${dt.getMonth() + 1}월 ${dt.getDate()}일 (${WD[dt.getDay()]})`;
   if (rec.status === "no_leader" && (rec.leaders || []).length) {
-    el.innerHTML = `<h2>${title} · 대장 없음</h2><div class="sub" style="margin:-4px 0 8px">장전 1~3위가 모두 최고 상승률 180%에 못 미쳤어요.</div>` + leaderCards(rec) + rabbitBlock(rec);
+    el.innerHTML = `<h2>${title} · 대장 없음</h2><div class="sub" style="margin:-4px 0 8px">장전·장중 1~3위가 모두 최고 상승률 180%에 못 미쳤어요.</div>` + leaderCards(rec) + rabbitBlock(rec);
     return;
   }
   if (rec.status !== "ok") {
@@ -253,7 +253,7 @@ function leaderCards(rec) {
   const holdPass = cfg.hold_pass_min || 120, ptPass = cfg.points_pass || 2, gainPass = (cfg.max_gain_pass || 1) * 100;
   return rec.leaders.map((L, i) => `
       <div class="leader">
-        <div class="lt"><div><span class="tk">${i + 1}. ${L.ticker}${L.rabbit ? " 🐰" : ""}${L.mad ? " ⚡" : ""}</span>${L.grade ? `<span class="grade ${L.grade}">${GRADE[L.grade]}</span>` : ""}<span class="nm">${(L.name || "").slice(0, 22)}</span></div>
+        <div class="lt"><div><span class="tk">${i + 1}. ${L.ticker}${L.rabbit ? " 🐰" : ""}${L.mad ? " ⚡" : ""}</span>${L.grade ? `<span class="grade ${L.grade}">${GRADE[L.grade]}</span>` : ""}${L.source ? `<span class="nm">${L.source}</span>` : ""}<span class="nm">${(L.name || "").slice(0, 22)}</span></div>
           ${L.grade === "candidate" ? `<span class="pill" style="background:var(--none-bg);color:var(--none)">판정 제외</span>` : `<span class="pill ${L.verdict}">${VERDICT[L.verdict]} ${L.passes}/3</span>`}</div>
         <div class="metrics">
           <div class="m ${L.hold_min >= holdPass ? "ok" : ""}"><small>3위 안 유지</small><b>${fmtHold(L.hold_min)}</b></div>
