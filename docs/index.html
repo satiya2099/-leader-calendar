@@ -76,8 +76,44 @@
   .fn.big.on { background: var(--good-bg); border-color: var(--good); }
   .fdown { height: 22px; display: grid; place-items: center; color: var(--line); }
   .fdown.on { color: var(--good); }
-  .mm { --c1:#6366f1; --c2:#0891b2; --c3:#059669; --c4:#db2777; --c5:#d97706; --c6:#7c3aed; }
-  @media (prefers-color-scheme: dark) { .mm { --c1:#a5b4fc; --c2:#67e8f9; --c3:#6ee7b7; --c4:#f9a8d4; --c5:#fcd34d; --c6:#c4b5fd; } }
+  :root { --c1:#6366f1; --c2:#0891b2; --c3:#059669; --c4:#db2777; --c5:#d97706; --c6:#7c3aed; --c7:#4338ca; }
+  @media (prefers-color-scheme: dark) { :root { --c1:#a5b4fc; --c2:#67e8f9; --c3:#6ee7b7; --c4:#f9a8d4; --c5:#fcd34d; --c6:#c4b5fd; --c7:#a5b4fc; } }
+  /* 화면별 테마색: 마인드맵 가지 색과 같음 */
+  html { background: var(--bg); }
+  body { --sc: var(--c7); background: transparent !important; }
+  body[data-sc=cond] { --sc: var(--c1); } body[data-sc=market] { --sc: var(--c2); } body[data-sc=recovery] { --sc: var(--c3); }
+  body[data-sc=mind] { --sc: var(--c4); } body[data-sc=sim] { --sc: var(--c5); } body[data-sc=stop] { --sc: var(--c6); }
+  body::before { content: ""; position: fixed; z-index: -1; pointer-events: none; top: -170px; left: 50%; transform: translateX(-50%); width: 640px; height: 460px;
+    background: radial-gradient(closest-side, color-mix(in srgb, var(--sc) 20%, transparent), transparent);
+  }
+  body::after { content: ""; position: fixed; z-index: -1; pointer-events: none; top: -330px; left: 50%; transform: translateX(-50%); width: 760px; height: 760px; border-radius: 50%;
+    background: radial-gradient(circle, transparent 219px, color-mix(in srgb, var(--line) 90%, transparent) 220px, transparent 221.5px, transparent 299px, color-mix(in srgb, var(--line) 70%, transparent) 300px, transparent 301.5px, transparent 379px, color-mix(in srgb, var(--line) 50%, transparent) 380px, transparent 381.5px); }
+  .card h2::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 9px; vertical-align: 2px;
+    background: var(--sc); box-shadow: 0 0 0 4px color-mix(in srgb, var(--sc) 18%, transparent); }
+  .btn.pri { background: linear-gradient(135deg, var(--sc), color-mix(in srgb, var(--sc) 72%, var(--card))) !important; border-color: transparent !important;
+    box-shadow: 0 8px 18px -8px color-mix(in srgb, var(--sc) 75%, transparent); }
+  .scale button.on { background: linear-gradient(135deg, var(--sc), color-mix(in srgb, var(--sc) 75%, var(--card))); border-color: transparent; box-shadow: 0 6px 14px -7px var(--sc); }
+  .mform input[type=range] { accent-color: var(--sc) !important; }
+  .tabs button.on { color: var(--sc); }
+  .tabs { background: color-mix(in srgb, var(--card) 86%, transparent); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+  .card { background: color-mix(in srgb, var(--card) 94%, transparent); }
+  .bar { background: transparent; -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+  .bar .ttl { font-size: 14px; color: var(--muted); }
+  .bar button.nx { background: var(--sc) !important; border-color: transparent !important; color: var(--card) !important; box-shadow: 0 6px 14px -7px var(--sc); }
+  .hero { display: none; position: relative; overflow: hidden; border-radius: 18px; padding: 16px; margin-bottom: 12px; border: 1px solid color-mix(in srgb, var(--sc) 30%, var(--line));
+    background: radial-gradient(120% 140% at 0% 0%, color-mix(in srgb, var(--sc) 20%, var(--card)), var(--card) 70%); box-shadow: 0 10px 26px -16px var(--sc); }
+  .hero.on { display: flex; align-items: center; gap: 14px; animation: mmIn .4s ease both; }
+  .hero .badge { width: 54px; height: 54px; border-radius: 50%; flex: none; display: grid; place-items: center; color: var(--card); font-size: 22px; font-weight: 900;
+    background: radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--sc) 70%, #fff), var(--sc)); box-shadow: 0 0 0 6px color-mix(in srgb, var(--sc) 16%, transparent), 0 8px 18px -6px var(--sc); }
+  .hero .badge svg { width: 24px; height: 24px; }
+  .hero .ht { flex: 1; min-width: 0; }
+  .hero .ht small { display: block; font-size: 11px; font-weight: 800; letter-spacing: .08em; color: var(--sc); }
+  .hero .ht b { display: block; font-size: 20px; letter-spacing: -0.4px; margin: 1px 0 2px; }
+  .hero .ht span { font-size: 12.5px; color: var(--muted); }
+  .hero .orbit { position: absolute; right: -36px; top: -36px; width: 130px; height: 130px; opacity: .9; pointer-events: none; }
+  .hero .steps { display: flex; gap: 5px; margin-top: 8px; }
+  .hero .steps i { width: 16px; height: 5px; border-radius: 3px; background: var(--line); }
+  .hero .steps i.d { background: var(--good); } .hero .steps i.c { background: var(--sc); width: 26px; }
   .mm svg { display: block; width: 100%; height: auto; overflow: visible; }
   .mm .br { transition: opacity .3s; }
   .mm g[data-go] { cursor: pointer; }
@@ -227,6 +263,7 @@
 
 <div id="home" data-screen="home"></div>
 <div id="bar" class="bar"></div>
+<div id="hero" class="hero"></div>
 <div class="card" id="calcard" data-screen="market">
   <div class="nav">
     <button id="prev" aria-label="이전 달">‹</button>
@@ -333,7 +370,7 @@ function renderCond() {
   const v = Object.assign({ sleepH: "", sq: 0, fat: 0, stress: 0, mood: 0, body: 0, focus: 0 }, COND[k] || {});
   const draw = () => {
     const sc = condScore(v), lv = sc == null ? null : condLevel(sc), all = CQ.every(q => v[q.k]) && v.sleepH !== "";
-    el.innerHTML = `<div class="lbl">① 루틴 · ${k.slice(5).replace("-", "/")} 한국</div><h2>컨디션 체크</h2>
+    el.innerHTML = `<h2>컨디션 체크 · ${k.slice(5).replace("-", "/")}</h2>
       <div class="note">'쉼' 프로젝트의 컨디션 테스트를 이 앱에 연결한 화면이에요. 장 시작 전에 체크하면 오늘 비중 한도, 회복 모드의 재도전 신호, 심리 기록의 피로·잠 칸이 자동으로 정해져요.</div>
       <div class="score" style="margin:10px 0 2px"><b style="color:${lv ? (lv.cap === 0 ? "var(--bad)" : lv.cap < 100 ? "var(--normal)" : "var(--good)") : "var(--muted)"}">${sc ?? "—"}</b><span class="sub" style="margin:0">/ 100 ${lv ? "· " + lv.name : ""}</span></div>
       <div class="sub" style="margin:0 0 8px">${lv ? lv.txt : "아래 항목을 고르면 점수가 계산돼요."}</div>
@@ -577,7 +614,7 @@ function renderRecovery() {
 const SKEY = "leader-sim-v1";
 let SIM = { candidates: {}, results: {} }, PRED = {};
 try { PRED = JSON.parse(localStorage.getItem(SKEY) || "{}") || {}; } catch (e) { PRED = {}; }
-function savePred() { try { localStorage.setItem(SKEY, JSON.stringify(PRED)); return true; } catch (e) { return false; } }
+function savePred() { try { localStorage.setItem(SKEY, JSON.stringify(PRED)); setTimeout(() => { if (typeof updatePill === "function") updatePill(); }, 0); return true; } catch (e) { return false; } }
 function nyNow() { return new Date(new Date().toLocaleString("en-US", { timeZone: "America/New_York" })); }
 function simOpen(date) { const n = nyNow(), t = new Date(date + "T09:30:00"); return n < t; }
 function renderSim() {
@@ -676,7 +713,7 @@ function renderStop() {
   const el = document.getElementById("stop");
   const k = kstDay(); const v = ROUT[k] || {};
   let url = ""; try { url = localStorage.getItem("leader-stop-url") || ""; } catch (e) {}
-  el.innerHTML = `<div class="lbl">⑥ 루틴</div><h2>손절 연습 · ${k.slice(5).replace("-", "/")}</h2>
+  el.innerHTML = `<h2>손절 연습 · ${k.slice(5).replace("-", "/")}</h2>
     <div class="note">손절 연습기에서 오늘 연습을 마치고, 결과를 남기면 이 항목이 ON이 돼요.</div>
     <div class="mform">
       ${url ? `<a class="btn pri" style="text-align:center;text-decoration:none" href="${url}" target="_blank" rel="noopener">손절 연습기 열기 ↗</a>` : ""}
@@ -813,11 +850,33 @@ function updatePill() {
   const complete = STEPS.every(s => stepDone(s.id)), rt = realTrade(complete);
   p.className = "pill " + (rt.on ? "on" : "off"); p.textContent = rt.on ? `실전 ON · ${rt.size}%` : "실전 OFF";
   p.onclick = () => go("home");
+  const cur = (location.hash || "").slice(1), hero = document.getElementById("hero");
+  if (cur && hero && hero.classList.contains("on")) renderHero(cur === "trend" ? "records" : cur);
 }
 const TITLES = { cond: "① 컨디션 체크", market: "② 오늘 장", recovery: "③ 회복 모드", mind: "④ 심리 기록", sim: "⑤ 시뮬레이터", stop: "⑥ 손절 연습", records: "흐름 · 기록" };
 function go(id) {
   if (id === "routine") { const n = STEPS.find(s => !stepDone(s.id)); id = n ? n.id : "home"; }
   location.hash = id === "home" ? "" : id; showScreen(); window.scrollTo(0, 0);
+}
+const HERO = {
+  cond: "몸과 마음 상태로 오늘의 비중 한도를 정해요", market: "어제 장의 대장·함정·토끼를 읽어요", recovery: "변곡점 뒤 쉼과 재도전 신호를 지켜봐요",
+  mind: "믿음과 손익의 흔적을 남겨요", sim: "근거로 내일을 예측하고 채점받아요", stop: "손절 기준을 몸에 새겨요", records: "대장과 토끼의 흐름, 지난 기록",
+};
+function renderHero(id) {
+  const hero = document.getElementById("hero"), i = STEPS.findIndex(x => x.id === id);
+  const icon = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg>`;
+  const done = STEPS.map(x => stepDone(x.id));
+  const title = i >= 0 ? STEPS[i].title : "흐름 · 기록";
+  const status = i >= 0 ? (stepInfo(id) + (done[i] ? " · ON" : " · OFF")) : HERO[id];
+  const orbit = `<svg class="orbit" viewBox="0 0 130 130" aria-hidden="true">
+    <circle cx="65" cy="65" r="34" fill="none" stroke="var(--sc)" stroke-opacity=".28" stroke-dasharray="2 5"/>
+    <circle cx="65" cy="65" r="52" fill="none" stroke="var(--sc)" stroke-opacity=".18" stroke-dasharray="1 6"/>
+    ${STEPS.map((x, k) => { const a = (-90 + k * 60) * Math.PI / 180; return `<circle cx="${(65 + 52 * Math.cos(a)).toFixed(1)}" cy="${(65 + 52 * Math.sin(a)).toFixed(1)}" r="${k === i ? 5 : 3.2}" fill="var(--c${k + 1})" opacity="${done[k] || k === i ? 1 : .3}"/>`; }).join("")}
+    <circle cx="65" cy="65" r="9" fill="var(--sc)" opacity=".25"/></svg>`;
+  hero.innerHTML = `${orbit}<div class="badge">${i >= 0 ? (done[i] ? "✓" : i + 1) : icon}</div>
+    <div class="ht"><small>${i >= 0 ? `ROUTINE ${i + 1} / ${STEPS.length}` : "ARCHIVE"}</small><b>${title}</b><span>${HERO[id] || ""}</span>
+      ${i >= 0 ? `<div class="steps">${STEPS.map((x, k) => `<i class="${k === i ? "c" : done[k] ? "d" : ""}"></i>`).join("")}</div><span style="display:block;margin-top:5px;font-weight:700;color:var(--ink)">${status}</span>` : ""}</div>`;
+  hero.classList.add("on");
 }
 function showScreen() {
   let id = (location.hash || "").slice(1) || "home";
@@ -826,12 +885,15 @@ function showScreen() {
   const tab = id === "home" ? "home" : id === "market" ? "market" : id === "records" ? "records" : "routine";
   document.querySelectorAll("#tabs button").forEach(b => { b.classList.toggle("on", b.dataset.tab === tab); b.onclick = () => go(b.dataset.tab); });
   updatePill();
-  const bar = document.getElementById("bar");
-  if (id === "home") { bar.classList.remove("on"); renderHome(); return; }
+  if (document.body.dataset.sc !== id) { requestAnimationFrame(() => window.scrollTo(0, 0)); setTimeout(() => window.scrollTo(0, 0), 30); }
+  document.body.dataset.sc = id;
+  const bar = document.getElementById("bar"), hero = document.getElementById("hero");
+  if (id === "home") { bar.classList.remove("on"); hero.classList.remove("on"); renderHome(); return; }
+  renderHero(id);
   markVisit(id);
   const i = STEPS.findIndex(x => x.id === id);
   const nx = i >= 0 && i < STEPS.length - 1 ? STEPS[i + 1] : null;
-  bar.innerHTML = `<button data-go="home">‹ 홈</button><div class="ttl">${TITLES[id] || ""}</div>${nx ? `<button class="nx" data-go="${nx.id}">다음 ›</button>` : `<button class="nx" data-go="home">${i >= 0 ? "완성 확인" : "홈"}</button>`}`;
+  bar.innerHTML = `<button data-go="home">‹ 홈</button><div class="ttl">${i >= 0 ? `${i + 1} / ${STEPS.length}` : ""}</div>${nx ? `<button class="nx" data-go="${nx.id}">다음 ›</button>` : `<button class="nx" data-go="home">${i >= 0 ? "완성 확인" : "홈"}</button>`}`;
   bar.classList.add("on");
   bar.querySelectorAll("[data-go]").forEach(b => b.onclick = () => go(b.dataset.go));
 }
