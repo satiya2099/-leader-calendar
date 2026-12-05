@@ -75,6 +75,15 @@
   .btn { border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: 10px; padding: 8px 12px; font-size: 13px; }
   .btn.pri { background: var(--mind); border-color: var(--mind); color: #fff; font-weight: 700; }
   .day .md { position: absolute; bottom: 3px; left: 4px; width: 6px; height: 6px; border-radius: 50%; background: var(--mind); }
+  .rec-head { font-size: 17px; font-weight: 800; }
+  .chk { font-size: 13px; line-height: 1.8; }
+  .chk b.ok { color: var(--good); } .chk b.no { color: var(--bad); } .chk b.un { color: var(--muted); }
+  .simitem { border-top: 1px solid var(--line); padding: 8px 0; font-size: 13px; }
+  .simitem .tk { font-weight: 800; font-size: 15px; }
+  .cat { font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 999px; background: var(--none-bg); color: var(--ink); margin-left: 6px; }
+  .simform { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin-top: 6px; }
+  .simform input[type=number], .simform input[type=text] { padding: 5px 7px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--ink); font-size: 13px; }
+  .day .rs { position: absolute; bottom: 2px; right: 3px; font-size: 10px; }
   .day.empty { color: var(--muted); opacity: .45; }
   .day.today { border-color: var(--ink); }
   .day.sel { outline: 2px solid var(--ink); outline-offset: 1px; }
@@ -133,10 +142,12 @@
   </div>
 </div>
 
+<div class="card" id="recovery"></div>
 <div class="card"><div class="stats" id="stats"></div></div>
 <div class="card" id="detail"></div>
 <div class="card" id="chart"></div>
 <div class="card" id="mind"></div>
+<div class="card" id="sim"></div>
 <div class="card" id="history"></div>
 <div class="card" id="forecast"></div>
 <div class="card" id="weekday"></div>
@@ -165,6 +176,7 @@ async function load() {
     DATA = await r.json();
   } catch (e) { DATA = { days: [], config: {} }; }
   prepGrades();
+  try { const r2 = await fetch("data/sim.json?t=" + Date.now(), { cache: "no-store" }); SIM = await r2.json(); } catch (e) { SIM = { candidates: {}, results: {} }; }
   byDate = Object.fromEntries((DATA.days || []).map(d => [d.date, d]));
   const last = (DATA.days || []).filter(d => d.status !== "holiday").slice(-1)[0];
   const base = last ? new Date(last.date + "T12:00:00") : nyToday();
@@ -175,7 +187,7 @@ async function load() {
 }
 
 function render() {
-  renderCalendar(); renderStats(); renderDetail(); renderMind(); renderChart(); renderHistory(); renderForecast(); renderWeekday();
+  computeRecovery(); renderCalendar(); renderRecovery(); renderStats(); renderDetail(); renderMind(); renderSim(); renderChart(); renderHistory(); renderForecast(); renderWeekday();
 }
 
 // ---------- 내 심리 기록 (이 휴대폰 브라우저에만 저장) ----------
@@ -232,7 +244,7 @@ function renderMind() {
     ["wins", "losses", "reentry"].forEach(k => st[k] = +el.querySelector("#" + k).value || 0);
     MIND[date] = st;
     el.querySelector("#mmsg").textContent = saveMind() ? "저장했어요." : "이 브라우저는 저장이 막혀 있어요. 백업 내려받기로 보관하세요.";
-    renderCalendar(); renderMindChart();
+    computeRecovery(); renderCalendar(); renderRecovery(); renderMindChart();
   };
   el.querySelector("#mexp").onclick = () => {
     const a = document.createElement("a");
@@ -335,6 +347,107 @@ function relationBlock(dsAll) {
     <div class="note" style="margin-top:4px">상관은 -1~1. 같이 움직인다는 뜻이지 원인이라는 뜻은 아니에요. 일수가 적을수록 흔들려요.</div>`;
 }
 
+// ---------- 회복 모드: 변곡점 → 쉼 3거래일 → 재도전 신호 → 회복 매매(비중 30%, 본장 첫 1시간) → 정상 ----------
+const RULE = { rest: 3, size: 30, recDays: 5, recPlanOk: 4 };
+let REC = { marks: {}, state: "normal" };
+function computeRecovery() {
+  const ds = (DATA.days || []).filter(d => d.status === "ok" || d.status === "no_leader");
+  const marks = {};
+  const madAvg = ds.map((d, i) => { const w = ds.slice(Math.max(0, i - 4), i + 1); return w.reduce((a, q) => a + (q.mad_count || 0), 0) / w.length; });
+  const latestMind = i => { for (let j = i; j >= 0; j--) if (MIND[ds[j].date]) return MIND[ds[j].date]; return null; };
+  const signals = i => {
+    const t1 = trapInfo(ds[i]), t0 = i > 0 ? trapInfo(ds[i - 1]) : null;
+    const m = latestMind(i);
+    return [
+      { name: "미친 토끼가 줄어드는 중", ok: i >= 2 && (madAvg[i] < madAvg[i - 2] || ((ds[i].mad_count || 0) === 0 && (ds[i - 1].mad_count || 0) === 0)) },
+      { name: "함정 포인트 최근 2일 평소 이하", ok: !!(t1 && t0 && t1.avg != null && t0.avg != null && t1.pts <= t1.avg && t0.pts <= t0.avg) },
+      { name: "최근 2일 배드 없음", ok: !ds[i].bad && !(i > 0 && ds[i - 1].bad) },
+      { name: "내 컨디션 (피로 5 이하, 잠 6시간 이상, 믿음 8 이하)", ok: m ? ((m.fatigue ?? 5) <= 5 && (m.sleep === "" || m.sleep == null || +m.sleep >= 6) && m.belief <= 8) : null },
+    ];
+  };
+  let st = "normal", restLeft = 0, trigger = null, recStart = null, rc = { n: 0, plan: 0, wins: 0, losses: 0 };
+  ds.forEach((d, i) => {
+    const hit = trapInfo(d)?.hot || d.bad === true;
+    if (hit) { st = "rest"; restLeft = RULE.rest; trigger = { date: d.date, trap: !!trapInfo(d)?.hot, bad: d.bad === true }; marks[d.date] = "⚠"; return; }
+    if (st === "rest") { marks[d.date] = "💤"; restLeft--; if (restLeft <= 0) st = "waiting"; return; }
+    if (st === "waiting") { const sg = signals(i); if (sg.slice(0, 3).every(x => x.ok) && sg[3].ok !== false) { st = "recovery"; recStart = d.date; rc = { n: 0, plan: 0, wins: 0, losses: 0 }; } return; }
+    if (st === "recovery") {
+      marks[d.date] = "🌱";
+      const m = MIND[d.date];
+      if (m) { rc.n++; if (m.plan === true) rc.plan++; rc.wins += +m.wins || 0; rc.losses += +m.losses || 0; }
+      if (rc.n >= RULE.recDays && rc.plan >= RULE.recPlanOk && rc.losses <= rc.wins) st = "normal";
+    }
+  });
+  const last = ds.length - 1;
+  REC = { marks, state: st, restLeft, trigger, recStart, rc, sig: last >= 0 ? signals(last) : [] };
+}
+function nyIsDst() { return /EDT/.test(new Date().toLocaleString("en-US", { timeZone: "America/New_York", timeZoneName: "short" })); }
+function renderRecovery() {
+  const el = document.getElementById("recovery");
+  const hours = nyIsDst() ? "한국 22:30~23:30" : "한국 23:30~00:30";
+  const tr = REC.trigger ? `${REC.trigger.date.slice(5).replace("-", "/")} ${[REC.trigger.trap ? "함정장 🪤" : "", REC.trigger.bad ? "배드 🐰" : ""].filter(Boolean).join(" + ")}` : "";
+  const chk = (REC.sig || []).map(x => `<div>${x.ok === true ? '<b class="ok">✓</b>' : x.ok === false ? '<b class="no">✗</b>' : '<b class="un">?</b>'} ${x.name}${x.ok == null ? " — 오늘 심리 기록을 남겨주세요" : ""}</div>`).join("");
+  let html = "";
+  if (REC.state === "rest") html = `<div class="rec-head">😴 쉼 모드 · 앞으로 ${REC.restLeft}거래일</div>
+    <div class="sub">변곡점: ${tr}. 실매매는 쉬고 장을 관찰하세요. 아래 공백기 시뮬레이터로 근거 기반 예측을 연습하면 좋아요.</div>`;
+  else if (REC.state === "waiting") html = `<div class="rec-head">⏳ 재도전 신호 기다리는 중</div>
+    <div class="sub">쉼 ${RULE.rest}거래일이 끝났어요. 아래 네 가지가 모두 ✓가 되면 회복 매매를 시작해요.</div><div class="chk" style="margin-top:6px">${chk}</div>`;
+  else if (REC.state === "recovery") html = `<div class="rec-head">🌱 회복 매매 · 비중 ${RULE.size}%, 본장 첫 1시간만</div>
+    <div class="sub">${hours} (본장 시작 후 1시간). ${REC.recStart.slice(5).replace("-", "/")}부터 시작.</div>
+    <div class="sub">정상 복귀 조건: 기록 ${RULE.recDays}일 중 계획 준수 ${RULE.recPlanOk}일 이상 + 실패점 ≤ 성공점 · 지금 기록 ${REC.rc.n}일, 계획 준수 ${REC.rc.plan}일, 성공점 ${REC.rc.wins} / 실패점 ${REC.rc.losses}</div>`;
+  else html = `<div class="rec-head">✅ 평소 매매</div><div class="sub">변곡점(함정장 🪤 또는 배드 🐰)이 생기면 ${RULE.rest}거래일 쉼 모드로 바뀌어요.${tr ? ` 최근 변곡점: ${tr}.` : ""}</div>`;
+  el.innerHTML = html + `<div class="note" style="margin-top:6px">달력: ⚠ 변곡점 · 💤 쉼 · 🌱 회복 매매</div>`;
+}
+
+// ---------- 공백기 시뮬레이터 ----------
+const SKEY = "leader-sim-v1";
+let SIM = { candidates: {}, results: {} }, PRED = {};
+try { PRED = JSON.parse(localStorage.getItem(SKEY) || "{}") || {}; } catch (e) { PRED = {}; }
+function savePred() { try { localStorage.setItem(SKEY, JSON.stringify(PRED)); return true; } catch (e) { return false; } }
+function nyNow() { return new Date(new Date().toLocaleString("en-US", { timeZone: "America/New_York" })); }
+function simOpen(date) { const n = nyNow(), t = new Date(date + "T09:30:00"); return n < t; }
+function renderSim() {
+  const el = document.getElementById("sim");
+  const keys = Object.keys(SIM.candidates || {}).sort();
+  const target = keys.filter(k => !(k in (SIM.results || {}))).slice(-1)[0];
+  const list = target ? SIM.candidates[target] : [];
+  const open = target && simOpen(target);
+  const mine = (target && PRED[target]) || {};
+  const head = REC.state === "rest" ? "🧪 공백기 시뮬레이터 · 쉼 모드 연습" : "🧪 공백기 시뮬레이터";
+  const items = list.map(x => {
+    const p = mine[x.ticker];
+    return `<div class="simitem"><span class="tk">${x.ticker}</span><span class="cat">${x.category}</span>${x.warn ? ' <span class="cat" style="background:var(--bad-bg);color:var(--bad)">⚠ 증자·병합</span>' : ""}
+      <div class="sub" style="margin-top:2px">${x.url ? `<a href="${x.url}" target="_blank" rel="noopener" style="color:inherit">${x.title}</a>` : x.title} · 종가 $${x.last_close}</div>
+      ${p ? `<div class="sub">내 예측: <b>${p.dir === "up" ? `상승, 최고 +${p.maxExp}%` : "하락"}</b>${p.note ? " · " + p.note : ""}</div>` : ""}
+      ${open ? `<div class="simform" data-t="${x.ticker}" data-c="${x.category}"><span class="seg"><button data-d="up" class="${p?.dir === "up" ? "on" : ""}">상승</button><button data-d="down" class="${p?.dir === "down" ? "on" : ""}">하락</button></span>
+        <input type="number" placeholder="최고 %" style="width:70px" value="${p?.maxExp ?? ""}"><input type="text" placeholder="근거 한 줄" style="flex:1;min-width:120px" value="${p?.note ?? ""}"><button class="btn">저장</button></div>` : ""}</div>`;
+  }).join("");
+  // 채점
+  const scored = [];
+  Object.keys(PRED).sort().forEach(dk => { const R = (SIM.results || {})[dk]; if (!R) return; Object.entries(PRED[dk]).forEach(([t, p]) => { const r = R[t]; if (!r) return; scored.push({ dk, t, p, r, hit: p.dir === "up" ? r.max >= 20 : r.close <= 0 }); }); });
+  const byCat = {}; scored.forEach(s => { const c = s.p.category || "기타"; byCat[c] = byCat[c] || { n: 0, hit: 0 }; byCat[c].n++; if (s.hit) byCat[c].hit++; });
+  const rate = scored.length ? Math.round(scored.filter(s => s.hit).length / scored.length * 100) : null;
+  const rows = scored.slice(-10).reverse().map(s => `<tr><td>${s.dk.slice(5).replace("-", "/")}</td><td style="font-weight:700">${s.t}</td><td>${s.p.dir === "up" ? "상승 +" + (s.p.maxExp || "?") + "%" : "하락"}</td><td>최고 ${s.r.max >= 0 ? "+" : ""}${s.r.max}% · 종가 ${s.r.close >= 0 ? "+" : ""}${s.r.close}%</td><td>${s.hit ? '<b style="color:var(--good)">적중</b>' : '<span style="color:var(--bad)">빗나감</span>'}</td></tr>`).join("");
+  const cats = Object.entries(byCat).map(([c, v]) => `${c} ${v.hit}/${v.n}`).join(" · ");
+  el.innerHTML = `<h2>${head}</h2>
+    <div class="note">실제 돈 없이, 공시·실적·임상·뉴스를 근거로 다음 거래일 움직임을 예측하고 자동 채점해요. 상승 예측은 최고 +20% 이상, 하락 예측은 종가 0% 이하면 적중.</div>
+    ${target ? `<div class="sub" style="margin-top:8px"><b>${target.slice(5).replace("-", "/")} 재료 후보 ${list.length}개</b> ${open ? "· 장 시작 전까지 예측 가능" : "· 장이 시작돼 예측 마감"}</div>${items || '<div class="sub">후보가 없어요.</div>'}`
+      : `<div class="sub" style="margin-top:8px">재료 후보는 다음 자동 실행 때부터 생겨요.</div>`}
+    <div style="margin-top:12px;font-size:13px;font-weight:700">내 예측 성적 ${rate == null ? "" : `· 적중 ${rate}% (${scored.length}건)`}</div>
+    ${scored.length ? `<div class="sub">근거별: ${cats}</div><table style="margin-top:6px"><tr><th>날짜</th><th>종목</th><th>예측</th><th>실제</th><th></th></tr>${rows}</table>` : '<div class="sub">채점된 예측이 아직 없어요.</div>'}`;
+  el.querySelectorAll(".simform").forEach(f => {
+    let dir = (mine[f.dataset.t] || {}).dir || null;
+    f.querySelectorAll(".seg button").forEach(b => b.onclick = () => { dir = b.dataset.d; f.querySelectorAll(".seg button").forEach(x => x.classList.toggle("on", x === b)); });
+    f.querySelector(".btn").onclick = () => {
+      if (!dir) return;
+      const [num, txt] = f.querySelectorAll("input");
+      PRED[target] = PRED[target] || {};
+      PRED[target][f.dataset.t] = { dir, maxExp: num.value, note: txt.value, category: f.dataset.c };
+      savePred(); renderSim();
+    };
+  });
+}
+
 function trapInfo(rec) {
   // 함정장: 그날 함정 포인트가 최근 20거래일 평균의 1.5배 이상이면서 3점 이상
   if (!rec || rec.trap_points == null) return null;
@@ -367,7 +480,7 @@ function renderCalendar() {
     }
     const el = document.createElement("div");
     el.className = `day ${cls} ${rec && rec.super ? "super" : ""} ${isUltraDay(rec) ? "ultra" : ""} ${key === today ? "today" : ""} ${key === selected ? "sel" : ""}`;
-    el.innerHTML = `<span class="n">${d}</span>${rec && rec.bad ? '<span class="rb">🐰</span>' : ''}${rec && rec.mad_count ? '<span class="mb">⚡</span>' : ''}${isUltraDay(rec) ? '<span class="rb" style="right:auto;left:22px">★</span>' : ''}${trapInfo(rec)?.hot ? '<span class="rb" style="top:auto;bottom:16px;right:3px">🪤</span>' : ''}${MIND[key] ? '<span class="md"></span>' : ''}<span class="tag">${tag}</span>`;
+    el.innerHTML = `<span class="n">${d}</span>${rec && rec.bad ? '<span class="rb">🐰</span>' : ''}${rec && rec.mad_count ? '<span class="mb">⚡</span>' : ''}${isUltraDay(rec) ? '<span class="rb" style="right:auto;left:22px">★</span>' : ''}${trapInfo(rec)?.hot ? '<span class="rb" style="top:auto;bottom:16px;right:3px">🪤</span>' : ''}${MIND[key] ? '<span class="md"></span>' : ''}${REC.marks[key] ? `<span class="rs">${REC.marks[key]}</span>` : ''}<span class="tag">${tag}</span>`;
     if (rec) el.onclick = () => { selected = key; render(); };
     g.appendChild(el);
   }
