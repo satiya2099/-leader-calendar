@@ -188,7 +188,8 @@ function renderMind() {
   const el = document.getElementById("mind");
   const date = selected || days_last();
   if (!date) { el.innerHTML = `<h2>내 심리 기록</h2><div class="sub">달력 데이터가 생기면 기록할 수 있어요.</div>`; return; }
-  const m = MIND[date] || { belief: 5, plan: null, offplan: 0, luck: null, actual: "", planned: "" };
+  const m = Object.assign({ belief: 5, plan: null, offplan: 0, luck: null, actual: "", planned: "",
+    trust: 5, fatigue: 5, sleep: "", wins: 0, losses: 0, reentry: 0 }, MIND[date] || {});
   const dt = new Date(date + "T12:00:00");
   const seg = (k, v) => `<span class="seg" data-k="${k}"><button class="${v === true ? "on" : ""}" data-v="1">예</button><button class="${v === false ? "on" : ""}" data-v="0">아니오</button></span>`;
   el.innerHTML = `<h2>내 심리 기록 · ${dt.getMonth() + 1}/${dt.getDate()} (${WD[dt.getDay()]})${MIND[date] ? " ✓" : ""}</h2>
@@ -197,6 +198,16 @@ function renderMind() {
       <label>믿음 지수 <b id="bv">${m.belief}</b></label>
       <input type="range" min="1" max="10" step="1" value="${m.belief}" id="belief">
       <div class="note" style="margin-top:-6px">1 = 확신 없음 · 10 = "다 읽힌다"</div>
+      <label>장 신뢰도 <b id="tv">${m.trust}</b></label>
+      <input type="range" min="1" max="10" step="1" value="${m.trust}" id="trust">
+      <div class="note" style="margin-top:-6px">"오늘 장이 먹히는 장이라고 믿었나" 1 = 전혀 · 10 = 확실히</div>
+      <label>피로도 <b id="fv">${m.fatigue}</b></label>
+      <input type="range" min="1" max="10" step="1" value="${m.fatigue}" id="fatigue">
+      <div class="note" style="margin-top:-6px">1 = 개운함 · 10 = 완전히 지침</div>
+      <label>잔 시간 (시간) <input type="number" min="0" max="24" step="0.5" id="sleep" value="${m.sleep}" placeholder="예: 5.5"></label>
+      <label>성공점 (먹은 매매 수) <input type="number" min="0" id="wins" value="${m.wins || 0}"></label>
+      <label>실패점 (물린 매매 수) <input type="number" min="0" id="losses" value="${m.losses || 0}"></label>
+      <label>재진입 (손절한 종목 다시 들어감) <input type="number" min="0" id="reentry" value="${m.reentry || 0}"></label>
       <label>계획(손절 기준)대로 했나 ${seg("plan", m.plan)}</label>
       <label>계획에 없던 매매 <input type="number" min="0" id="offplan" value="${m.offplan || 0}"></label>
       <label>운(변동성)으로 손실을 회복했나 ${seg("luck", m.luck)}</label>
@@ -209,12 +220,16 @@ function renderMind() {
     <div id="mchart"></div>`;
   const st = { ...m };
   el.querySelector("#belief").oninput = e => { st.belief = +e.target.value; el.querySelector("#bv").textContent = st.belief; };
+  el.querySelector("#trust").oninput = e => { st.trust = +e.target.value; el.querySelector("#tv").textContent = st.trust; };
+  el.querySelector("#fatigue").oninput = e => { st.fatigue = +e.target.value; el.querySelector("#fv").textContent = st.fatigue; };
   el.querySelectorAll(".seg").forEach(sg => sg.querySelectorAll("button").forEach(b => b.onclick = () => {
     st[sg.dataset.k] = b.dataset.v === "1"; sg.querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b));
   }));
   el.querySelector("#msave").onclick = () => {
     st.offplan = +el.querySelector("#offplan").value || 0;
     st.actual = el.querySelector("#actual").value; st.planned = el.querySelector("#planned").value;
+    st.sleep = el.querySelector("#sleep").value;
+    ["wins", "losses", "reentry"].forEach(k => st[k] = +el.querySelector("#" + k).value || 0);
     MIND[date] = st;
     el.querySelector("#mmsg").textContent = saveMind() ? "저장했어요." : "이 브라우저는 저장이 막혀 있어요. 백업 내려받기로 보관하세요.";
     renderCalendar(); renderMindChart();
@@ -283,7 +298,41 @@ function renderMindChart() {
     <div class="lg"><span><i style="background:var(--mind)"></i>믿음 지수</span><span>○ 계획 이탈한 날 · 운 = 변동성으로 회복 · 🪤 함정장 · <b style="color:var(--bad)">S/★</b> 슈퍼/초슈퍼</span></div>
     <div class="chartwrap"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="날짜별 믿음 지수와 실제·계획 손익">${g}${g2}</svg></div>
     <div class="sub">믿음 8 이상인 날 ${hi.length}일 (그중 함정장 ${trapHi}일) · 평균 실제 손익 <b>${avgA(hi)}</b> / 나머지 날 <b>${avgA(lo)}</b></div>
+    ${relationBlock(ds)}
     ${gap.length ? `<div class="sub">계획대로 했을 때와 실제의 차이 합계 <b>${gapSum >= 0 ? "+" : ""}${gapSum.toFixed(1)}%p</b> ${gapSum > 0 ? "(계획을 지켰다면 더 좋았어요)" : gapSum < 0 ? "(이탈이 더 나았던 경우 — 운일 수 있어요)" : ""}</div>` : ""}`;
+}
+
+// 관계 분석: 기록 20일 이상이면 상관계수 계산
+function pearson(xs, ys) {
+  const n = xs.length; if (n < 3) return null;
+  const mx = xs.reduce((a, b) => a + b, 0) / n, my = ys.reduce((a, b) => a + b, 0) / n;
+  let sxy = 0, sxx = 0, syy = 0;
+  for (let i = 0; i < n; i++) { const a = xs[i] - mx, b = ys[i] - my; sxy += a * b; sxx += a * a; syy += b * b; }
+  return sxx && syy ? sxy / Math.sqrt(sxx * syy) : null;
+}
+function relationBlock(dsAll) {
+  const all = (DATA.days || []).filter(d => d.status === "ok" || d.status === "no_leader");
+  const rec = all.map((d, i) => ({ d, m: MIND[d.date], prev: all[i - 1], pm: all[i - 1] ? MIND[all[i - 1].date] : null })).filter(r => r.m);
+  const N = 20;
+  if (rec.length < N) return `<div class="sub" style="margin-top:8px">🔗 관계 분석: 기록 <b>${rec.length}/${N}일</b>. ${N}일이 쌓이면 믿음·피로·재진입·실패점의 관계를 계산해요.</div>`;
+  const num = v => (v === "" || v == null || isNaN(+v)) ? null : +v;
+  const pair = (fx, fy, rows = rec) => { const xs = [], ys = []; rows.forEach(r => { const a = fx(r), b = fy(r); if (a != null && b != null) { xs.push(a); ys.push(b); } }); return { r: pearson(xs, ys), n: xs.length }; };
+  const superN = d => (d.leaders || []).filter(L => L.grade === "super" || L.grade === "ultra").length;
+  const Q = [
+    ["믿음 지수 ↔ 실패점", pair(r => r.m.belief, r => num(r.m.losses))],
+    ["믿음 지수 ↔ 재진입", pair(r => r.m.belief, r => num(r.m.reentry))],
+    ["피로도 ↔ 계획 밖 매매", pair(r => num(r.m.fatigue), r => num(r.m.offplan))],
+    ["잔 시간 ↔ 실패점", pair(r => num(r.m.sleep), r => num(r.m.losses))],
+    ["전날 슈퍼대장 수 ↔ 오늘 장 신뢰도 (학습효과)", pair(r => r.prev ? superN(r.prev) : null, r => num(r.m.trust))],
+    ["전날 운으로 회복 ↔ 오늘 믿음 지수 (잘못된 학습)", pair(r => r.pm && r.pm.luck != null ? (r.pm.luck ? 1 : 0) : null, r => r.m.belief)],
+    ["함정장 ↔ 실패점", pair(r => trapInfo(r.d) ? (trapInfo(r.d).hot ? 1 : 0) : null, r => num(r.m.losses))],
+    ["장 신뢰도 ↔ 실제 손익", pair(r => num(r.m.trust), r => num(r.m.actual))],
+  ];
+  const word = r => r == null ? "-" : Math.abs(r) < 0.2 ? "거의 없음" : Math.abs(r) < 0.4 ? (r > 0 ? "약하게 같이" : "약하게 반대") : (r > 0 ? "같이 움직임" : "반대로");
+  const rows = Q.map(([name, o]) => `<tr><td style="text-align:left">${name}</td><td>${o.r == null ? "-" : o.r.toFixed(2)}</td><td>${word(o.r)}</td><td>${o.n}</td></tr>`).join("");
+  return `<div style="margin-top:12px;font-size:13px;font-weight:700">🔗 관계 분석 (기록 ${rec.length}일)</div>
+    <table><tr><th style="text-align:left">관계</th><th>상관</th><th>뜻</th><th>일수</th></tr>${rows}</table>
+    <div class="note" style="margin-top:4px">상관은 -1~1. 같이 움직인다는 뜻이지 원인이라는 뜻은 아니에요. 일수가 적을수록 흔들려요.</div>`;
 }
 
 function trapInfo(rec) {
