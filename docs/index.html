@@ -63,6 +63,18 @@
   .day.ultra { background: var(--bad) !important; color: #fff !important; box-shadow: none; }
   .day.ultra .tag { color: #fff; }
   .grade.ultra { background: #7a1d16; color: #fff; }
+  :root { --mind: #7c4dff; }
+  @media (prefers-color-scheme: dark) { :root { --mind: #a58bff; } }
+  .mform { display: grid; gap: 10px; margin-top: 8px; }
+  .mform label { font-size: 13px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .mform input[type=range] { flex: 1; accent-color: var(--mind); }
+  .mform input[type=number] { width: 80px; padding: 6px 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--ink); font-size: 14px; }
+  .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 9px; overflow: hidden; }
+  .seg button { border: 0; background: none; color: var(--ink); padding: 6px 12px; font-size: 13px; }
+  .seg button.on { background: var(--ink); color: var(--card); }
+  .btn { border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: 10px; padding: 8px 12px; font-size: 13px; }
+  .btn.pri { background: var(--mind); border-color: var(--mind); color: #fff; font-weight: 700; }
+  .day .md { position: absolute; bottom: 3px; left: 4px; width: 6px; height: 6px; border-radius: 50%; background: var(--mind); }
   .day.empty { color: var(--muted); opacity: .45; }
   .day.today { border-color: var(--ink); }
   .day.sel { outline: 2px solid var(--ink); outline-offset: 1px; }
@@ -124,6 +136,7 @@
 <div class="card"><div class="stats" id="stats"></div></div>
 <div class="card" id="detail"></div>
 <div class="card" id="chart"></div>
+<div class="card" id="mind"></div>
 <div class="card" id="history"></div>
 <div class="card" id="forecast"></div>
 <div class="card" id="weekday"></div>
@@ -162,7 +175,115 @@ async function load() {
 }
 
 function render() {
-  renderCalendar(); renderStats(); renderDetail(); renderChart(); renderHistory(); renderForecast(); renderWeekday();
+  renderCalendar(); renderStats(); renderDetail(); renderMind(); renderChart(); renderHistory(); renderForecast(); renderWeekday();
+}
+
+// ---------- 내 심리 기록 (이 휴대폰 브라우저에만 저장) ----------
+const MKEY = "leader-mind-v1";
+let MIND = {};
+try { MIND = JSON.parse(localStorage.getItem(MKEY) || "{}") || {}; } catch (e) { MIND = {}; }
+function saveMind() { try { localStorage.setItem(MKEY, JSON.stringify(MIND)); return true; } catch (e) { return false; } }
+
+function renderMind() {
+  const el = document.getElementById("mind");
+  const date = selected || days_last();
+  if (!date) { el.innerHTML = `<h2>내 심리 기록</h2><div class="sub">달력 데이터가 생기면 기록할 수 있어요.</div>`; return; }
+  const m = MIND[date] || { belief: 5, plan: null, offplan: 0, luck: null, actual: "", planned: "" };
+  const dt = new Date(date + "T12:00:00");
+  const seg = (k, v) => `<span class="seg" data-k="${k}"><button class="${v === true ? "on" : ""}" data-v="1">예</button><button class="${v === false ? "on" : ""}" data-v="0">아니오</button></span>`;
+  el.innerHTML = `<h2>내 심리 기록 · ${dt.getMonth() + 1}/${dt.getDate()} (${WD[dt.getDay()]})${MIND[date] ? " ✓" : ""}</h2>
+    <div class="note">달력에서 날짜를 누르면 그날 기록으로 바뀌어요. 기록은 이 휴대폰 브라우저에만 저장돼요.</div>
+    <div class="mform">
+      <label>믿음 지수 <b id="bv">${m.belief}</b></label>
+      <input type="range" min="1" max="10" step="1" value="${m.belief}" id="belief">
+      <div class="note" style="margin-top:-6px">1 = 확신 없음 · 10 = "다 읽힌다"</div>
+      <label>계획(손절 기준)대로 했나 ${seg("plan", m.plan)}</label>
+      <label>계획에 없던 매매 <input type="number" min="0" id="offplan" value="${m.offplan || 0}"></label>
+      <label>운(변동성)으로 손실을 회복했나 ${seg("luck", m.luck)}</label>
+      <label>실제 손익 % <input type="number" step="0.1" id="actual" value="${m.actual}" placeholder="예: -2.5"></label>
+      <label>계획대로였다면 손익 % <input type="number" step="0.1" id="planned" value="${m.planned}" placeholder="예: 3.0"></label>
+      <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn pri" id="msave">저장</button>
+        <button class="btn" id="mexp">백업 내려받기</button><button class="btn" id="mimp">백업 불러오기</button></div>
+      <div class="note" id="mmsg"></div>
+    </div>
+    <div id="mchart"></div>`;
+  const st = { ...m };
+  el.querySelector("#belief").oninput = e => { st.belief = +e.target.value; el.querySelector("#bv").textContent = st.belief; };
+  el.querySelectorAll(".seg").forEach(sg => sg.querySelectorAll("button").forEach(b => b.onclick = () => {
+    st[sg.dataset.k] = b.dataset.v === "1"; sg.querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b));
+  }));
+  el.querySelector("#msave").onclick = () => {
+    st.offplan = +el.querySelector("#offplan").value || 0;
+    st.actual = el.querySelector("#actual").value; st.planned = el.querySelector("#planned").value;
+    MIND[date] = st;
+    el.querySelector("#mmsg").textContent = saveMind() ? "저장했어요." : "이 브라우저는 저장이 막혀 있어요. 백업 내려받기로 보관하세요.";
+    renderCalendar(); renderMindChart();
+  };
+  el.querySelector("#mexp").onclick = () => {
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([JSON.stringify(MIND, null, 1)], { type: "application/json" }));
+    a.download = "mind-backup.json"; a.click();
+  };
+  el.querySelector("#mimp").onclick = () => {
+    const i = document.createElement("input"); i.type = "file"; i.accept = ".json,application/json";
+    i.onchange = async () => { try { Object.assign(MIND, JSON.parse(await i.files[0].text())); saveMind(); render(); } catch (e) { el.querySelector("#mmsg").textContent = "백업 파일을 읽지 못했어요."; } };
+    i.click();
+  };
+  renderMindChart();
+}
+
+function renderMindChart() {
+  const box = document.getElementById("mchart"); if (!box) return;
+  const ds = (DATA.days || []).filter(d => d.status === "ok" || d.status === "no_leader").slice(-22);
+  const rec = ds.filter(d => MIND[d.date]);
+  if (rec.length < 2) { box.innerHTML = `<div class="note" style="margin-top:10px">이틀 이상 기록하면 심리 그래프가 나와요.</div>`; return; }
+  const W = 340, padL = 26, padR = 10, top0 = 16, H1 = 110, n = ds.length;
+  const step = (W - padL - padR) / Math.max(1, n - 1), x = i => padL + i * step;
+  const y = v => top0 + H1 - (v - 1) / 9 * H1;
+  let g = "";
+  [1, 5, 10].forEach(v => g += `<line x1="${padL}" x2="${W - padR}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${padL - 6}" y="${y(v) + 3}" font-size="9" text-anchor="end" fill="var(--muted)">${v}</text>`);
+  // 함정장 배경, 슈퍼·초슈퍼 표시
+  ds.forEach((d, i) => {
+    if (trapInfo(d)?.hot) g += `<rect x="${x(i) - step / 2}" y="${top0}" width="${step}" height="${H1}" fill="var(--bad)" opacity=".08"/><text x="${x(i)}" y="${top0 + H1 - 3}" font-size="9" text-anchor="middle">🪤</text>`;
+    const gs = (d.leaders || []).map(L => L.grade);
+    const mk = gs.includes("ultra") ? "★" : gs.includes("super") ? "S" : "";
+    if (mk) g += `<text x="${x(i)}" y="${top0 - 4}" font-size="${mk === "★" ? 12 : 9}" font-weight="800" text-anchor="middle" fill="var(--bad)">${mk}</text>`;
+  });
+  const P = ds.map((d, i) => MIND[d.date] ? [x(i), y(MIND[d.date].belief), d, i] : null).filter(Boolean);
+  if (P.length > 1) g += `<path d="${smoothPath(P.map(p => [p[0], p[1]]))}" fill="none" stroke="var(--mind)" stroke-width="2.5" stroke-linecap="round"/>`;
+  P.forEach(([px, py, d]) => {
+    const m = MIND[d.date], off = m.plan === false;
+    g += `<circle cx="${px}" cy="${py}" r="${off ? 5 : 4}" fill="${off ? "var(--card)" : "var(--mind)"}" stroke="var(--mind)" stroke-width="2"/>`;
+    if (m.luck) g += `<text x="${px - 9}" y="${py + 3}" font-size="9" text-anchor="end" fill="var(--ink)">운</text>`;
+  });
+  // 손익 막대: 실제(채움) vs 계획대로(테두리)
+  const pl = ds.map(d => MIND[d.date] || {}), vals = pl.flatMap(m => [parseFloat(m.actual), parseFloat(m.planned)]).filter(v => !isNaN(v));
+  let g2 = "", H2 = 0;
+  if (vals.length) {
+    H2 = 90; const z = top0 + H1 + 30 + H2 / 2, mx = Math.max(1, ...vals.map(Math.abs)), yy = v => z - v / mx * (H2 / 2), bw = Math.max(2, Math.min(7, step / 3));
+    g2 += `<line x1="${padL}" x2="${W - padR}" y1="${z}" y2="${z}" stroke="var(--muted)"/><text x="${padL - 6}" y="${z + 3}" font-size="9" text-anchor="end" fill="var(--muted)">0%</text>`;
+    g2 += `<text x="${padL - 6}" y="${yy(mx) + 3}" font-size="9" text-anchor="end" fill="var(--muted)">+${Math.round(mx)}</text><text x="${padL - 6}" y="${yy(-mx) + 3}" font-size="9" text-anchor="end" fill="var(--muted)">-${Math.round(mx)}</text>`;
+    pl.forEach((m, i) => {
+      const a = parseFloat(m.actual), p = parseFloat(m.planned);
+      if (!isNaN(a)) g2 += `<rect x="${x(i) - bw - 1}" y="${Math.min(z, yy(a))}" width="${bw}" height="${Math.max(1, Math.abs(yy(a) - z))}" rx="1.5" fill="var(--ink)"/>`;
+      if (!isNaN(p)) g2 += `<rect x="${x(i) + 1}" y="${Math.min(z, yy(p))}" width="${bw}" height="${Math.max(1, Math.abs(yy(p) - z))}" rx="1.5" fill="none" stroke="var(--ink)" stroke-width="1.2"/>`;
+    });
+    g2 += `<text x="${padL}" y="${top0 + H1 + 22}" font-size="10" font-weight="700" fill="var(--ink)">손익: ■ 실제  □ 계획대로였다면</text>`;
+  }
+  const H = top0 + H1 + (H2 ? 30 + H2 : 0) + 22;
+  [0, n - 1].forEach(i => g2 += `<text x="${x(i)}" y="${H - 6}" font-size="9" text-anchor="${i === 0 ? "start" : "end"}" fill="var(--muted)">${ds[i].date.slice(5).replace("-", "/")}</text>`);
+  // 요약: 믿음 높은 날 vs 나머지, 계획 이탈 비용
+  const R = ds.filter(d => MIND[d.date]).map(d => ({ d, m: MIND[d.date] }));
+  const hi = R.filter(r => r.m.belief >= 8), lo = R.filter(r => r.m.belief < 8);
+  const avgA = a => { const v = a.map(r => parseFloat(r.m.actual)).filter(v => !isNaN(v)); return v.length ? (v.reduce((s, x) => s + x, 0) / v.length).toFixed(1) + "%" : "-"; };
+  const trapHi = hi.filter(r => trapInfo(r.d)?.hot).length;
+  const gap = R.map(r => parseFloat(r.m.planned) - parseFloat(r.m.actual)).filter(v => !isNaN(v));
+  const gapSum = gap.reduce((s, v) => s + v, 0);
+  box.innerHTML = `<div style="margin-top:12px;font-size:13px;font-weight:700">믿음 지수 흐름</div>
+    <div class="lg"><span><i style="background:var(--mind)"></i>믿음 지수</span><span>○ 계획 이탈한 날 · 운 = 변동성으로 회복 · 🪤 함정장 · <b style="color:var(--bad)">S/★</b> 슈퍼/초슈퍼</span></div>
+    <div class="chartwrap"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="날짜별 믿음 지수와 실제·계획 손익">${g}${g2}</svg></div>
+    <div class="sub">믿음 8 이상인 날 ${hi.length}일 (그중 함정장 ${trapHi}일) · 평균 실제 손익 <b>${avgA(hi)}</b> / 나머지 날 <b>${avgA(lo)}</b></div>
+    ${gap.length ? `<div class="sub">계획대로 했을 때와 실제의 차이 합계 <b>${gapSum >= 0 ? "+" : ""}${gapSum.toFixed(1)}%p</b> ${gapSum > 0 ? "(계획을 지켰다면 더 좋았어요)" : gapSum < 0 ? "(이탈이 더 나았던 경우 — 운일 수 있어요)" : ""}</div>` : ""}`;
 }
 
 function trapInfo(rec) {
@@ -197,7 +318,7 @@ function renderCalendar() {
     }
     const el = document.createElement("div");
     el.className = `day ${cls} ${rec && rec.super ? "super" : ""} ${isUltraDay(rec) ? "ultra" : ""} ${key === today ? "today" : ""} ${key === selected ? "sel" : ""}`;
-    el.innerHTML = `<span class="n">${d}</span>${rec && rec.bad ? '<span class="rb">🐰</span>' : ''}${rec && rec.mad_count ? '<span class="mb">⚡</span>' : ''}${isUltraDay(rec) ? '<span class="rb" style="right:auto;left:22px">★</span>' : ''}${trapInfo(rec)?.hot ? '<span class="rb" style="top:auto;bottom:16px;right:3px">🪤</span>' : ''}<span class="tag">${tag}</span>`;
+    el.innerHTML = `<span class="n">${d}</span>${rec && rec.bad ? '<span class="rb">🐰</span>' : ''}${rec && rec.mad_count ? '<span class="mb">⚡</span>' : ''}${isUltraDay(rec) ? '<span class="rb" style="right:auto;left:22px">★</span>' : ''}${trapInfo(rec)?.hot ? '<span class="rb" style="top:auto;bottom:16px;right:3px">🪤</span>' : ''}${MIND[key] ? '<span class="md"></span>' : ''}<span class="tag">${tag}</span>`;
     if (rec) el.onclick = () => { selected = key; render(); };
     g.appendChild(el);
   }
