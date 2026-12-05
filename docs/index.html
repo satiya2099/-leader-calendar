@@ -23,7 +23,7 @@
   * { box-sizing: border-box; }
   body { margin: 0; background: var(--bg); color: var(--ink);
     font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", sans-serif;
-    padding: env(safe-area-inset-top) 14px calc(84px + env(safe-area-inset-bottom)); font-variant-numeric: tabular-nums; -webkit-font-smoothing: antialiased; }
+    padding: env(safe-area-inset-top) 14px calc(84px + env(safe-area-inset-bottom)); font-variant-numeric: tabular-nums; -webkit-font-smoothing: antialiased; max-width: 600px; margin: 0 auto; }
   header { display: flex; align-items: center; justify-content: space-between; padding: 16px 2px 12px; gap: 10px; }
   .brand { display: flex; align-items: center; gap: 10px; }
   .logo { width: 34px; height: 34px; border-radius: 10px; background: var(--ink); display: grid; place-items: center; }
@@ -31,7 +31,7 @@
   .pill { font-size: 11.5px; font-weight: 700; padding: 5px 10px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); white-space: nowrap; }
   .pill.on { color: var(--good); border-color: var(--good); background: var(--good-bg); }
   .pill.off { color: var(--bad); border-color: var(--bad); background: var(--bad-bg); }
-  .tabs { position: fixed; left: 0; right: 0; bottom: 0; z-index: 10; display: grid; grid-template-columns: repeat(4, 1fr); background: var(--card);
+  .tabs { position: fixed; left: 50%; transform: translateX(-50%); width: 100%; max-width: 600px; box-sizing: border-box; bottom: 0; z-index: 10; display: grid; grid-template-columns: repeat(4, 1fr); background: var(--card);
     border-top: 1px solid var(--line); padding: 6px 4px calc(6px + env(safe-area-inset-bottom)); }
   .tabs button { background: none; border: 0; color: var(--muted); font-size: 11px; font-weight: 600; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 4px 0; }
   .tabs button.on { color: var(--acc); }
@@ -61,6 +61,21 @@
   .btn:disabled { opacity: .45; }
   .bigsw .sw { transform: scale(1.25); transform-origin: right center; }
   @media (prefers-color-scheme: dark) { .btn.pri, .scale button.on, .row.next .num { color: #0b0e14 !important; } }
+  .flow { display: flex; flex-direction: column; gap: 0; }
+  .flow .stage { font-size: 11px; font-weight: 700; color: var(--muted); letter-spacing: .04em; margin: 2px 0 6px; }
+  .fgrid { display: grid; gap: 6px; }
+  .fgrid.c3 { grid-template-columns: repeat(3, 1fr); } .fgrid.c2 { grid-template-columns: repeat(2, 1fr); }
+  .fn { border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: 10px; padding: 8px 9px; text-align: left; font-size: 12.5px; font-weight: 700; display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+  .fn small { font-size: 11px; font-weight: 600; color: var(--muted); display: flex; align-items: center; gap: 5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .fn.on { border-color: color-mix(in srgb, var(--good) 45%, var(--line)); }
+  .fdot { width: 7px; height: 7px; border-radius: 50%; background: var(--none); flex: none; display: inline-block; }
+  .on > small .fdot, .fdot.on { background: var(--good); }
+  .fn .ins { display: flex; gap: 4px; flex-wrap: wrap; margin-top: 2px; }
+  .fn .ins span { font-size: 10.5px; font-weight: 600; color: var(--muted); background: var(--bg); border-radius: 5px; padding: 2px 5px; display: inline-flex; align-items: center; gap: 4px; }
+  .fn.big { flex-direction: row; align-items: center; justify-content: space-between; padding: 11px 12px; font-size: 14px; }
+  .fn.big.on { background: var(--good-bg); border-color: var(--good); }
+  .fdown { height: 22px; display: grid; place-items: center; color: var(--line); }
+  .fdown.on { color: var(--good); }
   .score { display: flex; align-items: baseline; gap: 8px; } .score b { font-size: 34px; font-weight: 900; } 
   .updated { font-size: 12px; color: var(--muted); }
   .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px; margin-bottom: 12px; box-shadow: var(--shadow); }
@@ -668,26 +683,27 @@ function renderStop() {
 }
 function relCount() { const all = (DATA.days || []).filter(d => d.status === "ok" || d.status === "no_leader"); return all.filter(d => MIND[d.date]).length; }
 function linkMap(done, rt) {
-  // 360 x 300 좌표. 왼쪽: 입력 5개 · 가운데: 회복·관계 · 오른쪽: 실전
-  const W = 96, H = 38;
-  const N = {
-    cond: [56, 34, "컨디션"], market: [56, 92, "오늘 장"], mind: [56, 150, "심리 기록"], sim: [56, 208, "시뮬레이터"], stop: [56, 266, "손절 연습"],
-    recovery: [180, 70, "회복 모드"], rel: [180, 196, "관계 분석"], trade: [304, 150, "실전 투자"],
-  };
-  const on = { cond: done.cond, market: done.market, mind: done.mind, sim: done.sim, stop: done.stop, recovery: done.recovery, rel: relCount() >= 20, trade: rt.on };
-  const sub = { rel: `${Math.min(relCount(), 20)}/20일`, trade: rt.on ? `비중 ${rt.size}%` : "잠김" };
-  const E = [["cond", "recovery"], ["market", "recovery"], ["cond", "rel"], ["mind", "rel"], ["market", "rel"], ["recovery", "trade"], ["cond", "trade"], ["mind", "trade"], ["sim", "trade"], ["stop", "trade"], ["rel", "trade"]];
-  const edge = ([a, b]) => { const [x1, y1] = N[a], [x2, y2] = N[b]; const sx = x1 + W / 2, ex = x2 - W / 2 - 4, mx = (sx + ex) / 2;
-    const ok = on[a]; return `<path d="M${sx} ${y1} C${mx} ${y1} ${mx} ${y2} ${ex} ${y2}" fill="none" stroke="${ok ? "var(--good)" : "var(--line)"}" stroke-width="${ok ? 2 : 1.5}" marker-end="url(#lm-${ok ? "ok" : "no"})"/>`; };
-  const node = k => { const [x, y, t] = N[k]; const go = k === "rel" ? "mind" : k === "trade" ? "home" : k; const ok = on[k];
-    const s = sub[k] ?? (STEPS.find(s => s.id === k) ? (ok ? "ON" : "OFF") : "");
-    return `<g class="lm" data-go="${go}" style="cursor:pointer"><rect x="${x - W / 2}" y="${y - H / 2}" width="${W}" height="${H}" rx="10" fill="${ok ? "var(--good-bg)" : "var(--card)"}" stroke="${ok ? "var(--good)" : "var(--line)"}" stroke-width="1.5"/>
-      <text x="${x}" y="${y - 2}" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--ink)">${t}</text>
-      <text x="${x}" y="${y + 12}" text-anchor="middle" font-size="10.5" font-weight="600" fill="${ok ? "var(--good)" : "var(--muted)"}">${s}</text></g>`; };
-  return `<svg viewBox="0 0 360 300" width="100%" role="img" aria-label="항목 연결 구조"><defs>
-    <marker id="lm-ok" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--good)"/></marker>
-    <marker id="lm-no" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--line)"/></marker></defs>
-    ${E.map(edge).join("")}${Object.keys(N).map(node).join("")}</svg>`;
+  const T = { cond: "컨디션", market: "오늘 장", mind: "심리 기록", sim: "시뮬레이터", stop: "손절 연습", recovery: "회복 모드", rel: "관계 분석" };
+  const rel = relCount(), relOn = rel >= 20;
+  const ins = ids => `<div class="ins">${ids.map(k => `<span><i class="fdot ${done[k] ? "on" : ""}"></i>${T[k]}</span>`).join("")}</div>`;
+  const inp = k => `<button class="fn ${done[k] ? "on" : ""}" data-go="${k}">${T[k]}<small><i class="fdot"></i>${done[k] ? "ON" : "OFF"}</small></button>`;
+  const arrow = on => `<div class="fdown ${on ? "on" : ""}"><svg width="14" height="16" viewBox="0 0 14 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 1v13M2 9l5 5 5-5"/></svg></div>`;
+  const inAll = ["cond", "market", "mind", "sim", "stop"].every(k => done[k]);
+  return `<div class="flow">
+    <div class="stage">1 · 입력</div>
+    <div class="fgrid c3">${["cond", "market", "mind"].map(inp).join("")}</div>
+    <div class="fgrid c2" style="margin-top:6px">${["sim", "stop"].map(inp).join("")}</div>
+    ${arrow(inAll)}
+    <div class="stage">2 · 판단</div>
+    <div class="fgrid c2">
+      <button class="fn ${done.recovery ? "on" : ""}" data-go="recovery">회복 모드<small><i class="fdot"></i>${stepInfo("recovery")}</small>${ins(["cond", "market"])}</button>
+      <button class="fn ${relOn ? "on" : ""}" data-go="mind">관계 분석<small><i class="fdot"></i>${relOn ? "계산 중" : `기록 ${rel}/20일`}</small>${ins(["cond", "mind", "market"])}</button>
+    </div>
+    ${arrow(inAll && done.recovery)}
+    <div class="stage">3 · 결과</div>
+    <button class="fn big ${rt.on ? "on" : ""}" data-go="home"><span>실전 투자<small style="margin-top:3px">${rt.why}</small></span>
+      <b style="color:${rt.on ? "var(--good)" : "var(--muted)"}">${rt.on ? `ON · ${rt.size}%` : "잠김"}</b></button>
+  </div>`;
 }
 function renderHome() {
   const el = document.getElementById("home");
@@ -721,7 +737,7 @@ function renderHome() {
     </div>
     <div class="card">
       <div class="lbl">연결 구조</div>
-      <div class="note" style="margin-bottom:6px">초록 선은 켜진 항목이 다음 항목에 신호를 보내는 중이라는 뜻이에요. 상자를 누르면 그 화면으로 가요.</div>
+      <div class="note" style="margin-bottom:6px">입력 → 판단 → 결과 순서로 신호가 흘러요. 초록 점은 켜진 항목, 작은 꼬리표는 그 판단에 쓰이는 입력이에요.</div>
       ${linkMap(done, rt)}
     </div>`;
   el.querySelectorAll("[data-go]").forEach(b => b.onclick = () => go(b.dataset.go));
