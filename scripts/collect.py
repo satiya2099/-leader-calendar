@@ -24,7 +24,7 @@ ET = ZoneInfo("America/New_York")
 ROOT = Path(__file__).resolve().parent.parent
 DATA_FILE = ROOT / "docs" / "data" / "days.json"
 CACHE_DIR = ROOT / ".cache"
-VOL_CACHE = CACHE_DIR / "volume_history.json"
+VOL_CACHE = CACHE_DIR / "volume_history_adj.json"  # 분할 보정 데이터 (2026-12-05~)
 REF_CACHE = CACHE_DIR / "ticker_reference.json"
 
 # ---------------- 기준값 (프로젝트 문서와 동일) ----------------
@@ -131,7 +131,7 @@ def looks_like_excluded_symbol(t):
 
 def grouped_daily(d):
     """전 종목 일봉 1회 호출."""
-    res = api_get(f"/v2/aggs/grouped/locale/us/market/stocks/{d.isoformat()}", {"adjusted": "false"})
+    res = api_get(f"/v2/aggs/grouped/locale/us/market/stocks/{d.isoformat()}", {"adjusted": "true"})
     return {r["T"]: r for r in res.get("results") or []}
 
 
@@ -160,7 +160,7 @@ def minute_bars(ticker, d_prev, d):
     """전일 장후 ~ 당일 장후까지 1분봉 (1회 호출)."""
     res = api_get(
         f"/v2/aggs/ticker/{ticker}/range/1/minute/{d_prev.isoformat()}/{d.isoformat()}",
-        {"adjusted": "false", "sort": "asc", "limit": 50000},
+        {"adjusted": "true", "sort": "asc", "limit": 50000},
     )
     bars = []
     for b in res.get("results") or []:
@@ -450,6 +450,9 @@ def analyze_day(d, vol_hist, refs):
             continue
         pre_vol = sum(b["v"] for b in ext)
         pre_dollar = sum(b["v"] * b["c"] for b in ext)
+        day_bars = [b for b in bars if b["t"] >= pre_start]
+        day_vol = sum(b["v"] for b in day_bars)
+        day_dollar = sum(b["v"] * b["c"] for b in day_bars)
         reg_price = ext[-1]["c"]
         pre_gain = reg_price / prev_close[t] - 1
         past = [vol_hist[k].get(t) for k in sorted(vol_hist) if k < d.isoformat()]
@@ -460,23 +463,24 @@ def analyze_day(d, vol_hist, refs):
         rows.append({
             "ticker": t, "name": info[t][1].get("name", ""), "pre_gain": pre_gain,
             "reg_price": reg_price, "prev_close": prev_close[t], "pre_volume": pre_vol,
-            "pre_dollar": pre_dollar, "rvol": rvol, "shares": info[t][1].get("shares"),
+            "pre_dollar": pre_dollar, "day_volume": day_vol, "day_dollar": day_dollar, "rvol": rvol, "shares": info[t][1].get("shares"),
             "day_gain": max((b["h"] for b in bars if b["t"] >= pre_start), default=reg_price) / prev_close[t] - 1,
         })
 
-    def qualifies(x):
+    def qualifies(x, session):
+        # session "pre": 장전 대장은 장후+장전 거래량·거래대금으로, "day": 장중 대장은 하루 전체 거래량·거래대금으로 판단
         if not (CONFIG["price_min"] <= x["reg_price"] <= CONFIG["price_max"]):
             return False
-        if x["pre_volume"] < CONFIG["pre_volume_min"] or x["pre_dollar"] < CONFIG["pre_dollar_min"]:
+        vol, dollar = (x["pre_volume"], x["pre_dollar"]) if session == "pre" else (x["day_volume"], x["day_dollar"])
+        if vol < CONFIG["pre_volume_min"] or dollar < CONFIG["pre_dollar_min"]:
             return False
         if x["rvol"] is not None and x["rvol"] < CONFIG["rvol_min"]:
             return False
         return True
 
-    # 대장 = 장전 상승률 1~3위 + 그날 장중 최고 상승률 1~3위 (INV처럼 본장에서 터진 종목 포함)
-    ok_rows = [x for x in rows if qualifies(x)]
-    pre_top = sorted([x for x in ok_rows if x["pre_gain"] > 0], key=lambda x: x["pre_gain"], reverse=True)[: CONFIG["leaders"]]
-    day_top = sorted(ok_rows, key=lambda x: x["day_gain"], reverse=True)[: CONFIG["leaders"]]
+    # 대장 = 장전 상승률 1~3위 + 그날 장중 최고 상승률 1~3위 (INV·GOVX처럼 본장에서 터진 종목 포함)
+    pre_top = sorted([x for x in rows if qualifies(x, "pre") and x["pre_gain"] > 0], key=lambda x: x["pre_gain"], reverse=True)[: CONFIG["leaders"]]
+    day_top = sorted([x for x in rows if qualifies(x, "day")], key=lambda x: x["day_gain"], reverse=True)[: CONFIG["leaders"]]
     leaders = []
     for x in pre_top + day_top:
         if x in leaders:

@@ -73,6 +73,9 @@ def main():
     print(f"  [{'O' if cfg['price_min'] <= reg <= cfg['price_max'] else 'X'}] 등록가 ${cfg['price_min']}~${cfg['price_max']}")
     print(f"  [{'O' if pre_vol >= cfg['pre_volume_min'] else 'X'}] 장전 거래량 {cfg['pre_volume_min']:,} 이상")
     print(f"  [{'O' if pre_dollar >= cfg['pre_dollar_min'] else 'X'}] 장전 거래대금 ${cfg['pre_dollar_min']:,} 이상")
+    dv = sum(b["v"] for b in day); dd = sum(b["v"] * b["c"] for b in day)
+    print(f"하루 전체: 거래량 {dv:,.0f} / 거래대금 ${dd:,.0f}")
+    print(f"  [{'O' if dv >= cfg['pre_volume_min'] and dd >= cfg['pre_dollar_min'] else 'X'}] 장중 대장용 거래량·거래대금 (하루 전체 기준)")
     print("  (평소 대비 거래량 5배 조건과 장전 1~3위 순위는 그날 다른 후보와 비교해야 해서 본 분석 결과로 확인)")
 
 
