@@ -127,6 +127,8 @@
   @keyframes mmTwk { 0%,100% { opacity: .15; } 50% { opacity: .6; } }
   .mm .twk { animation: mmTwk 3.2s ease-in-out infinite; }
   @media (prefers-reduced-motion: reduce) { .mm .flow, .mm .halo, .mm .twk, .mm .nd { animation: none; } }
+  .themebtn { display: inline-flex; align-items: center; gap: 4px; height: 28px; padding: 0 9px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); color: var(--ink); font-size: 11.5px; font-weight: 700; }
+  .themebtn svg { width: 14px; height: 14px; }
   .score { display: flex; align-items: baseline; gap: 8px; } .score b { font-size: 34px; font-weight: 900; } 
   .updated { font-size: 12px; color: var(--muted); }
   .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px; margin-bottom: 12px; box-shadow: var(--shadow); }
@@ -247,12 +249,28 @@
   .forecast .big { font-size: 22px; font-weight: 800; }
   .note { font-size: 11.5px; color: var(--muted); line-height: 1.5; }
 </style>
+<script>
+// 화면 테마: 자동(아이폰 설정) / 밝게 / 어둡게. 다크 규칙의 조건을 바꿔서 강제로 켜고 끈다.
+function applyTheme(mode) {
+  const dark = mode === "dark" || (mode !== "light" && matchMedia("(prefers-color-scheme: dark)").matches);
+  for (const sh of document.styleSheets) { let rules; try { rules = sh.cssRules; } catch (e) { continue; }
+    for (const r of rules) if (r.media && /prefers-color-scheme/.test(r.media.mediaText + (r.__orig || ""))) {
+      r.__orig = r.__orig || r.media.mediaText;
+      r.media.mediaText = mode === "dark" ? "all" : mode === "light" ? "not all" : r.__orig;
+    } }
+  document.documentElement.style.colorScheme = dark ? "dark" : "light";
+  const m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = dark ? "#0b0e14" : "#f3f4f7";
+}
+let THEME = "auto"; try { THEME = localStorage.getItem("leader-theme") || "auto"; } catch (e) {}
+applyTheme(THEME);
+</script>
+<meta name="theme-color" content="#f3f4f7">
 </head>
 <body>
 <header>
   <div class="brand"><div class="logo"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="var(--card)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 15l5-5 3 3 7-8"/><path d="M13 5h4v4"/></svg></div>
     <div><h1>대장주 데스크</h1><div class="updated" id="updated"></div></div></div>
-  <span class="pill" id="tradepill">실전 —</span>
+  <div style="display:flex;align-items:center;gap:6px"><button class="themebtn" id="themebtn" aria-label="화면 테마"></button><span class="pill" id="tradepill">실전 —</span></div>
 </header>
 <nav class="tabs" id="tabs">
   <button data-tab="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>홈</button>
@@ -898,6 +916,18 @@ function showScreen() {
   bar.querySelectorAll("[data-go]").forEach(b => b.onclick = () => go(b.dataset.go));
 }
 window.addEventListener("hashchange", showScreen);
+// ---------- 테마 버튼: 자동 → 밝게 → 어둡게 ----------
+const TH_ICON = {
+  auto: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg>',
+  light: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',
+  dark: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>',
+};
+const TH_NAME = { auto: "자동", light: "밝게", dark: "어둡게" };
+function drawThemeBtn() { const b = document.getElementById("themebtn"); if (!b) return; b.innerHTML = TH_ICON[THEME] + TH_NAME[THEME];
+  b.onclick = () => { THEME = { auto: "light", light: "dark", dark: "auto" }[THEME]; try { localStorage.setItem("leader-theme", THEME); } catch (e) {} applyTheme(THEME); drawThemeBtn(); }; }
+applyTheme(THEME); drawThemeBtn();
+matchMedia("(prefers-color-scheme: dark)").addEventListener?.("change", () => { if (THEME === "auto") applyTheme("auto"); });
+
 
 function trapInfo(rec) {
   // 함정장: 그날 함정 포인트가 최근 20거래일 평균의 1.5배 이상이면서 3점 이상
