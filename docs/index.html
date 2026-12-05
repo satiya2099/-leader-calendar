@@ -8,24 +8,63 @@
 <title>대장주 달력</title>
 <style>
   :root {
-    --bg: #f6f5f1; --card: #ffffff; --ink: #1d1d1b; --muted: #77756e; --line: #e4e2db;
-    --good: #2f9e5b; --good-bg: #e3f4ea; --normal: #c98a12; --normal-bg: #fbf0d9;
-    --bad: #d2463c; --bad-bg: #fbe4e1; --none: #9a978f; --none-bg: #eeede8;
+    --bg: #f3f4f7; --card: #ffffff; --ink: #0f172a; --muted: #64748b; --line: #e3e7ee;
+    --good: #15803d; --good-bg: #e7f5ec; --normal: #b45309; --normal-bg: #fdf2e2;
+    --bad: #c2410c; --bad-bg: #fdeee6; --none: #94a3b8; --none-bg: #eef1f5;
+    --acc: #4338ca; --acc-bg: #eceafd; --shadow: 0 1px 2px rgba(15,23,42,.04), 0 2px 8px rgba(15,23,42,.04);
   }
   @media (prefers-color-scheme: dark) {
     :root {
-      --bg: #151514; --card: #1f1f1d; --ink: #f0efe9; --muted: #a09d95; --line: #33322f;
-      --good-bg: #1d3727; --normal-bg: #3a2f17; --bad-bg: #3d1f1c; --none-bg: #2a2a27;
+      --bg: #0b0e14; --card: #141924; --ink: #e6e9ef; --muted: #8b96a8; --line: #232a37;
+      --good: #4ade80; --good-bg: #12291b; --normal: #f5b14c; --normal-bg: #2f2412; --bad: #fb8a5c; --bad-bg: #321a12; --none: #6b7688; --none-bg: #1b212c;
+      --acc: #a5b4fc; --acc-bg: #1e2140; --shadow: none;
     }
   }
   * { box-sizing: border-box; }
   body { margin: 0; background: var(--bg); color: var(--ink);
     font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", sans-serif;
-    padding: env(safe-area-inset-top) 14px 40px; }
-  header { display: flex; align-items: center; justify-content: space-between; padding: 18px 2px 10px; }
-  h1 { font-size: 20px; margin: 0; letter-spacing: -0.3px; }
+    padding: env(safe-area-inset-top) 14px calc(84px + env(safe-area-inset-bottom)); font-variant-numeric: tabular-nums; -webkit-font-smoothing: antialiased; }
+  header { display: flex; align-items: center; justify-content: space-between; padding: 16px 2px 12px; gap: 10px; }
+  .brand { display: flex; align-items: center; gap: 10px; }
+  .logo { width: 34px; height: 34px; border-radius: 10px; background: var(--ink); display: grid; place-items: center; }
+  h1 { font-size: 17px; margin: 0; letter-spacing: -0.3px; font-weight: 800; }
+  .pill { font-size: 11.5px; font-weight: 700; padding: 5px 10px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); white-space: nowrap; }
+  .pill.on { color: var(--good); border-color: var(--good); background: var(--good-bg); }
+  .pill.off { color: var(--bad); border-color: var(--bad); background: var(--bad-bg); }
+  .tabs { position: fixed; left: 0; right: 0; bottom: 0; z-index: 10; display: grid; grid-template-columns: repeat(4, 1fr); background: var(--card);
+    border-top: 1px solid var(--line); padding: 6px 4px calc(6px + env(safe-area-inset-bottom)); }
+  .tabs button { background: none; border: 0; color: var(--muted); font-size: 11px; font-weight: 600; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 4px 0; }
+  .tabs button.on { color: var(--acc); }
+  .tabs svg { width: 22px; height: 22px; }
+  .lbl { font-size: 11.5px; font-weight: 700; color: var(--muted); letter-spacing: .02em; margin-bottom: 6px; }
+  .kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
+  .kpi { border: 1px solid var(--line); border-radius: 12px; padding: 9px 10px; background: var(--bg); text-align: left; color: var(--ink); }
+  .kpi small { display: block; font-size: 11px; color: var(--muted); font-weight: 600; }
+  .kpi b { display: block; font-size: 17px; margin-top: 2px; }
+  .kpi span { display: block; font-size: 11px; color: var(--muted); margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .row { display: flex; align-items: center; gap: 10px; padding: 11px 2px; border-top: 1px solid var(--line); width: 100%; background: none; border-left: 0; border-right: 0; border-bottom: 0; color: var(--ink); text-align: left; font-size: 14px; }
+  .row:first-of-type { border-top: 0; }
+  .row .num { width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; font-size: 12px; font-weight: 800; background: var(--none-bg); color: var(--muted); flex: none; }
+  .row.done .num { background: var(--good); color: #fff; }
+  .row.next .num { background: var(--acc); color: #fff; }
+  .row .t { flex: 1; min-width: 0; } .row .t b { display: block; font-size: 14px; } .row .t small { color: var(--muted); font-size: 12px; }
+  .st { font-size: 11px; font-weight: 800; padding: 3px 8px; border-radius: 6px; background: var(--none-bg); color: var(--muted); }
+  .st.on { background: var(--good-bg); color: var(--good); }
+  .chev { color: var(--muted); font-size: 16px; }
+  .bigsw { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .bigsw .state { font-size: 26px; font-weight: 900; letter-spacing: -0.5px; }
+  .cond-q { border-top: 1px solid var(--line); padding: 10px 0; }
+  .cond-q .q { font-size: 13.5px; font-weight: 600; margin-bottom: 6px; display: flex; justify-content: space-between; }
+  .scale { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+  .scale button { border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: 9px; padding: 7px 0; font-size: 13px; font-weight: 700; }
+  .scale button.on { background: var(--acc); border-color: var(--acc); color: #fff; }
+  .btn:disabled { opacity: .45; }
+  .bigsw .sw { transform: scale(1.25); transform-origin: right center; }
+  @media (prefers-color-scheme: dark) { .btn.pri, .scale button.on, .row.next .num { color: #0b0e14 !important; } }
+  .score { display: flex; align-items: baseline; gap: 8px; } .score b { font-size: 34px; font-weight: 900; } 
   .updated { font-size: 12px; color: var(--muted); }
-  .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 14px; margin-bottom: 12px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px; margin-bottom: 12px; box-shadow: var(--shadow); }
+  h2 { letter-spacing: -0.2px; }
   .nav { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
   .nav button { background: none; border: 1px solid var(--line); color: var(--ink); border-radius: 10px;
     width: 40px; height: 36px; font-size: 18px; }
@@ -63,8 +102,7 @@
   .day.ultra { background: var(--bad) !important; color: #fff !important; box-shadow: none; }
   .day.ultra .tag { color: #fff; }
   .grade.ultra { background: #7a1d16; color: #fff; }
-  :root { --mind: #7c4dff; }
-  @media (prefers-color-scheme: dark) { :root { --mind: #a58bff; } }
+  :root { --mind: var(--acc); }
   .mform { display: grid; gap: 10px; margin-top: 8px; }
   .mform label { font-size: 13px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
   .mform input[type=range] { flex: 1; accent-color: var(--mind); }
@@ -146,9 +184,16 @@
 </head>
 <body>
 <header>
-  <h1>🇺🇸 대장주 달력</h1>
-  <div class="updated" id="updated"></div>
+  <div class="brand"><div class="logo"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="var(--card)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 15l5-5 3 3 7-8"/><path d="M13 5h4v4"/></svg></div>
+    <div><h1>대장주 데스크</h1><div class="updated" id="updated"></div></div></div>
+  <span class="pill" id="tradepill">실전 —</span>
 </header>
+<nav class="tabs" id="tabs">
+  <button data-tab="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>홈</button>
+  <button data-tab="routine"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg>루틴</button>
+  <button data-tab="market"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg>시장</button>
+  <button data-tab="records"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>기록</button>
+</nav>
 
 <div id="home" data-screen="home"></div>
 <div id="bar" class="bar"></div>
@@ -172,15 +217,16 @@
   </div>
 </div>
 
+<div class="card" id="cond" data-screen="cond"></div>
 <div class="card" id="recovery" data-screen="recovery"></div>
 <div class="card" data-screen="market"><div class="stats" id="stats"></div></div>
 <div class="card" id="detail" data-screen="market"></div>
-<div class="card" id="chart" data-screen="trend"></div>
+<div class="card" id="chart" data-screen="records"></div>
 <div class="card" id="mind" data-screen="mind"></div>
 <div class="card" id="sim" data-screen="sim"></div>
 <div class="card" id="stop" data-screen="stop"></div>
 <div class="card" id="history" data-screen="records"></div>
-<div class="card" id="forecast" data-screen="trend"></div>
+<div class="card" id="forecast" data-screen="records"></div>
 <div class="card" id="weekday" data-screen="records"></div>
 
 <p class="note" data-screen="home">한국 시간 기준 매일 아침 자동 갱신 (미국 날짜로 표시). 데이터: Massive 무료 플랜.
@@ -218,7 +264,68 @@ async function load() {
 }
 
 function render() {
-  computeRecovery(); renderCalendar(); renderRecovery(); renderStats(); renderDetail(); renderMind(); renderSim(); renderStop(); renderChart(); renderHistory(); renderForecast(); renderWeekday(); showScreen();
+  computeRecovery(); renderCond(); renderCalendar(); renderRecovery(); renderStats(); renderDetail(); renderMind(); renderSim(); renderStop(); renderChart(); renderHistory(); renderForecast(); renderWeekday(); showScreen();
+}
+
+// ---------- 컨디션 체크 (쉼 프로젝트와 연결 · 이 휴대폰에만 저장) ----------
+const CKEY = "leader-cond-v1";
+let COND = {};
+try { COND = JSON.parse(localStorage.getItem(CKEY) || "{}") || {}; } catch (e) { COND = {}; }
+const CQ = [
+  { k: "sq", t: "수면의 질", lo: "뒤척임", hi: "푹 잠" },
+  { k: "fat", t: "피로", lo: "개운함", hi: "녹초", rev: true },
+  { k: "stress", t: "스트레스·불안", lo: "평온", hi: "매우 높음", rev: true },
+  { k: "mood", t: "기분", lo: "가라앉음", hi: "좋음" },
+  { k: "body", t: "몸 상태", lo: "아픔", hi: "가뿐함" },
+  { k: "focus", t: "집중력", lo: "산만", hi: "또렷함" },
+];
+const CLEVEL = [
+  { min: 75, name: "상", cap: 100, win: 0, txt: "계획한 비중 그대로, 시간 제한 없음" },
+  { min: 55, name: "중", cap: 60, win: 2, txt: "비중 60%, 본장 첫 2시간만" },
+  { min: 40, name: "하", cap: 30, win: 1, txt: "비중 30%, 본장 첫 1시간만" },
+  { min: 0, name: "휴식", cap: 0, win: 0, txt: "실전 매매 쉬기 · 관찰과 시뮬레이터만" },
+];
+function condScore(v) {
+  const parts = [];
+  if (v.sleepH !== "" && v.sleepH != null && !isNaN(+v.sleepH)) parts.push(Math.max(0, Math.min(1, (+v.sleepH - 4) / 4)));
+  CQ.forEach(q => { if (v[q.k]) { const x = (v[q.k] - 1) / 4; parts.push(q.rev ? 1 - x : x); } });
+  if (!parts.length) return null;
+  return Math.round(parts.reduce((a, b) => a + b, 0) / parts.length * 100);
+}
+const condLevel = sc => CLEVEL.find(l => sc >= l.min);
+function condOf(key) { const v = COND[key]; if (!v) return null; const score = condScore(v); return score == null ? null : { ...v, score, level: condLevel(score) }; }
+function condToday() { return condOf(kstDay()); }
+// 미국 거래일(date)에 해당하는 컨디션: 그날 또는 다음날(한국 시간) 기록
+function condForTrade(date) { const d = new Date(date + "T12:00:00"); const n = new Date(d); n.setDate(d.getDate() + 1); return condOf(ymd(n)) || condOf(date); }
+function renderCond() {
+  const el = document.getElementById("cond");
+  const k = kstDay();
+  const v = Object.assign({ sleepH: "", sq: 0, fat: 0, stress: 0, mood: 0, body: 0, focus: 0 }, COND[k] || {});
+  const draw = () => {
+    const sc = condScore(v), lv = sc == null ? null : condLevel(sc), all = CQ.every(q => v[q.k]) && v.sleepH !== "";
+    el.innerHTML = `<div class="lbl">① 루틴 · ${k.slice(5).replace("-", "/")} 한국</div><h2>컨디션 체크</h2>
+      <div class="note">'쉼' 프로젝트의 컨디션 테스트를 이 앱에 연결한 화면이에요. 장 시작 전에 체크하면 오늘 비중 한도, 회복 모드의 재도전 신호, 심리 기록의 피로·잠 칸이 자동으로 정해져요.</div>
+      <div class="score" style="margin:10px 0 2px"><b style="color:${lv ? (lv.cap === 0 ? "var(--bad)" : lv.cap < 100 ? "var(--normal)" : "var(--good)") : "var(--muted)"}">${sc ?? "—"}</b><span class="sub" style="margin:0">/ 100 ${lv ? "· " + lv.name : ""}</span></div>
+      <div class="sub" style="margin:0 0 8px">${lv ? lv.txt : "아래 항목을 고르면 점수가 계산돼요."}</div>
+      <div class="cond-q"><div class="q"><span>어젯밤 잔 시간</span><span class="note">8시간 이상 = 만점</span></div>
+        <input type="number" min="0" max="24" step="0.5" id="csleep" value="${v.sleepH}" placeholder="예: 6.5" style="width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink);font-size:15px"></div>
+      ${CQ.map(q => `<div class="cond-q"><div class="q"><span>${q.t}</span><span class="note">1 ${q.lo} · 5 ${q.hi}</span></div>
+        <div class="scale" data-k="${q.k}">${[1, 2, 3, 4, 5].map(n => `<button class="${v[q.k] === n ? "on" : ""}" data-n="${n}">${n}</button>`).join("")}</div></div>`).join("")}
+      <button class="btn pri" id="csave" style="width:100%;margin-top:10px" ${all ? "" : "disabled"}>${COND[k] ? "다시 저장" : "오늘 컨디션 저장"}</button>
+      <div class="note" id="cmsg" style="margin-top:6px">${all ? "" : "7개 항목을 모두 채우면 저장할 수 있어요."}</div>
+      <table style="margin-top:10px"><tr><th style="text-align:left">점수</th><th>단계</th><th style="text-align:left">오늘 한도</th></tr>
+        ${CLEVEL.map((l, i) => `<tr><td style="text-align:left">${l.min}${i ? "~" + (CLEVEL[i - 1].min - 1) : "+"}</td><td>${l.name}</td><td style="text-align:left">${l.txt}</td></tr>`).join("")}</table>
+      <div class="note" style="margin-top:6px">회복 매매 중이면 컨디션 한도와 회복 규칙(비중 ${RULE.size}%, 첫 1시간) 중 더 엄격한 쪽을 따라요.</div>`;
+    el.querySelector("#csleep").onchange = e => { v.sleepH = e.target.value; draw(); };
+    el.querySelectorAll(".scale").forEach(g => g.querySelectorAll("button").forEach(b => b.onclick = () => { v[g.dataset.k] = +b.dataset.n; draw(); }));
+    el.querySelector("#csave").onclick = () => {
+      COND[k] = { ...v, at: new Date().toISOString() };
+      try { localStorage.setItem(CKEY, JSON.stringify(COND)); } catch (e) {}
+      computeRecovery(); renderRecovery(); renderMind(); updatePill(); draw();
+      el.querySelector("#cmsg").textContent = "저장했어요. 다음 단계로 넘어가세요.";
+    };
+  };
+  draw();
 }
 
 // ---------- 내 심리 기록 (이 휴대폰 브라우저에만 저장) ----------
@@ -233,6 +340,8 @@ function renderMind() {
   if (!date) { el.innerHTML = `<h2>내 심리 기록</h2><div class="sub">달력 데이터가 생기면 기록할 수 있어요.</div>`; return; }
   const m = Object.assign({ belief: 5, plan: null, offplan: 0, luck: null, actual: "", planned: "",
     trust: 5, fatigue: 5, sleep: "", wins: 0, losses: 0, reentry: 0 }, MIND[date] || {});
+  const cd = condForTrade(date);
+  if (!MIND[date] && cd) { m.fatigue = Math.min(10, cd.fat * 2); if (cd.sleepH !== "") m.sleep = cd.sleepH; }
   const dt = new Date(date + "T12:00:00");
   const seg = (k, v) => `<span class="seg" data-k="${k}"><button class="${v === true ? "on" : ""}" data-v="1">예</button><button class="${v === false ? "on" : ""}" data-v="0">아니오</button></span>`;
   el.innerHTML = `<h2>내 심리 기록 · ${dt.getMonth() + 1}/${dt.getDate()} (${WD[dt.getDay()]})${MIND[date] ? " ✓" : ""}</h2>
@@ -357,7 +466,7 @@ function relationBlock(dsAll) {
   const all = (DATA.days || []).filter(d => d.status === "ok" || d.status === "no_leader");
   const rec = all.map((d, i) => ({ d, m: MIND[d.date], prev: all[i - 1], pm: all[i - 1] ? MIND[all[i - 1].date] : null })).filter(r => r.m);
   const N = 20;
-  if (rec.length < N) return `<div class="sub" style="margin-top:8px">🔗 관계 분석: 기록 <b>${rec.length}/${N}일</b>. ${N}일이 쌓이면 믿음·피로·재진입·실패점의 관계를 계산해요.</div>`;
+  if (rec.length < N) return `<div class="sub" style="margin-top:8px">관계 분석: 기록 <b>${rec.length}/${N}일</b>. ${N}일이 쌓이면 컨디션·믿음·피로·재진입·실패점의 관계를 계산해요.</div>`;
   const num = v => (v === "" || v == null || isNaN(+v)) ? null : +v;
   const pair = (fx, fy, rows = rec) => { const xs = [], ys = []; rows.forEach(r => { const a = fx(r), b = fy(r); if (a != null && b != null) { xs.push(a); ys.push(b); } }); return { r: pearson(xs, ys), n: xs.length }; };
   const superN = d => (d.leaders || []).filter(L => L.grade === "super" || L.grade === "ultra").length;
@@ -370,10 +479,12 @@ function relationBlock(dsAll) {
     ["전날 운으로 회복 ↔ 오늘 믿음 지수 (잘못된 학습)", pair(r => r.pm && r.pm.luck != null ? (r.pm.luck ? 1 : 0) : null, r => r.m.belief)],
     ["함정장 ↔ 실패점", pair(r => trapInfo(r.d) ? (trapInfo(r.d).hot ? 1 : 0) : null, r => num(r.m.losses))],
     ["장 신뢰도 ↔ 실제 손익", pair(r => num(r.m.trust), r => num(r.m.actual))],
+    ["컨디션 점수 ↔ 실패점", pair(r => { const c = condForTrade(r.d.date); return c ? c.score : null; }, r => num(r.m.losses))],
+    ["컨디션 점수 ↔ 계획 밖 매매", pair(r => { const c = condForTrade(r.d.date); return c ? c.score : null; }, r => num(r.m.offplan))],
   ];
   const word = r => r == null ? "-" : Math.abs(r) < 0.2 ? "거의 없음" : Math.abs(r) < 0.4 ? (r > 0 ? "약하게 같이" : "약하게 반대") : (r > 0 ? "같이 움직임" : "반대로");
   const rows = Q.map(([name, o]) => `<tr><td style="text-align:left">${name}</td><td>${o.r == null ? "-" : o.r.toFixed(2)}</td><td>${word(o.r)}</td><td>${o.n}</td></tr>`).join("");
-  return `<div style="margin-top:12px;font-size:13px;font-weight:700">🔗 관계 분석 (기록 ${rec.length}일)</div>
+  return `<div style="margin-top:12px;font-size:13px;font-weight:700">관계 분석 (기록 ${rec.length}일)</div>
     <table><tr><th style="text-align:left">관계</th><th>상관</th><th>뜻</th><th>일수</th></tr>${rows}</table>
     <div class="note" style="margin-top:4px">상관은 -1~1. 같이 움직인다는 뜻이지 원인이라는 뜻은 아니에요. 일수가 적을수록 흔들려요.</div>`;
 }
@@ -393,7 +504,9 @@ function computeRecovery() {
       { name: "미친 토끼가 줄어드는 중", ok: i >= 2 && (madAvg[i] < madAvg[i - 2] || ((ds[i].mad_count || 0) === 0 && (ds[i - 1].mad_count || 0) === 0)) },
       { name: "함정 포인트 최근 2일 평소 이하", ok: !!(t1 && t0 && t1.avg != null && t0.avg != null && t1.pts <= t1.avg && t0.pts <= t0.avg) },
       { name: "최근 2일 배드 없음", ok: !ds[i].bad && !(i > 0 && ds[i - 1].bad) },
-      { name: "내 컨디션 (피로 5 이하, 잠 6시간 이상, 믿음 8 이하)", ok: m ? ((m.fatigue ?? 5) <= 5 && (m.sleep === "" || m.sleep == null || +m.sleep >= 6) && m.belief <= 8) : null },
+      (() => { const c = condForTrade(ds[i].date);
+        if (c) return { name: `내 컨디션 55점 이상 (${c.score}점)${m ? " · 믿음 8 이하" : ""}`, ok: c.score >= 55 && (!m || m.belief <= 8) };
+        return { name: "내 컨디션 (컨디션 체크 55점 이상, 또는 피로 5 이하·잠 6시간 이상·믿음 8 이하)", ok: m ? ((m.fatigue ?? 5) <= 5 && (m.sleep === "" || m.sleep == null || +m.sleep >= 6) && m.belief <= 8) : null }; })(),
     ];
   };
   let st = "normal", restLeft = 0, trigger = null, recStart = null, rc = { n: 0, plan: 0, wins: 0, losses: 0 };
@@ -417,16 +530,16 @@ function renderRecovery() {
   const el = document.getElementById("recovery");
   const hours = nyIsDst() ? "한국 22:30~23:30" : "한국 23:30~00:30";
   const tr = REC.trigger ? `${REC.trigger.date.slice(5).replace("-", "/")} ${[REC.trigger.trap ? "함정장 🪤" : "", REC.trigger.bad ? "배드 🐰" : ""].filter(Boolean).join(" + ")}` : "";
-  const chk = (REC.sig || []).map(x => `<div>${x.ok === true ? '<b class="ok">✓</b>' : x.ok === false ? '<b class="no">✗</b>' : '<b class="un">?</b>'} ${x.name}${x.ok == null ? " — 오늘 심리 기록을 남겨주세요" : ""}</div>`).join("");
+  const chk = (REC.sig || []).map(x => `<div>${x.ok === true ? '<b class="ok">✓</b>' : x.ok === false ? '<b class="no">✗</b>' : '<b class="un">?</b>'} ${x.name}${x.ok == null ? " — 컨디션 체크나 심리 기록을 남겨주세요" : ""}</div>`).join("");
   let html = "";
-  if (REC.state === "rest") html = `<div class="rec-head">😴 쉼 모드 · 앞으로 ${REC.restLeft}거래일</div>
+  if (REC.state === "rest") html = `<div class="lbl">회복 단계</div><div class="rec-head">쉼 모드 · ${REC.restLeft}거래일 남음</div>
     <div class="sub">변곡점: ${tr}. 실매매는 쉬고 장을 관찰하세요. 아래 공백기 시뮬레이터로 근거 기반 예측을 연습하면 좋아요.</div>`;
-  else if (REC.state === "waiting") html = `<div class="rec-head">⏳ 재도전 신호 기다리는 중</div>
+  else if (REC.state === "waiting") html = `<div class="lbl">회복 단계</div><div class="rec-head">재도전 신호 대기</div>
     <div class="sub">쉼 ${RULE.rest}거래일이 끝났어요. 아래 네 가지가 모두 ✓가 되면 회복 매매를 시작해요.</div><div class="chk" style="margin-top:6px">${chk}</div>`;
-  else if (REC.state === "recovery") html = `<div class="rec-head">🌱 회복 매매 · 비중 ${RULE.size}%, 본장 첫 1시간만</div>
+  else if (REC.state === "recovery") html = `<div class="lbl">회복 단계</div><div class="rec-head">회복 매매 · 비중 ${RULE.size}%, 본장 첫 1시간</div>
     <div class="sub">${hours} (본장 시작 후 1시간). ${REC.recStart.slice(5).replace("-", "/")}부터 시작.</div>
     <div class="sub">정상 복귀 조건: 기록 ${RULE.recDays}일 중 계획 준수 ${RULE.recPlanOk}일 이상 + 실패점 ≤ 성공점 · 지금 기록 ${REC.rc.n}일, 계획 준수 ${REC.rc.plan}일, 성공점 ${REC.rc.wins} / 실패점 ${REC.rc.losses}</div>`;
-  else html = `<div class="rec-head">✅ 평소 매매</div><div class="sub">변곡점(함정장 🪤 또는 배드 🐰)이 생기면 ${RULE.rest}거래일 쉼 모드로 바뀌어요.${tr ? ` 최근 변곡점: ${tr}.` : ""}</div>`;
+  else html = `<div class="lbl">회복 단계</div><div class="rec-head">평소 매매</div><div class="sub">변곡점(함정장 🪤 또는 배드 🐰)이 생기면 ${RULE.rest}거래일 쉼 모드로 바뀌어요.${tr ? ` 최근 변곡점: ${tr}.` : ""}</div>`;
   el.innerHTML = html + `<div class="note" style="margin-top:6px">달력 날짜 옆: 💤 쉼 · 🌱 회복 매매 (변곡점은 🪤·🐰 표시)</div>`;
 }
 
@@ -444,7 +557,7 @@ function renderSim() {
   const list = target ? SIM.candidates[target] : [];
   const open = target && simOpen(target);
   const mine = (target && PRED[target]) || {};
-  const head = REC.state === "rest" ? "🧪 공백기 시뮬레이터 · 쉼 모드 연습" : "🧪 공백기 시뮬레이터";
+  const head = REC.state === "rest" ? "공백기 시뮬레이터 · 쉼 모드 연습" : "공백기 시뮬레이터";
   const items = list.map(x => {
     const p = mine[x.ticker];
     return `<div class="simitem"><span class="tk">${x.ticker}</span><span class="cat">${x.category}</span>${x.warn ? ' <span class="cat" style="background:var(--bad-bg);color:var(--bad)">⚠ 증자·병합</span>' : ""}
@@ -479,15 +592,16 @@ function renderSim() {
   });
 }
 
-// ---------- 앱 화면: 마인드맵 홈 → 오늘 루틴 4단계 → 완성 ----------
+// ---------- 앱 화면: 홈(상태판) → 오늘 루틴 6단계 → 실전 투자 ----------
 const STEPS = [
+  { id: "cond", title: "컨디션 체크" },
   { id: "market", title: "오늘 장" },
   { id: "recovery", title: "회복 모드" },
   { id: "mind", title: "심리 기록" },
   { id: "sim", title: "시뮬레이터" },
   { id: "stop", title: "손절 연습" },
 ];
-const SIDE = [{ id: "trend", title: "흐름 그래프" }, { id: "records", title: "대장 기록" }];
+const STEP_SUB = { cond: "몸과 마음 상태 → 오늘 비중 한도", market: "어제 장 판정·함정·토끼", recovery: "변곡점 뒤 쉼과 재도전 신호", mind: "믿음·신뢰·손익 기록", sim: "뉴스·공시·임상 근거 예측", stop: "손절 기준 반복 연습" };
 const RKEY = "leader-routine-v1";
 let ROUT = {};
 try { ROUT = JSON.parse(localStorage.getItem(RKEY) || "{}") || {}; } catch (e) { ROUT = {}; }
@@ -496,6 +610,7 @@ function markVisit(id) { const k = kstDay(); ROUT[k] = ROUT[k] || {}; if (!ROUT[
 function simTarget() { const keys = Object.keys(SIM.candidates || {}).sort(); return keys.filter(k => !(k in (SIM.results || {}))).slice(-1)[0]; }
 function stepDone(id) {
   const v = ROUT[kstDay()] || {}, last = days_last();
+  if (id === "cond") return !!COND[kstDay()];
   if (id === "mind") return !!(last && MIND[last]);
   if (id === "sim") { const t = simTarget(); const n = t ? Object.keys(PRED[t] || {}).length : 0; return n > 0 || (!!v.sim && !(t && (SIM.candidates[t] || []).length)); }
   if (id === "stop") return !!v.stopDone;
@@ -503,31 +618,35 @@ function stepDone(id) {
 }
 function stepInfo(id) {
   const last = (DATA.days || []).filter(d => d.status !== "holiday").slice(-1)[0];
+  if (id === "cond") { const c = condToday(); return c ? `${c.score}점 · ${c.level.name}` : "체크 전"; }
   if (id === "market") {
     if (!last) return "데이터 없음";
     const v = last.status === "ok" ? VERDICT[last.verdict] : VERDICT[last.status];
-    return `${last.date.slice(5).replace("-", "/")} ${v}${trapInfo(last)?.hot ? " 🪤" : ""}${last.bad ? " 🐰" : ""}${last.super ? " S" : ""}`;
+    return `${last.date.slice(5).replace("-", "/")} ${v}${trapInfo(last)?.hot ? " · 함정장" : ""}${last.bad ? " · 배드" : ""}${last.super ? " · 슈퍼" : ""}`;
   }
-  if (id === "recovery") return REC.state === "rest" ? `😴 쉼 D-${REC.restLeft}` : REC.state === "waiting" ? `⏳ 신호 ${(REC.sig || []).filter(x => x.ok).length}/4` : REC.state === "recovery" ? "🌱 회복 매매" : "✅ 평소 매매";
-  if (id === "mind") { const m = last && MIND[last.date]; return m ? `✓ 믿음 ${m.belief}` : "기록 전"; }
+  if (id === "recovery") return REC.state === "rest" ? `쉼 모드 D-${REC.restLeft}` : REC.state === "waiting" ? `재도전 신호 ${(REC.sig || []).filter(x => x.ok).length}/4` : REC.state === "recovery" ? "회복 매매" : "평소 매매";
+  if (id === "mind") { const m = last && MIND[last.date]; return m ? `믿음 ${m.belief} · 신뢰 ${m.trust ?? "-"}` : "기록 전"; }
   if (id === "sim") { const t = simTarget(); const n = t ? (SIM.candidates[t] || []).length : 0, k = t ? Object.keys(PRED[t] || {}).length : 0; return t ? `후보 ${n} · 예측 ${k}` : "후보 준비 중"; }
-  if (id === "stop") { const v = ROUT[kstDay()] || {}; return v.stopDone ? `✓ ${v.stopReps ? v.stopReps + "회 · " : ""}${v.stopKeep !== "" && v.stopKeep != null ? "지킴 " + v.stopKeep + "%" : "완료"}` : "연습 전"; }
-  if (id === "trend") { const ds = (DATA.days || []).filter(d => d.status === "ok" || d.status === "no_leader"); const a = ds.slice(-5).reduce((x, d) => x + (d.mad_count || 0), 0), b = ds.slice(-10, -5).reduce((x, d) => x + (d.mad_count || 0), 0); return `미친 토끼 ${a > b ? "↗ 늘어남" : a < b ? "↘ 줄어듦" : "→ 비슷"}`; }
-  if (id === "records") { const m = monthDays(); return `이번 달 슈퍼 ${m.filter(d => d.super).length}일`; }
+  if (id === "stop") { const v = ROUT[kstDay()] || {}; return v.stopDone ? `${v.stopReps ? v.stopReps + "회 · " : ""}${v.stopKeep !== "" && v.stopKeep != null ? "지킴 " + v.stopKeep + "%" : "완료"}` : "연습 전"; }
   return "";
 }
 function realTrade(complete) {
-  if (!complete) return { on: false, why: "오늘 루틴 5개를 모두 켜야 해요" };
-  if (REC.state === "rest") return { on: false, why: `쉼 모드 ${REC.restLeft}거래일 남음 (변곡점 뒤 휴식)` };
-  if (REC.state === "waiting") return { on: false, why: "재도전 신호 대기 중" };
-  if (REC.state === "recovery") return { on: true, why: `회복 매매: 비중 ${RULE.size}%, 본장 첫 1시간만` };
-  return { on: true, why: "평소 비중으로 계획대로" };
+  const c = condToday();
+  const lim = (size, win) => ({ size, win });
+  if (!complete) return { on: false, why: `오늘 루틴 ${STEPS.length}개를 모두 켜야 해요`, ...lim(0, "-") };
+  if (REC.state === "rest") return { on: false, why: `쉼 모드 ${REC.restLeft}거래일 남음 (변곡점 뒤 휴식)`, ...lim(0, "-") };
+  if (REC.state === "waiting") return { on: false, why: "재도전 신호 대기 중", ...lim(0, "-") };
+  if (c && c.level.cap === 0) return { on: false, why: `컨디션 ${c.score}점 · 오늘은 쉬는 날`, ...lim(0, "-") };
+  let size = c ? c.level.cap : 100, win = c ? c.level.win : 0, why = [];
+  if (c) why.push(`컨디션 ${c.level.name}`);
+  if (REC.state === "recovery") { size = Math.min(size, RULE.size); win = win ? Math.min(win, 1) : 1; why.push("회복 매매"); }
+  return { on: true, why: why.length ? why.join(" + ") + " 기준" : "평소 비중으로 계획대로", size, win: win ? `본장 첫 ${win}시간` : "제한 없음" };
 }
 function renderStop() {
   const el = document.getElementById("stop");
   const k = kstDay(); const v = ROUT[k] || {};
   let url = ""; try { url = localStorage.getItem("leader-stop-url") || ""; } catch (e) {}
-  el.innerHTML = `<h2>손절 연습 · 오늘 ${k.slice(5).replace("-", "/")}</h2>
+  el.innerHTML = `<div class="lbl">⑥ 루틴</div><h2>손절 연습 · ${k.slice(5).replace("-", "/")}</h2>
     <div class="note">손절 연습기에서 오늘 연습을 마치고, 결과를 남기면 이 항목이 ON이 돼요.</div>
     <div class="mform">
       ${url ? `<a class="btn pri" style="text-align:center;text-decoration:none" href="${url}" target="_blank" rel="noopener">손절 연습기 열기 ↗</a>` : ""}
@@ -535,7 +654,7 @@ function renderStop() {
       <label>오늘 연습 횟수 <input type="number" min="0" id="sreps" value="${v.stopReps ?? ""}"></label>
       <label>손절 기준을 지킨 비율 % <input type="number" min="0" max="100" id="skeep" value="${v.stopKeep ?? ""}"></label>
       <label>가장 어려웠던 순간 <input type="text" id="snote" value="${v.stopNote ?? ""}" placeholder="예: 반등 기대에 버팀" style="flex:1;min-width:150px;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)"></label>
-      <button class="btn pri" id="sdone">${v.stopDone ? "✓ 오늘 손절 연습 완료 (다시 저장)" : "오늘 손절 연습 완료"}</button>
+      <button class="btn pri" id="sdone">${v.stopDone ? "오늘 손절 연습 완료됨 (다시 저장)" : "오늘 손절 연습 완료"}</button>
       <div class="note" id="smsg"></div>
     </div>`;
   el.querySelector("#sdone").onclick = () => {
@@ -544,49 +663,93 @@ function renderStop() {
     ROUT[k] = ROUT[k] || {};
     Object.assign(ROUT[k], { stopDone: 1, stopReps: el.querySelector("#sreps").value, stopKeep: el.querySelector("#skeep").value, stopNote: el.querySelector("#snote").value });
     try { localStorage.setItem(RKEY, JSON.stringify(ROUT)); } catch (e) {}
-    renderStop(); el.querySelector("#smsg").textContent = "완료했어요. 홈에서 실전 투자 스위치를 확인하세요.";
+    renderStop(); updatePill(); el.querySelector("#smsg").textContent = "완료했어요. 홈에서 실전 투자 상태를 확인하세요.";
   };
+}
+function relCount() { const all = (DATA.days || []).filter(d => d.status === "ok" || d.status === "no_leader"); return all.filter(d => MIND[d.date]).length; }
+function linkMap(done, rt) {
+  // 360 x 300 좌표. 왼쪽: 입력 5개 · 가운데: 회복·관계 · 오른쪽: 실전
+  const W = 96, H = 38;
+  const N = {
+    cond: [56, 34, "컨디션"], market: [56, 92, "오늘 장"], mind: [56, 150, "심리 기록"], sim: [56, 208, "시뮬레이터"], stop: [56, 266, "손절 연습"],
+    recovery: [180, 70, "회복 모드"], rel: [180, 196, "관계 분석"], trade: [304, 150, "실전 투자"],
+  };
+  const on = { cond: done.cond, market: done.market, mind: done.mind, sim: done.sim, stop: done.stop, recovery: done.recovery, rel: relCount() >= 20, trade: rt.on };
+  const sub = { rel: `${Math.min(relCount(), 20)}/20일`, trade: rt.on ? `비중 ${rt.size}%` : "잠김" };
+  const E = [["cond", "recovery"], ["market", "recovery"], ["cond", "rel"], ["mind", "rel"], ["market", "rel"], ["recovery", "trade"], ["cond", "trade"], ["mind", "trade"], ["sim", "trade"], ["stop", "trade"], ["rel", "trade"]];
+  const edge = ([a, b]) => { const [x1, y1] = N[a], [x2, y2] = N[b]; const sx = x1 + W / 2, ex = x2 - W / 2 - 4, mx = (sx + ex) / 2;
+    const ok = on[a]; return `<path d="M${sx} ${y1} C${mx} ${y1} ${mx} ${y2} ${ex} ${y2}" fill="none" stroke="${ok ? "var(--good)" : "var(--line)"}" stroke-width="${ok ? 2 : 1.5}" marker-end="url(#lm-${ok ? "ok" : "no"})"/>`; };
+  const node = k => { const [x, y, t] = N[k]; const go = k === "rel" ? "mind" : k === "trade" ? "home" : k; const ok = on[k];
+    const s = sub[k] ?? (STEPS.find(s => s.id === k) ? (ok ? "ON" : "OFF") : "");
+    return `<g class="lm" data-go="${go}" style="cursor:pointer"><rect x="${x - W / 2}" y="${y - H / 2}" width="${W}" height="${H}" rx="10" fill="${ok ? "var(--good-bg)" : "var(--card)"}" stroke="${ok ? "var(--good)" : "var(--line)"}" stroke-width="1.5"/>
+      <text x="${x}" y="${y - 2}" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--ink)">${t}</text>
+      <text x="${x}" y="${y + 12}" text-anchor="middle" font-size="10.5" font-weight="600" fill="${ok ? "var(--good)" : "var(--muted)"}">${s}</text></g>`; };
+  return `<svg viewBox="0 0 360 300" width="100%" role="img" aria-label="항목 연결 구조"><defs>
+    <marker id="lm-ok" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--good)"/></marker>
+    <marker id="lm-no" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--line)"/></marker></defs>
+    ${E.map(edge).join("")}${Object.keys(N).map(node).join("")}</svg>`;
 }
 function renderHome() {
   const el = document.getElementById("home");
-  const done = STEPS.map(x => stepDone(x.id)), nDone = done.filter(Boolean).length, next = STEPS[done.indexOf(false)];
-  const complete = nDone === STEPS.length;
-  // 좌표는 360 x 470 기준
-  const pos = { market: [180, 56], recovery: [298, 158], mind: [296, 318], sim: [180, 408], stop: [64, 318], trend: [64, 158], records: [180, 482] };
-  const hub = [180, 236];
-  const pct = ([x, y]) => `left:${x / 360 * 100}%;top:${y / 520 * 100}%`;
-  const spoke = id => `<line x1="${hub[0]}" y1="${hub[1]}" x2="${pos[id][0]}" y2="${pos[id][1]}" stroke="var(--line)" stroke-width="1.5" stroke-dasharray="3 4"/>`;
-  const order = ["market", "recovery", "mind", "sim", "stop"];
-  const arc = (a, b, i) => { const [x1, y1] = pos[a], [x2, y2] = pos[b]; const mx = (x1 + x2) / 2, my = (y1 + y2) / 2, dx = mx - hub[0], dy = my - hub[1], k = 0.35;
-    const cx = mx + dx * k, cy = my + dy * k; const ok = done[i];
-    return `<path d="M${x1} ${y1} Q${cx} ${cy} ${x2} ${y2}" fill="none" stroke="${ok ? "var(--good)" : "var(--mind)"}" stroke-width="2.5" stroke-linecap="round" opacity="${ok ? 1 : .55}" marker-end="url(#${ok ? "hm-arrow-ok" : "hm-arrow"})"/>`; };
-  const lastArc = `<path d="M${pos.stop[0]} ${pos.stop[1] - 20} Q${hub[0] - 110} ${hub[1] + 10} ${hub[0] - 64} ${hub[1] + 6}" fill="none" stroke="${complete ? "var(--good)" : "var(--mind)"}" stroke-width="2.5" stroke-linecap="round" opacity="${complete ? 1 : .55}" marker-end="url(#${complete ? "hm-arrow-ok" : "hm-arrow"})"/>`;
-  const svg = `<svg viewBox="0 0 360 520" preserveAspectRatio="none" aria-hidden="true"><defs><marker id="hm-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--mind)"/></marker><marker id="hm-arrow-ok" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--good)"/></marker></defs>
-    ${[...order, "trend", "records"].map(spoke).join("")}${arc("market", "recovery", 0)}${arc("recovery", "mind", 1)}${arc("mind", "sim", 2)}${arc("sim", "stop", 3)}${lastArc}</svg>`;
-  const stepBtn = (st, i) => `<button class="node step ${done[i] ? "done" : ""} ${next && next.id === st.id ? "next" : ""}" data-n="${i + 1}" data-go="${st.id}" style="${pct(pos[st.id])}"><b>${st.id === "sim" && REC.state === "rest" ? "시뮬 연습" : st.title}</b><small>${stepInfo(st.id)}</small></button>`;
-  const sideBtn = st => `<button class="node side" data-go="${st.id}" style="${pct(pos[st.id])}"><b>${st.title}</b><small>${stepInfo(st.id)}</small></button>`;
-  const rt = realTrade(complete);
-  const hubHtml = `<div class="hub ${rt.on ? "complete" : ""}" style="${pct(hub)}"><small style="color:var(--muted)">실전 투자</small><span class="sw ${rt.on ? "on" : ""}"><i></i></span><b>${rt.on ? "ON" : "OFF"}</b><small style="color:var(--muted)">${nDone}/${STEPS.length} 켜짐</small></div>`;
-  el.innerHTML = `<div class="card" style="padding-bottom:6px">
-      <div style="display:flex;justify-content:space-between;align-items:baseline"><h2 style="margin:0">오늘의 흐름</h2><span class="note">${kstDay().slice(5).replace("-", "/")} 한국</span></div>
+  const doneArr = STEPS.map(x => stepDone(x.id)), nDone = doneArr.filter(Boolean).length, next = STEPS[doneArr.indexOf(false)];
+  const done = Object.fromEntries(STEPS.map((s, i) => [s.id, doneArr[i]]));
+  const complete = nDone === STEPS.length, rt = realTrade(complete), c = condToday();
+  const last = (DATA.days || []).filter(d => d.status !== "holiday").slice(-1)[0];
+  const mk = last ? (last.status === "ok" ? VERDICT[last.verdict] : VERDICT[last.status]) : "-";
+  const mkFlags = last ? [trapInfo(last)?.hot ? "함정장" : "", last.bad ? "배드" : "", last.super ? "슈퍼" : ""].filter(Boolean).join(" · ") || "특이 없음" : "";
+  const recName = { rest: "쉼 모드", waiting: "신호 대기", recovery: "회복 매매", normal: "평소" }[REC.state];
+  const recSub = REC.state === "rest" ? `${REC.restLeft}거래일 남음` : REC.state === "waiting" ? `신호 ${(REC.sig || []).filter(x => x.ok).length}/4` : REC.state === "recovery" ? `비중 ${RULE.size}%` : "정상";
+  const row = (s, i) => `<button class="row ${doneArr[i] ? "done" : ""} ${next && next.id === s.id ? "next" : ""}" data-go="${s.id}">
+      <span class="num">${doneArr[i] ? "✓" : i + 1}</span><span class="t"><b>${s.id === "sim" && REC.state === "rest" ? "시뮬레이터 (쉼 연습)" : s.title}</b><small>${stepInfo(s.id)} · ${STEP_SUB[s.id]}</small></span>
+      <span class="st ${doneArr[i] ? "on" : ""}">${doneArr[i] ? "ON" : "OFF"}</span><span class="chev">›</span></button>`;
+  el.innerHTML = `<div class="card">
+      <div class="lbl">실전 투자 · ${kstDay().slice(5).replace("-", "/")} 한국</div>
+      <div class="bigsw"><div><div class="state" style="color:${rt.on ? "var(--good)" : "var(--bad)"}">${rt.on ? "ON" : "OFF"}</div><div class="sub" style="margin:2px 0 0">${rt.why}</div></div>
+        <span class="sw ${rt.on ? "on" : ""}"><i></i></span></div>
+      <div class="sub" style="margin-top:8px;padding:8px 10px;border-radius:10px;background:var(--bg)">오늘 한도 · 비중 <b>${rt.on ? rt.size + "%" : "0%"}</b> · 시간 <b>${rt.on ? rt.win : "매매 안 함"}</b></div>
+      <div class="kpis">
+        <button class="kpi" data-go="cond"><small>컨디션</small><b>${c ? c.score : "—"}</b><span>${c ? c.level.name + " · 한도 " + c.level.cap + "%" : "체크 전"}</span></button>
+        <button class="kpi" data-go="market"><small>시장</small><b>${mk}</b><span>${mkFlags}</span></button>
+        <button class="kpi" data-go="recovery"><small>회복</small><b>${recName}</b><span>${recSub}</span></button>
+      </div>
+    </div>
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:baseline"><div class="lbl" style="margin:0">오늘 루틴</div><span class="note">${nDone}/${STEPS.length} 켜짐</span></div>
       <div class="prog"><i style="width:${nDone / STEPS.length * 100}%"></i></div>
-      <div class="map">${svg}${STEPS.map(stepBtn).join("")}${SIDE.map(sideBtn).join("")}${hubHtml}</div>
-      <div class="sub" style="text-align:center;margin:-2px 0 8px">${rt.on ? "🟢 " : "🔴 "}<b>${rt.on ? "실전 투자 가능" : "실전 투자 잠김"}</b> · ${rt.why}</div>
-      ${complete ? "" : `<button class="btn pri" style="width:100%" data-go="${next.id}">${next.title} 켜러 가기 →</button>`}
+      <div style="margin-top:4px">${STEPS.map(row).join("")}</div>
+      ${complete ? "" : `<button class="btn pri" style="width:100%;margin-top:6px" data-go="${next.id}">${next.title} 하러 가기</button>`}
+    </div>
+    <div class="card">
+      <div class="lbl">연결 구조</div>
+      <div class="note" style="margin-bottom:6px">초록 선은 켜진 항목이 다음 항목에 신호를 보내는 중이라는 뜻이에요. 상자를 누르면 그 화면으로 가요.</div>
+      ${linkMap(done, rt)}
     </div>`;
   el.querySelectorAll("[data-go]").forEach(b => b.onclick = () => go(b.dataset.go));
 }
-const TITLES = { market: "① 오늘 장", recovery: "② 회복 모드", mind: "③ 심리 기록", sim: "④ 시뮬레이터", stop: "⑤ 손절 연습", trend: "흐름 그래프", records: "대장 기록" };
-function go(id) { location.hash = id === "home" ? "" : id; showScreen(); window.scrollTo(0, 0); }
+function updatePill() {
+  const p = document.getElementById("tradepill"); if (!p) return;
+  const complete = STEPS.every(s => stepDone(s.id)), rt = realTrade(complete);
+  p.className = "pill " + (rt.on ? "on" : "off"); p.textContent = rt.on ? `실전 ON · ${rt.size}%` : "실전 OFF";
+  p.onclick = () => go("home");
+}
+const TITLES = { cond: "① 컨디션 체크", market: "② 오늘 장", recovery: "③ 회복 모드", mind: "④ 심리 기록", sim: "⑤ 시뮬레이터", stop: "⑥ 손절 연습", records: "흐름 · 기록" };
+function go(id) {
+  if (id === "routine") { const n = STEPS.find(s => !stepDone(s.id)); id = n ? n.id : "home"; }
+  location.hash = id === "home" ? "" : id; showScreen(); window.scrollTo(0, 0);
+}
 function showScreen() {
-  const id = (location.hash || "").slice(1) || "home";
+  let id = (location.hash || "").slice(1) || "home";
+  if (id === "trend") id = "records";
   document.querySelectorAll("[data-screen]").forEach(e => e.classList.toggle("on", e.dataset.screen === id));
+  const tab = id === "home" ? "home" : id === "market" ? "market" : id === "records" ? "records" : "routine";
+  document.querySelectorAll("#tabs button").forEach(b => { b.classList.toggle("on", b.dataset.tab === tab); b.onclick = () => go(b.dataset.tab); });
+  updatePill();
   const bar = document.getElementById("bar");
   if (id === "home") { bar.classList.remove("on"); renderHome(); return; }
   markVisit(id);
   const i = STEPS.findIndex(x => x.id === id);
   const nx = i >= 0 && i < STEPS.length - 1 ? STEPS[i + 1] : null;
-  bar.innerHTML = `<button data-go="home">← 홈</button><div class="ttl">${TITLES[id] || ""}</div>${nx ? `<button class="nx" data-go="${nx.id}">다음 →</button>` : `<button class="nx" data-go="home">${i >= 0 ? "완성 확인" : "홈"}</button>`}`;
+  bar.innerHTML = `<button data-go="home">‹ 홈</button><div class="ttl">${TITLES[id] || ""}</div>${nx ? `<button class="nx" data-go="${nx.id}">다음 ›</button>` : `<button class="nx" data-go="home">${i >= 0 ? "완성 확인" : "홈"}</button>`}`;
   bar.classList.add("on");
   bar.querySelectorAll("[data-go]").forEach(b => b.onclick = () => go(b.dataset.go));
 }
