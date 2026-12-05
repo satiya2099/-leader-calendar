@@ -25,13 +25,15 @@ import collect as c
 ROOT = Path(__file__).resolve().parent.parent
 SIM_FILE = ROOT / "docs" / "data" / "sim.json"
 CIK_CACHE = c.CACHE_DIR / "sec_company_tickers.json"
-UA = "leader-calendar personal research (satiya2099@users.noreply.github.com)"
+UA = "LeaderCalendar satiya2099@users.noreply.github.com"
 
 CATS = [
     ("주의", r"\b(offering|registered direct|private placement|reverse (stock )?split|warrants? exercise|dilut|delist|going concern|ATM program)\b"),
-    ("임상·FDA", r"\b(FDA|PDUFA|phase\s?(1|2|3|i{1,3})\b|clinical|trial|topline|top-line|IND\b|NDA\b|BLA\b|orphan drug|fast track|breakthrough therapy|approval|EMA)"),
-    ("공시·실적", r"\b(revenue|earnings|results|quarter|Q[1-4]\b|fiscal|guidance|net income|profit|sales)\b"),
+    ("임상·FDA", r"\b(FDA|PDUFA|phase\s?(1|2|3|i{1,3})(/\d)?\b|topline|top-line|clinical (trial|data|study|results|hold)|IND\b|NDA\b|BLA\b|biosimilar|orphan drug|fast track|breakthrough therapy|EMA approval|CHMP)"),
+    ("공시·실적", r"(financial results|quarter(ly)? results|\bQ[1-4]\b.*(results|earnings|revenue)|\brevenue\b|\bearnings\b|\bguidance\b|net income|record sales)"),
 ]
+# 시장 보고서·요약 기사처럼 특정 종목 재료가 아닌 글은 건너뜀
+SKIP = r"(market (to reach|size|share|report)|CAGR|since last earnings report|stocks? to (buy|watch)|top \d+|movers|premarket|why .* (stock|shares) (is|are))"
 MAX_ITEMS = 40
 
 
@@ -43,7 +45,7 @@ def classify(text):
 
 
 def http_get(url, accept="application/json"):
-    req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": accept})
+    req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": accept, "Accept-Encoding": "identity"})
     with urllib.request.urlopen(req, timeout=60) as r:
         return r.read().decode("utf-8", "replace")
 
@@ -67,6 +69,10 @@ def latest_trading_day():
     return None, {}
 
 
+def is_noise(title):
+    return re.search(SKIP, title, re.I) is not None
+
+
 def massive_news(since_iso):
     try:
         res = c.api_get("/v2/reference/news", {"published_utc.gte": since_iso, "order": "desc", "limit": 1000, "sort": "published_utc"})
@@ -78,8 +84,12 @@ def massive_news(since_iso):
         return []
     out = []
     for n in res.get("results") or []:
-        text = f"{n.get('title', '')} {n.get('description', '')}"
-        for t in n.get("tickers") or []:
+        title = n.get("title", "")
+        tickers = n.get("tickers") or []
+        if is_noise(title) or len(tickers) > 3:
+            continue
+        text = title  # 분류는 제목 기준 (본문은 너무 넓게 걸림)
+        for t in tickers:
             out.append({"ticker": t, "source": "뉴스", "title": n.get("title", "")[:180],
                         "url": n.get("article_url", ""), "time": n.get("published_utc", ""), "text": text})
     print(f"  뉴스 {len(out)}건")
@@ -189,7 +199,12 @@ def main():
     old = {x["ticker"]: x for x in sim["candidates"].get(T.isoformat(), [])}
     for t, x in items.items():
         old.setdefault(t, x)
-    cand = sorted(old.values(), key=lambda x: (order[x["category"]], -x["volume"]))[:MAX_ITEMS]
+    # 근거별로 고르게: 분류마다 거래량 많은 순 최대 15개
+    cand = []
+    for cat in order:
+        grp = sorted([x for x in old.values() if x["category"] == cat], key=lambda x: -x["volume"])
+        cand += grp[:15]
+    cand = cand[:MAX_ITEMS + 5]
     sim["candidates"][T.isoformat()] = cand
     print(f"[{T}] 재료 후보 {len(cand)}개")
 
