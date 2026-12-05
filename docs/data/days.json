@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04T19:50-05:00",
+ "updated": "2026-12-04T21:29-05:00",
  "config": {
   "price_min": 0.01,
   "price_max": 20.0,
@@ -2516,6 +2516,221 @@
    "rvol_days_available": 32,
    "rabbit_avg": 2.5,
    "bad": false
+  },
+  {
+   "date": "2026-12-04",
+   "status": "ok",
+   "super": true,
+   "ultra": false,
+   "trap_points": 5,
+   "verdict": "good",
+   "best": "EVRL",
+   "leaders": [
+    {
+     "ticker": "EVRL",
+     "name": "Everli Global Holdings Inc. Class A Common Stock",
+     "prev_close": 0.4592,
+     "reg_price": 1.47,
+     "pre_gain": 220.1,
+     "pre_volume": 107748167,
+     "pre_dollar": 147336955,
+     "rvol": 45.6,
+     "shares": 28286836,
+     "hold_min": 630,
+     "points": 13,
+     "fake_breaks": 5,
+     "fake_times": [
+      "04:04",
+      "04:07",
+      "04:15",
+      "05:21",
+      "05:23"
+     ],
+     "halts": 5,
+     "halt_dumps": 0,
+     "halt_times": [],
+     "open_fade": 6.8,
+     "open_fade_trap": false,
+     "trap_points": 5,
+     "max_gain": 385.6,
+     "close_gain": 137.4,
+     "passes": 3,
+     "verdict": "good",
+     "rabbit": true,
+     "source": "장전+장중",
+     "mad": false,
+     "grade": "super"
+    },
+    {
+     "ticker": "POLA",
+     "name": "Polar Power, Inc. Common Stock",
+     "prev_close": 0.1965,
+     "reg_price": 0.3917,
+     "pre_gain": 99.3,
+     "pre_volume": 243640118,
+     "pre_dollar": 91342526,
+     "rvol": 34.2,
+     "shares": 4309319,
+     "hold_min": 144,
+     "points": 6,
+     "fake_breaks": 1,
+     "fake_times": [
+      "07:41"
+     ],
+     "halts": 0,
+     "halt_dumps": 0,
+     "halt_times": [],
+     "open_fade": 11.8,
+     "open_fade_trap": false,
+     "trap_points": 1,
+     "max_gain": 127.3,
+     "close_gain": 64.6,
+     "passes": 3,
+     "verdict": "good",
+     "rabbit": false,
+     "source": "장전",
+     "mad": false,
+     "grade": "candidate"
+    },
+    {
+     "ticker": "EHGO",
+     "name": "Eshallgo Inc. Class A Ordinary Shares",
+     "prev_close": 1.95,
+     "reg_price": 3.66,
+     "pre_gain": 87.7,
+     "pre_volume": 22075916,
+     "pre_dollar": 87805505,
+     "rvol": 48.5,
+     "shares": 1180515,
+     "hold_min": 191,
+     "points": 12,
+     "fake_breaks": 6,
+     "fake_times": [
+      "05:13",
+      "05:26",
+      "05:28",
+      "05:31",
+      "05:35",
+      "06:23"
+     ],
+     "halts": 0,
+     "halt_dumps": 0,
+     "halt_times": [],
+     "open_fade": 16.9,
+     "open_fade_trap": true,
+     "trap_points": 7,
+     "max_gain": 171.3,
+     "close_gain": 69.7,
+     "passes": 3,
+     "verdict": "good",
+     "rabbit": false,
+     "source": "장전+장중",
+     "mad": false,
+     "grade": "candidate"
+    },
+    {
+     "ticker": "DPU",
+     "name": "Nexpu Ltd. Class A Ordinary Shares",
+     "prev_close": 0.8179,
+     "reg_price": 1.0099,
+     "pre_gain": 23.5,
+     "pre_volume": 21095030,
+     "pre_dollar": 27988692,
+     "rvol": 38.3,
+     "shares": 2865936,
+     "hold_min": 0,
+     "points": 4,
+     "fake_breaks": 3,
+     "fake_times": [
+      "05:33",
+      "05:36",
+      "05:38"
+     ],
+     "halts": 0,
+     "halt_dumps": 0,
+     "halt_times": [],
+     "open_fade": 4.0,
+     "open_fade_trap": false,
+     "trap_points": 3,
+     "max_gain": 131.1,
+     "close_gain": 33.3,
+     "passes": 2,
+     "verdict": "normal",
+     "rabbit": false,
+     "source": "장중",
+     "mad": false,
+     "grade": "candidate"
+    }
+   ],
+   "candidates": 25,
+   "rabbits": [
+    {
+     "ticker": "ABTS",
+     "peak_gain": 126.9,
+     "peak_time": "06:40",
+     "drop": 65.1,
+     "bottom_time": "13:39"
+    },
+    {
+     "ticker": "SXTC",
+     "peak_gain": 107.7,
+     "peak_time": "07:59",
+     "drop": 55.9,
+     "bottom_time": "16:09"
+    },
+    {
+     "ticker": "EVRL",
+     "peak_gain": 385.6,
+     "peak_time": "05:25",
+     "drop": 52.9,
+     "bottom_time": "13:00"
+    },
+    {
+     "ticker": "OFAL",
+     "peak_gain": 104.2,
+     "peak_time": "08:08",
+     "drop": 50.5,
+     "bottom_time": "18:19"
+    }
+   ],
+   "rabbit_count": 4,
+   "rabbit_base": 25,
+   "mad_rabbits": [
+    {
+     "ticker": "GOVX",
+     "start_time": "16:00",
+     "spike": 65.5,
+     "top_time": "16:01",
+     "top_gain": -0.6,
+     "crash_time": "16:02",
+     "crash_gain": -34.0,
+     "minutes": 1
+    },
+    {
+     "ticker": "FOFO",
+     "start_time": "07:41",
+     "spike": 45.9,
+     "top_time": "07:42",
+     "top_gain": 8.8,
+     "crash_time": "07:43",
+     "crash_gain": -7.5,
+     "minutes": 1
+    },
+    {
+     "ticker": "IZM",
+     "start_time": "08:32",
+     "spike": 36.4,
+     "top_time": "08:36",
+     "top_gain": 57.6,
+     "crash_time": "08:38",
+     "crash_gain": -6.9,
+     "minutes": 2
+    }
+   ],
+   "mad_count": 3,
+   "rvol_days_available": 33,
+   "rabbit_avg": 2.38,
+   "bad": true
   }
  ]
 }
