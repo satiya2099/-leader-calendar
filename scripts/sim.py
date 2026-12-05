@@ -33,7 +33,10 @@ CATS = [
     ("공시·실적", r"(financial results|quarter(ly)? results|\bQ[1-4]\b.*(results|earnings|revenue)|\brevenue\b|\bearnings\b|\bguidance\b|net income|record sales)"),
 ]
 # 시장 보고서·요약 기사처럼 특정 종목 재료가 아닌 글은 건너뜀
-SKIP = r"(market (to reach|size|share|report)|CAGR|since last earnings report|stocks? to (buy|watch)|top \d+|movers|premarket|why .* (stock|shares) (is|are))"
+SKIP = r"(market (to reach|size|share|report)|CAGR|since last earnings report|stocks? to (buy|watch)|top \d+|movers|premarket|transcript|prediction|which stock|better buy|investors? (of|who)|class action|lawsuit|\?|^(why|how|here|is|can|should|what|only)\b)"
+# 회사가 직접 낸 보도자료 형태만 (발표·보고·수령·체결 등)
+PRESS = r"\b(announces?|reports?|receives?|granted|enters?|signs?|wins?|awarded|launches?|completes?|initiates?|doses?|achieves?|secures?|expands?|unveils?|regains?|approves?|clears?)\b"
+WIRES = r"(globenewswire|pr newswire|business ?wire|accesswire|newsfile|accesswire|benzinga)"
 MAX_ITEMS = 40
 
 
@@ -86,7 +89,10 @@ def massive_news(since_iso):
     for n in res.get("results") or []:
         title = n.get("title", "")
         tickers = n.get("tickers") or []
+        pub = ((n.get("publisher") or {}).get("name") or "")
         if is_noise(title) or len(tickers) > 3:
+            continue
+        if not (re.search(WIRES, pub, re.I) or re.search(PRESS, title, re.I)):
             continue
         text = title  # 분류는 제목 기준 (본문은 너무 넓게 걸림)
         for t in tickers:
