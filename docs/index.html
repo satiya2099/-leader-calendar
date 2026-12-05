@@ -91,7 +91,7 @@
   .bar .ttl { font-weight: 800; font-size: 16px; flex: 1; text-align: center; }
   .bar button { border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: 12px; padding: 8px 12px; font-size: 13px; white-space: nowrap; }
   .bar button.nx { background: var(--ink); color: var(--card); border-color: var(--ink); font-weight: 700; }
-  .map { position: relative; width: 100%; aspect-ratio: 360 / 470; margin: 4px 0 8px; }
+  .map { position: relative; width: 100%; aspect-ratio: 360 / 520; margin: 4px 0 8px; }
   .map svg { position: absolute; inset: 0; width: 100%; height: 100%; }
   .node { position: absolute; transform: translate(-50%, -50%); border: 1.5px solid var(--line); background: var(--card); color: var(--ink);
     border-radius: 16px; padding: 8px 10px; min-width: 92px; text-align: center; font-size: 13px; line-height: 1.35; box-shadow: 0 1px 0 rgba(0,0,0,.03); }
@@ -100,7 +100,10 @@
   .node.step::before { content: attr(data-n); position: absolute; top: -9px; left: -9px; width: 20px; height: 20px; border-radius: 50%;
     background: var(--ink); color: var(--card); font-size: 11px; font-weight: 800; line-height: 20px; }
   .node.done { border-color: var(--good); }
-  .node.done::before { background: var(--good); content: "✓"; }
+  .node.done::before { background: var(--good); content: "ON"; width: 28px; border-radius: 10px; font-size: 10px; }
+  .sw { display: inline-block; width: 46px; height: 24px; border-radius: 99px; background: var(--line); position: relative; margin: 4px 0 2px; }
+  .sw i { position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%; background: var(--card); box-shadow: 0 1px 2px rgba(0,0,0,.25); transition: left .2s; }
+  .sw.on { background: var(--good); } .sw.on i { left: 25px; }
   .node.next { border-color: var(--mind); border-width: 2.5px; }
   .node.side { min-width: 78px; padding: 6px 8px; font-size: 12px; }
   .hub { position: absolute; transform: translate(-50%, -50%); width: 118px; height: 118px; border-radius: 50%; display: flex; flex-direction: column;
@@ -175,6 +178,7 @@
 <div class="card" id="chart" data-screen="trend"></div>
 <div class="card" id="mind" data-screen="mind"></div>
 <div class="card" id="sim" data-screen="sim"></div>
+<div class="card" id="stop" data-screen="stop"></div>
 <div class="card" id="history" data-screen="records"></div>
 <div class="card" id="forecast" data-screen="trend"></div>
 <div class="card" id="weekday" data-screen="records"></div>
@@ -214,7 +218,7 @@ async function load() {
 }
 
 function render() {
-  computeRecovery(); renderCalendar(); renderRecovery(); renderStats(); renderDetail(); renderMind(); renderSim(); renderChart(); renderHistory(); renderForecast(); renderWeekday(); showScreen();
+  computeRecovery(); renderCalendar(); renderRecovery(); renderStats(); renderDetail(); renderMind(); renderSim(); renderStop(); renderChart(); renderHistory(); renderForecast(); renderWeekday(); showScreen();
 }
 
 // ---------- 내 심리 기록 (이 휴대폰 브라우저에만 저장) ----------
@@ -481,6 +485,7 @@ const STEPS = [
   { id: "recovery", title: "회복 모드" },
   { id: "mind", title: "심리 기록" },
   { id: "sim", title: "시뮬레이터" },
+  { id: "stop", title: "손절 연습" },
 ];
 const SIDE = [{ id: "trend", title: "흐름 그래프" }, { id: "records", title: "대장 기록" }];
 const RKEY = "leader-routine-v1";
@@ -493,6 +498,7 @@ function stepDone(id) {
   const v = ROUT[kstDay()] || {}, last = days_last();
   if (id === "mind") return !!(last && MIND[last]);
   if (id === "sim") { const t = simTarget(); const n = t ? Object.keys(PRED[t] || {}).length : 0; return n > 0 || (!!v.sim && !(t && (SIM.candidates[t] || []).length)); }
+  if (id === "stop") return !!v.stopDone;
   return !!v[id];
 }
 function stepInfo(id) {
@@ -505,38 +511,72 @@ function stepInfo(id) {
   if (id === "recovery") return REC.state === "rest" ? `😴 쉼 D-${REC.restLeft}` : REC.state === "waiting" ? `⏳ 신호 ${(REC.sig || []).filter(x => x.ok).length}/4` : REC.state === "recovery" ? "🌱 회복 매매" : "✅ 평소 매매";
   if (id === "mind") { const m = last && MIND[last.date]; return m ? `✓ 믿음 ${m.belief}` : "기록 전"; }
   if (id === "sim") { const t = simTarget(); const n = t ? (SIM.candidates[t] || []).length : 0, k = t ? Object.keys(PRED[t] || {}).length : 0; return t ? `후보 ${n} · 예측 ${k}` : "후보 준비 중"; }
+  if (id === "stop") { const v = ROUT[kstDay()] || {}; return v.stopDone ? `✓ ${v.stopReps ? v.stopReps + "회 · " : ""}${v.stopKeep !== "" && v.stopKeep != null ? "지킴 " + v.stopKeep + "%" : "완료"}` : "연습 전"; }
   if (id === "trend") { const ds = (DATA.days || []).filter(d => d.status === "ok" || d.status === "no_leader"); const a = ds.slice(-5).reduce((x, d) => x + (d.mad_count || 0), 0), b = ds.slice(-10, -5).reduce((x, d) => x + (d.mad_count || 0), 0); return `미친 토끼 ${a > b ? "↗ 늘어남" : a < b ? "↘ 줄어듦" : "→ 비슷"}`; }
   if (id === "records") { const m = monthDays(); return `이번 달 슈퍼 ${m.filter(d => d.super).length}일`; }
   return "";
+}
+function realTrade(complete) {
+  if (!complete) return { on: false, why: "오늘 루틴 5개를 모두 켜야 해요" };
+  if (REC.state === "rest") return { on: false, why: `쉼 모드 ${REC.restLeft}거래일 남음 (변곡점 뒤 휴식)` };
+  if (REC.state === "waiting") return { on: false, why: "재도전 신호 대기 중" };
+  if (REC.state === "recovery") return { on: true, why: `회복 매매: 비중 ${RULE.size}%, 본장 첫 1시간만` };
+  return { on: true, why: "평소 비중으로 계획대로" };
+}
+function renderStop() {
+  const el = document.getElementById("stop");
+  const k = kstDay(); const v = ROUT[k] || {};
+  let url = ""; try { url = localStorage.getItem("leader-stop-url") || ""; } catch (e) {}
+  el.innerHTML = `<h2>손절 연습 · 오늘 ${k.slice(5).replace("-", "/")}</h2>
+    <div class="note">손절 연습기에서 오늘 연습을 마치고, 결과를 남기면 이 항목이 ON이 돼요.</div>
+    <div class="mform">
+      ${url ? `<a class="btn pri" style="text-align:center;text-decoration:none" href="${url}" target="_blank" rel="noopener">손절 연습기 열기 ↗</a>` : ""}
+      <label>손절 연습기 주소 <input type="text" id="surl" value="${url}" placeholder="https://..." style="flex:1;min-width:150px;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)"></label>
+      <label>오늘 연습 횟수 <input type="number" min="0" id="sreps" value="${v.stopReps ?? ""}"></label>
+      <label>손절 기준을 지킨 비율 % <input type="number" min="0" max="100" id="skeep" value="${v.stopKeep ?? ""}"></label>
+      <label>가장 어려웠던 순간 <input type="text" id="snote" value="${v.stopNote ?? ""}" placeholder="예: 반등 기대에 버팀" style="flex:1;min-width:150px;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)"></label>
+      <button class="btn pri" id="sdone">${v.stopDone ? "✓ 오늘 손절 연습 완료 (다시 저장)" : "오늘 손절 연습 완료"}</button>
+      <div class="note" id="smsg"></div>
+    </div>`;
+  el.querySelector("#sdone").onclick = () => {
+    const u = el.querySelector("#surl").value.trim();
+    try { if (u) localStorage.setItem("leader-stop-url", u); } catch (e) {}
+    ROUT[k] = ROUT[k] || {};
+    Object.assign(ROUT[k], { stopDone: 1, stopReps: el.querySelector("#sreps").value, stopKeep: el.querySelector("#skeep").value, stopNote: el.querySelector("#snote").value });
+    try { localStorage.setItem(RKEY, JSON.stringify(ROUT)); } catch (e) {}
+    renderStop(); el.querySelector("#smsg").textContent = "완료했어요. 홈에서 실전 투자 스위치를 확인하세요.";
+  };
 }
 function renderHome() {
   const el = document.getElementById("home");
   const done = STEPS.map(x => stepDone(x.id)), nDone = done.filter(Boolean).length, next = STEPS[done.indexOf(false)];
   const complete = nDone === STEPS.length;
   // 좌표는 360 x 470 기준
-  const pos = { market: [180, 62], recovery: [298, 178], mind: [276, 352], sim: [84, 352], trend: [60, 178], records: [180, 432] };
-  const hub = [180, 232];
-  const pct = ([x, y]) => `left:${x / 360 * 100}%;top:${y / 470 * 100}%`;
+  const pos = { market: [180, 56], recovery: [298, 158], mind: [296, 318], sim: [180, 408], stop: [64, 318], trend: [64, 158], records: [180, 482] };
+  const hub = [180, 236];
+  const pct = ([x, y]) => `left:${x / 360 * 100}%;top:${y / 520 * 100}%`;
   const spoke = id => `<line x1="${hub[0]}" y1="${hub[1]}" x2="${pos[id][0]}" y2="${pos[id][1]}" stroke="var(--line)" stroke-width="1.5" stroke-dasharray="3 4"/>`;
-  const order = ["market", "recovery", "mind", "sim"];
+  const order = ["market", "recovery", "mind", "sim", "stop"];
   const arc = (a, b, i) => { const [x1, y1] = pos[a], [x2, y2] = pos[b]; const mx = (x1 + x2) / 2, my = (y1 + y2) / 2, dx = mx - hub[0], dy = my - hub[1], k = 0.35;
     const cx = mx + dx * k, cy = my + dy * k; const ok = done[i];
     return `<path d="M${x1} ${y1} Q${cx} ${cy} ${x2} ${y2}" fill="none" stroke="${ok ? "var(--good)" : "var(--mind)"}" stroke-width="2.5" stroke-linecap="round" opacity="${ok ? 1 : .55}" marker-end="url(#${ok ? "hm-arrow-ok" : "hm-arrow"})"/>`; };
-  const lastArc = `<path d="M${pos.sim[0]} ${pos.sim[1]} Q${hub[0] - 70} ${hub[1] + 40} ${hub[0] - 48} ${hub[1] + 30}" fill="none" stroke="${complete ? "var(--good)" : "var(--mind)"}" stroke-width="2.5" stroke-linecap="round" opacity="${complete ? 1 : .55}" marker-end="url(#${complete ? "hm-arrow-ok" : "hm-arrow"})"/>`;
-  const svg = `<svg viewBox="0 0 360 470" preserveAspectRatio="none" aria-hidden="true"><defs><marker id="hm-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--mind)"/></marker><marker id="hm-arrow-ok" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--good)"/></marker></defs>
-    ${[...order, "trend", "records"].map(spoke).join("")}${arc("market", "recovery", 0)}${arc("recovery", "mind", 1)}${arc("mind", "sim", 2)}${lastArc}</svg>`;
+  const lastArc = `<path d="M${pos.stop[0]} ${pos.stop[1] - 20} Q${hub[0] - 110} ${hub[1] + 10} ${hub[0] - 64} ${hub[1] + 6}" fill="none" stroke="${complete ? "var(--good)" : "var(--mind)"}" stroke-width="2.5" stroke-linecap="round" opacity="${complete ? 1 : .55}" marker-end="url(#${complete ? "hm-arrow-ok" : "hm-arrow"})"/>`;
+  const svg = `<svg viewBox="0 0 360 520" preserveAspectRatio="none" aria-hidden="true"><defs><marker id="hm-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--mind)"/></marker><marker id="hm-arrow-ok" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--good)"/></marker></defs>
+    ${[...order, "trend", "records"].map(spoke).join("")}${arc("market", "recovery", 0)}${arc("recovery", "mind", 1)}${arc("mind", "sim", 2)}${arc("sim", "stop", 3)}${lastArc}</svg>`;
   const stepBtn = (st, i) => `<button class="node step ${done[i] ? "done" : ""} ${next && next.id === st.id ? "next" : ""}" data-n="${i + 1}" data-go="${st.id}" style="${pct(pos[st.id])}"><b>${st.id === "sim" && REC.state === "rest" ? "시뮬 연습" : st.title}</b><small>${stepInfo(st.id)}</small></button>`;
   const sideBtn = st => `<button class="node side" data-go="${st.id}" style="${pct(pos[st.id])}"><b>${st.title}</b><small>${stepInfo(st.id)}</small></button>`;
-  const hubHtml = `<div class="hub ${complete ? "complete" : ""}" style="${pct(hub)}">${complete ? `<b>오늘 완성</b><span>✅ 4/4</span><small style="color:var(--muted)">내일 또 만나요</small>` : `<b>오늘 루틴</b><span>${nDone}/4</span><small style="color:var(--muted)">다음: ${next.title}</small>`}</div>`;
+  const rt = realTrade(complete);
+  const hubHtml = `<div class="hub ${rt.on ? "complete" : ""}" style="${pct(hub)}"><small style="color:var(--muted)">실전 투자</small><span class="sw ${rt.on ? "on" : ""}"><i></i></span><b>${rt.on ? "ON" : "OFF"}</b><small style="color:var(--muted)">${nDone}/${STEPS.length} 켜짐</small></div>`;
   el.innerHTML = `<div class="card" style="padding-bottom:6px">
       <div style="display:flex;justify-content:space-between;align-items:baseline"><h2 style="margin:0">오늘의 흐름</h2><span class="note">${kstDay().slice(5).replace("-", "/")} 한국</span></div>
-      <div class="prog"><i style="width:${nDone / 4 * 100}%"></i></div>
+      <div class="prog"><i style="width:${nDone / STEPS.length * 100}%"></i></div>
       <div class="map">${svg}${STEPS.map(stepBtn).join("")}${SIDE.map(sideBtn).join("")}${hubHtml}</div>
-      ${complete ? "" : `<button class="btn pri" style="width:100%" data-go="${next.id}">${next.title}부터 시작 →</button>`}
+      <div class="sub" style="text-align:center;margin:-2px 0 8px">${rt.on ? "🟢 " : "🔴 "}<b>${rt.on ? "실전 투자 가능" : "실전 투자 잠김"}</b> · ${rt.why}</div>
+      ${complete ? "" : `<button class="btn pri" style="width:100%" data-go="${next.id}">${next.title} 켜러 가기 →</button>`}
     </div>`;
   el.querySelectorAll("[data-go]").forEach(b => b.onclick = () => go(b.dataset.go));
 }
-const TITLES = { market: "① 오늘 장", recovery: "② 회복 모드", mind: "③ 심리 기록", sim: "④ 시뮬레이터", trend: "흐름 그래프", records: "대장 기록" };
+const TITLES = { market: "① 오늘 장", recovery: "② 회복 모드", mind: "③ 심리 기록", sim: "④ 시뮬레이터", stop: "⑤ 손절 연습", trend: "흐름 그래프", records: "대장 기록" };
 function go(id) { location.hash = id === "home" ? "" : id; showScreen(); window.scrollTo(0, 0); }
 function showScreen() {
   const id = (location.hash || "").slice(1) || "home";
