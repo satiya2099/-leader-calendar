@@ -84,6 +84,31 @@
   .simform { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin-top: 6px; }
   .simform input[type=number], .simform input[type=text] { padding: 5px 7px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--ink); font-size: 13px; }
   .day .rs { position: absolute; bottom: 2px; right: 3px; font-size: 10px; }
+  [data-screen] { display: none; }
+  [data-screen].on { display: block; }
+  .bar { display: none; position: sticky; top: 0; z-index: 5; background: var(--bg); padding: 8px 0 10px; align-items: center; justify-content: space-between; gap: 8px; }
+  .bar.on { display: flex; }
+  .bar .ttl { font-weight: 800; font-size: 16px; flex: 1; text-align: center; }
+  .bar button { border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: 12px; padding: 8px 12px; font-size: 13px; white-space: nowrap; }
+  .bar button.nx { background: var(--ink); color: var(--card); border-color: var(--ink); font-weight: 700; }
+  .map { position: relative; width: 100%; aspect-ratio: 360 / 470; margin: 4px 0 8px; }
+  .map svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .node { position: absolute; transform: translate(-50%, -50%); border: 1.5px solid var(--line); background: var(--card); color: var(--ink);
+    border-radius: 16px; padding: 8px 10px; min-width: 92px; text-align: center; font-size: 13px; line-height: 1.35; box-shadow: 0 1px 0 rgba(0,0,0,.03); }
+  .node b { display: block; font-size: 14px; }
+  .node small { color: var(--muted); font-size: 11.5px; white-space: nowrap; }
+  .node.step::before { content: attr(data-n); position: absolute; top: -9px; left: -9px; width: 20px; height: 20px; border-radius: 50%;
+    background: var(--ink); color: var(--card); font-size: 11px; font-weight: 800; line-height: 20px; }
+  .node.done { border-color: var(--good); }
+  .node.done::before { background: var(--good); content: "✓"; }
+  .node.next { border-color: var(--mind); border-width: 2.5px; }
+  .node.side { min-width: 78px; padding: 6px 8px; font-size: 12px; }
+  .hub { position: absolute; transform: translate(-50%, -50%); width: 118px; height: 118px; border-radius: 50%; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; text-align: center; border: 2px solid var(--ink); background: var(--card); font-size: 12px; line-height: 1.35; }
+  .hub b { font-size: 15px; }
+  .hub.complete { border-color: var(--good); background: var(--good-bg); }
+  .prog { height: 8px; border-radius: 99px; background: var(--line); overflow: hidden; margin: 6px 0 2px; }
+  .prog i { display: block; height: 100%; background: var(--good); }
   .day.empty { color: var(--muted); opacity: .45; }
   .day.today { border-color: var(--ink); }
   .day.sel { outline: 2px solid var(--ink); outline-offset: 1px; }
@@ -122,7 +147,9 @@
   <div class="updated" id="updated"></div>
 </header>
 
-<div class="card">
+<div id="home" data-screen="home"></div>
+<div id="bar" class="bar"></div>
+<div class="card" id="calcard" data-screen="market">
   <div class="nav">
     <button id="prev" aria-label="이전 달">‹</button>
     <div class="month" id="month"></div>
@@ -142,17 +169,17 @@
   </div>
 </div>
 
-<div class="card" id="recovery"></div>
-<div class="card"><div class="stats" id="stats"></div></div>
-<div class="card" id="detail"></div>
-<div class="card" id="chart"></div>
-<div class="card" id="mind"></div>
-<div class="card" id="sim"></div>
-<div class="card" id="history"></div>
-<div class="card" id="forecast"></div>
-<div class="card" id="weekday"></div>
+<div class="card" id="recovery" data-screen="recovery"></div>
+<div class="card" data-screen="market"><div class="stats" id="stats"></div></div>
+<div class="card" id="detail" data-screen="market"></div>
+<div class="card" id="chart" data-screen="trend"></div>
+<div class="card" id="mind" data-screen="mind"></div>
+<div class="card" id="sim" data-screen="sim"></div>
+<div class="card" id="history" data-screen="records"></div>
+<div class="card" id="forecast" data-screen="trend"></div>
+<div class="card" id="weekday" data-screen="records"></div>
 
-<p class="note">한국 시간 기준 매일 아침 자동 갱신 (미국 날짜로 표시). 데이터: Massive 무료 플랜.
+<p class="note" data-screen="home">한국 시간 기준 매일 아침 자동 갱신 (미국 날짜로 표시). 데이터: Massive 무료 플랜.
   투자 판단은 본인 책임이에요.</p>
 
 <script>
@@ -187,7 +214,7 @@ async function load() {
 }
 
 function render() {
-  computeRecovery(); renderCalendar(); renderRecovery(); renderStats(); renderDetail(); renderMind(); renderSim(); renderChart(); renderHistory(); renderForecast(); renderWeekday();
+  computeRecovery(); renderCalendar(); renderRecovery(); renderStats(); renderDetail(); renderMind(); renderSim(); renderChart(); renderHistory(); renderForecast(); renderWeekday(); showScreen();
 }
 
 // ---------- 내 심리 기록 (이 휴대폰 브라우저에만 저장) ----------
@@ -396,7 +423,7 @@ function renderRecovery() {
     <div class="sub">${hours} (본장 시작 후 1시간). ${REC.recStart.slice(5).replace("-", "/")}부터 시작.</div>
     <div class="sub">정상 복귀 조건: 기록 ${RULE.recDays}일 중 계획 준수 ${RULE.recPlanOk}일 이상 + 실패점 ≤ 성공점 · 지금 기록 ${REC.rc.n}일, 계획 준수 ${REC.rc.plan}일, 성공점 ${REC.rc.wins} / 실패점 ${REC.rc.losses}</div>`;
   else html = `<div class="rec-head">✅ 평소 매매</div><div class="sub">변곡점(함정장 🪤 또는 배드 🐰)이 생기면 ${RULE.rest}거래일 쉼 모드로 바뀌어요.${tr ? ` 최근 변곡점: ${tr}.` : ""}</div>`;
-  el.innerHTML = html + `<div class="note" style="margin-top:6px">달력: ⚠ 변곡점 · 💤 쉼 · 🌱 회복 매매</div>`;
+  el.innerHTML = html + `<div class="note" style="margin-top:6px">달력 날짜 옆: 💤 쉼 · 🌱 회복 매매 (변곡점은 🪤·🐰 표시)</div>`;
 }
 
 // ---------- 공백기 시뮬레이터 ----------
@@ -448,6 +475,83 @@ function renderSim() {
   });
 }
 
+// ---------- 앱 화면: 마인드맵 홈 → 오늘 루틴 4단계 → 완성 ----------
+const STEPS = [
+  { id: "market", title: "오늘 장" },
+  { id: "recovery", title: "회복 모드" },
+  { id: "mind", title: "심리 기록" },
+  { id: "sim", title: "시뮬레이터" },
+];
+const SIDE = [{ id: "trend", title: "흐름 그래프" }, { id: "records", title: "대장 기록" }];
+const RKEY = "leader-routine-v1";
+let ROUT = {};
+try { ROUT = JSON.parse(localStorage.getItem(RKEY) || "{}") || {}; } catch (e) { ROUT = {}; }
+const kstDay = () => { const d = new Date(); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; };
+function markVisit(id) { const k = kstDay(); ROUT[k] = ROUT[k] || {}; if (!ROUT[k][id]) { ROUT[k][id] = 1; try { localStorage.setItem(RKEY, JSON.stringify(ROUT)); } catch (e) {} } }
+function simTarget() { const keys = Object.keys(SIM.candidates || {}).sort(); return keys.filter(k => !(k in (SIM.results || {}))).slice(-1)[0]; }
+function stepDone(id) {
+  const v = ROUT[kstDay()] || {}, last = days_last();
+  if (id === "mind") return !!(last && MIND[last]);
+  if (id === "sim") { const t = simTarget(); const n = t ? Object.keys(PRED[t] || {}).length : 0; return n > 0 || (!!v.sim && !(t && (SIM.candidates[t] || []).length)); }
+  return !!v[id];
+}
+function stepInfo(id) {
+  const last = (DATA.days || []).filter(d => d.status !== "holiday").slice(-1)[0];
+  if (id === "market") {
+    if (!last) return "데이터 없음";
+    const v = last.status === "ok" ? VERDICT[last.verdict] : VERDICT[last.status];
+    return `${last.date.slice(5).replace("-", "/")} ${v}${trapInfo(last)?.hot ? " 🪤" : ""}${last.bad ? " 🐰" : ""}${last.super ? " S" : ""}`;
+  }
+  if (id === "recovery") return REC.state === "rest" ? `😴 쉼 D-${REC.restLeft}` : REC.state === "waiting" ? `⏳ 신호 ${(REC.sig || []).filter(x => x.ok).length}/4` : REC.state === "recovery" ? "🌱 회복 매매" : "✅ 평소 매매";
+  if (id === "mind") { const m = last && MIND[last.date]; return m ? `✓ 믿음 ${m.belief}` : "기록 전"; }
+  if (id === "sim") { const t = simTarget(); const n = t ? (SIM.candidates[t] || []).length : 0, k = t ? Object.keys(PRED[t] || {}).length : 0; return t ? `후보 ${n} · 예측 ${k}` : "후보 준비 중"; }
+  if (id === "trend") { const ds = (DATA.days || []).filter(d => d.status === "ok" || d.status === "no_leader"); const a = ds.slice(-5).reduce((x, d) => x + (d.mad_count || 0), 0), b = ds.slice(-10, -5).reduce((x, d) => x + (d.mad_count || 0), 0); return `미친 토끼 ${a > b ? "↗ 늘어남" : a < b ? "↘ 줄어듦" : "→ 비슷"}`; }
+  if (id === "records") { const m = monthDays(); return `이번 달 슈퍼 ${m.filter(d => d.super).length}일`; }
+  return "";
+}
+function renderHome() {
+  const el = document.getElementById("home");
+  const done = STEPS.map(x => stepDone(x.id)), nDone = done.filter(Boolean).length, next = STEPS[done.indexOf(false)];
+  const complete = nDone === STEPS.length;
+  // 좌표는 360 x 470 기준
+  const pos = { market: [180, 62], recovery: [298, 178], mind: [276, 352], sim: [84, 352], trend: [60, 178], records: [180, 432] };
+  const hub = [180, 232];
+  const pct = ([x, y]) => `left:${x / 360 * 100}%;top:${y / 470 * 100}%`;
+  const spoke = id => `<line x1="${hub[0]}" y1="${hub[1]}" x2="${pos[id][0]}" y2="${pos[id][1]}" stroke="var(--line)" stroke-width="1.5" stroke-dasharray="3 4"/>`;
+  const order = ["market", "recovery", "mind", "sim"];
+  const arc = (a, b, i) => { const [x1, y1] = pos[a], [x2, y2] = pos[b]; const mx = (x1 + x2) / 2, my = (y1 + y2) / 2, dx = mx - hub[0], dy = my - hub[1], k = 0.35;
+    const cx = mx + dx * k, cy = my + dy * k; const ok = done[i];
+    return `<path d="M${x1} ${y1} Q${cx} ${cy} ${x2} ${y2}" fill="none" stroke="${ok ? "var(--good)" : "var(--mind)"}" stroke-width="2.5" stroke-linecap="round" opacity="${ok ? 1 : .55}" marker-end="url(#${ok ? "hm-arrow-ok" : "hm-arrow"})"/>`; };
+  const lastArc = `<path d="M${pos.sim[0]} ${pos.sim[1]} Q${hub[0] - 70} ${hub[1] + 40} ${hub[0] - 48} ${hub[1] + 30}" fill="none" stroke="${complete ? "var(--good)" : "var(--mind)"}" stroke-width="2.5" stroke-linecap="round" opacity="${complete ? 1 : .55}" marker-end="url(#${complete ? "hm-arrow-ok" : "hm-arrow"})"/>`;
+  const svg = `<svg viewBox="0 0 360 470" preserveAspectRatio="none" aria-hidden="true"><defs><marker id="hm-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--mind)"/></marker><marker id="hm-arrow-ok" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--good)"/></marker></defs>
+    ${[...order, "trend", "records"].map(spoke).join("")}${arc("market", "recovery", 0)}${arc("recovery", "mind", 1)}${arc("mind", "sim", 2)}${lastArc}</svg>`;
+  const stepBtn = (st, i) => `<button class="node step ${done[i] ? "done" : ""} ${next && next.id === st.id ? "next" : ""}" data-n="${i + 1}" data-go="${st.id}" style="${pct(pos[st.id])}"><b>${st.id === "sim" && REC.state === "rest" ? "시뮬 연습" : st.title}</b><small>${stepInfo(st.id)}</small></button>`;
+  const sideBtn = st => `<button class="node side" data-go="${st.id}" style="${pct(pos[st.id])}"><b>${st.title}</b><small>${stepInfo(st.id)}</small></button>`;
+  const hubHtml = `<div class="hub ${complete ? "complete" : ""}" style="${pct(hub)}">${complete ? `<b>오늘 완성</b><span>✅ 4/4</span><small style="color:var(--muted)">내일 또 만나요</small>` : `<b>오늘 루틴</b><span>${nDone}/4</span><small style="color:var(--muted)">다음: ${next.title}</small>`}</div>`;
+  el.innerHTML = `<div class="card" style="padding-bottom:6px">
+      <div style="display:flex;justify-content:space-between;align-items:baseline"><h2 style="margin:0">오늘의 흐름</h2><span class="note">${kstDay().slice(5).replace("-", "/")} 한국</span></div>
+      <div class="prog"><i style="width:${nDone / 4 * 100}%"></i></div>
+      <div class="map">${svg}${STEPS.map(stepBtn).join("")}${SIDE.map(sideBtn).join("")}${hubHtml}</div>
+      ${complete ? "" : `<button class="btn pri" style="width:100%" data-go="${next.id}">${next.title}부터 시작 →</button>`}
+    </div>`;
+  el.querySelectorAll("[data-go]").forEach(b => b.onclick = () => go(b.dataset.go));
+}
+const TITLES = { market: "① 오늘 장", recovery: "② 회복 모드", mind: "③ 심리 기록", sim: "④ 시뮬레이터", trend: "흐름 그래프", records: "대장 기록" };
+function go(id) { location.hash = id === "home" ? "" : id; showScreen(); window.scrollTo(0, 0); }
+function showScreen() {
+  const id = (location.hash || "").slice(1) || "home";
+  document.querySelectorAll("[data-screen]").forEach(e => e.classList.toggle("on", e.dataset.screen === id));
+  const bar = document.getElementById("bar");
+  if (id === "home") { bar.classList.remove("on"); renderHome(); return; }
+  markVisit(id);
+  const i = STEPS.findIndex(x => x.id === id);
+  const nx = i >= 0 && i < STEPS.length - 1 ? STEPS[i + 1] : null;
+  bar.innerHTML = `<button data-go="home">← 홈</button><div class="ttl">${TITLES[id] || ""}</div>${nx ? `<button class="nx" data-go="${nx.id}">다음 →</button>` : `<button class="nx" data-go="home">${i >= 0 ? "완성 확인" : "홈"}</button>`}`;
+  bar.classList.add("on");
+  bar.querySelectorAll("[data-go]").forEach(b => b.onclick = () => go(b.dataset.go));
+}
+window.addEventListener("hashchange", showScreen);
+
 function trapInfo(rec) {
   // 함정장: 그날 함정 포인트가 최근 20거래일 평균의 1.5배 이상이면서 3점 이상
   if (!rec || rec.trap_points == null) return null;
@@ -480,7 +584,7 @@ function renderCalendar() {
     }
     const el = document.createElement("div");
     el.className = `day ${cls} ${rec && rec.super ? "super" : ""} ${isUltraDay(rec) ? "ultra" : ""} ${key === today ? "today" : ""} ${key === selected ? "sel" : ""}`;
-    el.innerHTML = `<span class="n">${d}</span>${rec && rec.bad ? '<span class="rb">🐰</span>' : ''}${rec && rec.mad_count ? '<span class="mb">⚡</span>' : ''}${isUltraDay(rec) ? '<span class="rb" style="right:auto;left:22px">★</span>' : ''}${trapInfo(rec)?.hot ? '<span class="rb" style="top:auto;bottom:16px;right:3px">🪤</span>' : ''}${MIND[key] ? '<span class="md"></span>' : ''}${REC.marks[key] ? `<span class="rs">${REC.marks[key]}</span>` : ''}<span class="tag">${tag}</span>`;
+    el.innerHTML = `<span class="n">${d}${REC.marks[key] && REC.marks[key] !== "⚠" ? `<small style="font-size:9px;margin-left:1px">${REC.marks[key]}</small>` : ""}</span>${rec && rec.bad ? '<span class="rb">🐰</span>' : ''}${rec && rec.mad_count ? '<span class="mb">⚡</span>' : ''}${isUltraDay(rec) ? '<span class="rb" style="right:auto;left:22px">★</span>' : ''}${trapInfo(rec)?.hot ? '<span class="rb" style="top:auto;bottom:16px;right:3px">🪤</span>' : ''}${MIND[key] ? '<span class="md"></span>' : ''}<span class="tag">${tag}</span>`;
     if (rec) el.onclick = () => { selected = key; render(); };
     g.appendChild(el);
   }
