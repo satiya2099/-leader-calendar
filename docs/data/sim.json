@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07T18:29-05:00",
+ "updated": "2026-12-07T21:59-05:00",
  "candidates": {
   "2026-12-07": [
    {
@@ -317,6 +317,18 @@
     "warn": false
    },
    {
+    "ticker": "VEEA",
+    "category": "뉴스 재료",
+    "title": "Veea and NovaGen Longevity Sign Definitive Share Exchange Agreement",
+    "url": "https://www.globenewswire.com/news-release/2026/12/07/3416824/0/en/veea-and-novagen-longevity-sign-definitive-share-exchange-agreement.html",
+    "source": "뉴스",
+    "time": "2026-12-07T20:50:00Z",
+    "last_close": 7.19,
+    "last_change": 25.0,
+    "volume": 17358963,
+    "warn": false
+   },
+   {
     "ticker": "FGL",
     "category": "뉴스 재료",
     "title": "Founder Group Accelerates Solar Asset Ownership Strategy with Proposed US$100 Million Investment Program",
@@ -461,18 +473,6 @@
     "warn": false
    },
    {
-    "ticker": "LKQ",
-    "category": "뉴스 재료",
-    "title": "LKQ Investor News: If You Have Suffered Losses in LKQ Corporation, You Are Encouraged to Contact The Rosen Law Firm About Your Rights",
-    "url": "https://www.globenewswire.com/news-release/2026/12/07/3416012/673/en/lkq-investor-news-if-you-have-suffered-losses-in-lkq-corporation-you-are-encouraged-to-contact-the-rosen-law-firm-about-your-rights.html",
-    "source": "뉴스",
-    "time": "2026-12-07T00:19:00Z",
-    "last_close": 19.24,
-    "last_change": -1.4,
-    "volume": 2014535,
-    "warn": false
-   },
-   {
     "ticker": "RETO",
     "category": "주의",
     "title": "Univest Securities, LLC Announces Closing of Approximately $10.0 Million Registered Direct Offering for its Client ReTo Eco-Solutions, Inc. (NASDAQ: RETO)",
@@ -522,5 +522,108 @@
    }
   ]
  },
- "results": {}
+ "results": {
+  "2026-12-07": {
+   "RDY": {
+    "max": 2.9,
+    "close": 2.2,
+    "volume": 3506236
+   },
+   "JFIN": {
+    "max": 3.6,
+    "close": -6.8,
+    "volume": 15407
+   },
+   "MIRA": {
+    "max": 3.7,
+    "close": -4.6,
+    "volume": 11987813
+   },
+   "RGTI": {
+    "max": 7.4,
+    "close": 1.9,
+    "volume": 26073651
+   },
+   "FGL": {
+    "max": -35.8,
+    "close": -54.3,
+    "volume": 4896233
+   },
+   "CRML": {
+    "max": -2.0,
+    "close": -13.0,
+    "volume": 13537803
+   },
+   "OKLO": {
+    "max": -1.7,
+    "close": -6.3,
+    "volume": 9498177
+   },
+   "RZLV": {
+    "max": -3.3,
+    "close": -13.3,
+    "volume": 13699286
+   },
+   "MFG": {
+    "max": -2.7,
+    "close": -3.4,
+    "volume": 6197552
+   },
+   "NWG": {
+    "max": 1.1,
+    "close": 0.5,
+    "volume": 6379595
+   },
+   "TSHA": {
+    "max": -0.4,
+    "close": -0.7,
+    "volume": 3351488
+   },
+   "ZENA": {
+    "max": 31.8,
+    "close": 13.2,
+    "volume": 6144286
+   },
+   "FUN": {
+    "max": 2.5,
+    "close": -6.9,
+    "volume": 1809746
+   },
+   "CDNL": {
+    "max": -0.2,
+    "close": -6.7,
+    "volume": 1489093
+   },
+   "NTHI": {
+    "max": 75.4,
+    "close": -3.5,
+    "volume": 11355937
+   },
+   "KLRS": {
+    "max": 5.8,
+    "close": -8.9,
+    "volume": 175251
+   },
+   "EGG": {
+    "max": 0.8,
+    "close": 0.0,
+    "volume": 243204
+   },
+   "WQEY": {
+    "max": -0.2,
+    "close": -9.3,
+    "volume": 243473
+   },
+   "APRE": {
+    "max": 8.8,
+    "close": -5.5,
+    "volume": 28000
+   },
+   "QNTM": {
+    "max": 13.8,
+    "close": 4.6,
+    "volume": 160587
+   }
+  }
+ }
 }

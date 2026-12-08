@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05T04:27-05:00",
+ "updated": "2026-12-07T21:59-05:00",
  "config": {
   "price_min": 0.01,
   "price_max": 20.0,
@@ -2926,6 +2926,281 @@
    "mad_count": 3,
    "rvol_days_available": 33,
    "rabbit_avg": 2.38,
+   "bad": true
+  },
+  {
+   "date": "2026-12-07",
+   "status": "ok",
+   "super": false,
+   "ultra": false,
+   "trap_points": 24,
+   "verdict": "good",
+   "best": "WFF",
+   "leaders": [
+    {
+     "ticker": "WFF",
+     "name": "WF Holding Limited Ordinary Shares",
+     "prev_close": 0.7151,
+     "reg_price": 1.71,
+     "pre_gain": 139.1,
+     "pre_volume": 33275791,
+     "pre_dollar": 41681619,
+     "rvol": 43.4,
+     "shares": 2514797,
+     "hold_min": 374,
+     "points": 34,
+     "fake_breaks": 4,
+     "fake_times": [
+      "04:49",
+      "09:23",
+      "09:43",
+      "11:11"
+     ],
+     "halts": 38,
+     "halt_dumps": 14,
+     "halt_times": [
+      "09:43",
+      "10:38",
+      "11:17",
+      "11:22",
+      "11:28",
+      "11:33",
+      "11:46",
+      "11:52"
+     ],
+     "open_fade": 16.4,
+     "open_fade_trap": true,
+     "trap_points": 19,
+     "max_gain": 297.1,
+     "close_gain": 21.8,
+     "passes": 3,
+     "verdict": "good",
+     "rabbit": false,
+     "source": "장전+장중",
+     "mad": false,
+     "grade": "leader"
+    },
+    {
+     "ticker": "POAS",
+     "name": "Phaos Technology Holdings (Cayman) Limited",
+     "prev_close": 1.46,
+     "reg_price": 2.6902,
+     "pre_gain": 84.3,
+     "pre_volume": 34383773,
+     "pre_dollar": 89303171,
+     "rvol": 11.8,
+     "shares": 1096458,
+     "hold_min": 250,
+     "points": 4,
+     "fake_breaks": 4,
+     "fake_times": [
+      "06:30",
+      "06:35",
+      "06:39",
+      "06:54"
+     ],
+     "halts": 0,
+     "halt_dumps": 0,
+     "halt_times": [],
+     "open_fade": 14.5,
+     "open_fade_trap": false,
+     "trap_points": 4,
+     "max_gain": 160.3,
+     "close_gain": 63.0,
+     "passes": 3,
+     "verdict": "good",
+     "rabbit": true,
+     "source": "장전",
+     "mad": false,
+     "grade": "candidate"
+    },
+    {
+     "ticker": "TWG",
+     "name": "Top Wealth Group Holding Limited Class A Ordinary Shares",
+     "prev_close": 1.7,
+     "reg_price": 2.83,
+     "pre_gain": 66.5,
+     "pre_volume": 19084968,
+     "pre_dollar": 60963156,
+     "rvol": 7.9,
+     "shares": 627465,
+     "hold_min": 156,
+     "points": 5,
+     "fake_breaks": 1,
+     "fake_times": [
+      "04:02"
+     ],
+     "halts": 0,
+     "halt_dumps": 0,
+     "halt_times": [],
+     "open_fade": 11.0,
+     "open_fade_trap": false,
+     "trap_points": 1,
+     "max_gain": 118.8,
+     "close_gain": 74.7,
+     "passes": 3,
+     "verdict": "good",
+     "rabbit": false,
+     "source": "장전",
+     "mad": false,
+     "grade": "candidate"
+    },
+    {
+     "ticker": "ELRY",
+     "name": "Elroy Air, Inc. Common Stock",
+     "prev_close": 3.9,
+     "reg_price": 3.83,
+     "pre_gain": -1.8,
+     "pre_volume": 8952,
+     "pre_dollar": 35195,
+     "rvol": 13.7,
+     "shares": 93084783,
+     "hold_min": 138,
+     "points": 12,
+     "fake_breaks": 1,
+     "fake_times": [
+      "12:45"
+     ],
+     "halts": 31,
+     "halt_dumps": 4,
+     "halt_times": [
+      "14:02",
+      "14:13",
+      "14:35",
+      "14:50"
+     ],
+     "open_fade": 5.4,
+     "open_fade_trap": false,
+     "trap_points": 5,
+     "max_gain": 215.1,
+     "close_gain": 38.5,
+     "passes": 3,
+     "verdict": "good",
+     "rabbit": false,
+     "source": "장중",
+     "mad": false,
+     "grade": "leader"
+    },
+    {
+     "ticker": "ZYN",
+     "name": "PTL LTD Class A Ordinary Shares",
+     "prev_close": 0.2464,
+     "reg_price": 0.3564,
+     "pre_gain": 44.6,
+     "pre_volume": 105486544,
+     "pre_dollar": 46926197,
+     "rvol": 67.9,
+     "shares": 6281122,
+     "hold_min": 14,
+     "points": 7,
+     "fake_breaks": 4,
+     "fake_times": [
+      "05:19",
+      "05:22",
+      "05:45",
+      "05:49"
+     ],
+     "halts": 0,
+     "halt_dumps": 0,
+     "halt_times": [],
+     "open_fade": 6.1,
+     "open_fade_trap": false,
+     "trap_points": 4,
+     "max_gain": 167.9,
+     "close_gain": 33.8,
+     "passes": 2,
+     "verdict": "normal",
+     "rabbit": true,
+     "source": "장중",
+     "mad": false,
+     "grade": "candidate"
+    }
+   ],
+   "candidates": 24,
+   "rabbits": [
+    {
+     "ticker": "SXTC",
+     "peak_gain": 115.7,
+     "peak_time": "07:58",
+     "drop": 97.7,
+     "bottom_time": "17:08"
+    },
+    {
+     "ticker": "PPBT",
+     "peak_gain": 118.0,
+     "peak_time": "07:16",
+     "drop": 72.5,
+     "bottom_time": "15:15"
+    },
+    {
+     "ticker": "ZYN",
+     "peak_gain": 167.9,
+     "peak_time": "05:50",
+     "drop": 54.3,
+     "bottom_time": "07:55"
+    },
+    {
+     "ticker": "POAS",
+     "peak_gain": 160.3,
+     "peak_time": "06:54",
+     "drop": 53.4,
+     "bottom_time": "14:38"
+    },
+    {
+     "ticker": "NTHI",
+     "peak_gain": 75.4,
+     "peak_time": "09:37",
+     "drop": 51.3,
+     "bottom_time": "10:25"
+    }
+   ],
+   "rabbit_count": 5,
+   "rabbit_base": 25,
+   "mad_rabbits": [
+    {
+     "ticker": "CHGA",
+     "start_time": "09:01",
+     "spike": 36.2,
+     "top_time": "09:06",
+     "top_gain": 55.0,
+     "crash_time": "09:12",
+     "crash_gain": -6.8,
+     "minutes": 6
+    },
+    {
+     "ticker": "NTHI",
+     "start_time": "07:32",
+     "spike": 39.0,
+     "top_time": "07:33",
+     "top_gain": -1.5,
+     "crash_time": "07:35",
+     "crash_gain": -7.0,
+     "minutes": 2
+    },
+    {
+     "ticker": "FFAI",
+     "start_time": "10:03",
+     "spike": 30.1,
+     "top_time": "10:08",
+     "top_gain": 48.8,
+     "crash_time": "10:23",
+     "crash_gain": -8.0,
+     "minutes": 15
+    },
+    {
+     "ticker": "PPBT",
+     "start_time": "15:15",
+     "spike": 38.3,
+     "top_time": "15:16",
+     "top_gain": -17.0,
+     "crash_time": "15:21",
+     "crash_gain": -17.0,
+     "minutes": 5
+    }
+   ],
+   "mad_count": 4,
+   "rvol_days_available": 34,
+   "rabbit_avg": 2.5,
    "bad": true
   }
  ]
