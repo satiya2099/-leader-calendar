@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08T22:05-05:00",
+ "updated": "2026-12-09T18:34-05:00",
  "candidates": {
   "2026-12-07": [
    {
@@ -820,6 +820,260 @@
     "last_close": 5.54,
     "last_change": 4.5,
     "volume": 37271,
+    "warn": true
+   }
+  ],
+  "2026-12-10": [
+   {
+    "ticker": "MRKR",
+    "category": "임상·FDA",
+    "title": "Marker Therapeutics Reports Positive Clinical Activity and Durability of Response in Phase 1 APOLLO Study of Neldaleucel (MT-601) in Lymphoma",
+    "url": "https://www.globenewswire.com/news-release/2026/12/08/3417044/0/en/marker-therapeutics-reports-positive-clinical-activity-and-durability-of-response-in-phase-1-apollo-study-of-neldaleucel-mt-601-in-lymphoma.html",
+    "source": "뉴스",
+    "time": "2026-12-08T12:00:00Z",
+    "last_close": 0.9131,
+    "last_change": -13.5,
+    "volume": 577952,
+    "warn": false
+   },
+   {
+    "ticker": "BSEM",
+    "category": "임상·FDA",
+    "title": "BioStem Technologies Announces Positive Top-Line Results from Multicenter Randomized Controlled Trial of BioRetain® Placental Allograft in Venous Leg Ulcers",
+    "url": "https://www.globenewswire.com/news-release/2026/12/09/3418081/0/en/biostem-technologies-announces-positive-top-line-results-from-multicenter-randomized-controlled-trial-of-bioretain-placental-allograft-in-venous-leg-ulcers.html",
+    "source": "뉴스",
+    "time": "2026-12-09T12:00:00Z",
+    "last_close": 0.691,
+    "last_change": -1.3,
+    "volume": 130419,
+    "warn": false
+   },
+   {
+    "ticker": "YQ",
+    "category": "공시·실적",
+    "title": "17 Education & Technology Group Inc. Announces Third Quarter 2026 Unaudited Financial Results",
+    "url": "https://www.globenewswire.com/news-release/2026/12/08/3417825/0/en/17-education-technology-group-inc-announces-third-quarter-2026-unaudited-financial-results.html",
+    "source": "뉴스",
+    "time": "2026-12-08T22:00:00Z",
+    "last_close": 2.9,
+    "last_change": 9.4,
+    "volume": 11928,
+    "warn": false
+   },
+   {
+    "ticker": "DPU",
+    "category": "뉴스 재료",
+    "title": "Nexpu Announces Resale Contract for 15,000 TK-D2C Robots",
+    "url": "https://www.globenewswire.com/news-release/2026/12/08/3416975/0/en/nexpu-announces-resale-contract-for-15-000-tk-d2c-robots.html",
+    "source": "뉴스",
+    "time": "2026-12-08T10:00:00Z",
+    "last_close": 0.9545,
+    "last_change": 3.7,
+    "volume": 17996238,
+    "warn": false
+   },
+   {
+    "ticker": "CNH",
+    "category": "뉴스 재료",
+    "title": "CNH Names Alvaro Pacini President, Latin America",
+    "url": "https://www.globenewswire.com/news-release/2026/12/09/3418518/0/en/cnh-names-alvaro-pacini-president-latin-america.html",
+    "source": "뉴스",
+    "time": "2026-12-09T16:00:00Z",
+    "last_close": 11.73,
+    "last_change": -1.2,
+    "volume": 13734652,
+    "warn": false
+   },
+   {
+    "ticker": "PTON",
+    "category": "뉴스 재료",
+    "title": "Signia Hilton Indianapolis Opens, Marking the Brand’s Midwest Debut and Transforming the City Skyline",
+    "url": "https://www.globenewswire.com/news-release/2026/12/09/3418688/0/en/signia-hilton-indianapolis-opens-marking-the-brand-s-midwest-debut-and-transforming-the-city-skyline.html",
+    "source": "뉴스",
+    "time": "2026-12-09T20:00:00Z",
+    "last_close": 5.51,
+    "last_change": -2.3,
+    "volume": 9748490,
+    "warn": false
+   },
+   {
+    "ticker": "XRX",
+    "category": "뉴스 재료",
+    "title": "Xerox Investor News: If You Have Suffered Losses in Xerox Holdings Corporation (NASDAQ: XRX), You Are Encouraged to Contact The Rosen Law Firm About Your Rights",
+    "url": "https://www.globenewswire.com/news-release/2026/12/09/3418778/673/en/xerox-investor-news-if-you-have-suffered-losses-in-xerox-holdings-corporation-nasdaq-xrx-you-are-encouraged-to-contact-the-rosen-law-firm-about-your-rights.html",
+    "source": "뉴스",
+    "time": "2026-12-09T22:20:00Z",
+    "last_close": 0.7099,
+    "last_change": -7.2,
+    "volume": 6439300,
+    "warn": false
+   },
+   {
+    "ticker": "SPCE",
+    "category": "뉴스 재료",
+    "title": "Predictor Appoints Noam Klivitzky as Chief Marketing Officer",
+    "url": "https://www.globenewswire.com/news-release/2026/12/09/3418623/0/en/predictor-appoints-noam-klivitzky-as-chief-marketing-officer.html",
+    "source": "뉴스",
+    "time": "2026-12-09T18:00:00Z",
+    "last_close": 1.24,
+    "last_change": 0.8,
+    "volume": 5750433,
+    "warn": false
+   },
+   {
+    "ticker": "OLMA",
+    "category": "뉴스 재료",
+    "title": "Olema Oncology Announces Data Highlighting Advancement of Palazestrant and OP-3136 Programs at the 2026 San Antonio Breast Cancer Symposium",
+    "url": "https://www.globenewswire.com/news-release/2026/12/08/3417640/0/en/olema-oncology-announces-data-highlighting-advancement-of-palazestrant-and-op-3136-programs-at-the-2026-san-antonio-breast-cancer-symposium.html",
+    "source": "뉴스",
+    "time": "2026-12-08T17:00:00Z",
+    "last_close": 8.88,
+    "last_change": -6.8,
+    "volume": 2651149,
+    "warn": false
+   },
+   {
+    "ticker": "AREC",
+    "category": "뉴스 재료",
+    "title": "American Resources Investor News: If You Have Suffered Losses in American Resources Corporation (NASDAQ: AREC), You Are Encouraged to Contact The Rosen Law Firm About Your Rights",
+    "url": "https://www.globenewswire.com/news-release/2026/12/09/3418700/673/en/american-resources-investor-news-if-you-have-suffered-losses-in-american-resources-corporation-nasdaq-arec-you-are-encouraged-to-contact-the-rosen-law-firm-about-your-rights.html",
+    "source": "뉴스",
+    "time": "2026-12-09T20:56:00Z",
+    "last_close": 1.45,
+    "last_change": 2.1,
+    "volume": 2208206,
+    "warn": false
+   },
+   {
+    "ticker": "IRD",
+    "category": "뉴스 재료",
+    "title": "Opus Genetics to Present at the J.P. Morgan 2027 Healthcare Conference",
+    "url": "https://www.globenewswire.com/news-release/2026/12/08/3417050/0/en/opus-genetics-to-present-at-the-j-p-morgan-2027-healthcare-conference.html",
+    "source": "뉴스",
+    "time": "2026-12-08T12:00:00Z",
+    "last_close": 4.83,
+    "last_change": -1.8,
+    "volume": 2095806,
+    "warn": false
+   },
+   {
+    "ticker": "SFD",
+    "category": "뉴스 재료",
+    "title": "Celebrate the Holidays for Less with Stop & Shop’s Feast for $40 and Entertaining Essentials",
+    "url": "https://www.globenewswire.com/news-release/2026/12/08/3417725/0/en/celebrate-the-holidays-for-less-with-stop-shop-s-feast-for-40-and-entertaining-essentials.html",
+    "source": "뉴스",
+    "time": "2026-12-08T19:40:00Z",
+    "last_close": 18.84,
+    "last_change": 1.2,
+    "volume": 1719085,
+    "warn": false
+   },
+   {
+    "ticker": "DAN",
+    "category": "뉴스 재료",
+    "title": "Yancheng Deepens Industrial Cooperation with South Korea, with Automotive and Medical Aesthetics and Wellness in Focus",
+    "url": "https://www.globenewswire.com/news-release/2026/12/08/3416973/0/en/yancheng-deepens-industrial-cooperation-with-south-korea-with-automotive-and-medical-aesthetics-and-wellness-in-focus.html",
+    "source": "뉴스",
+    "time": "2026-12-08T09:52:00Z",
+    "last_close": 19.81,
+    "last_change": -0.8,
+    "volume": 1595289,
+    "warn": false
+   },
+   {
+    "ticker": "MUX",
+    "category": "뉴스 재료",
+    "title": "Los Azules Receives Strategic Project Status from the European Union",
+    "url": "https://www.globenewswire.com/news-release/2026/12/09/3418764/37420/en/los-azules-receives-strategic-project-status-from-the-european-union.html",
+    "source": "뉴스",
+    "time": "2026-12-09T22:00:00Z",
+    "last_close": 9.99,
+    "last_change": -1.3,
+    "volume": 885343,
+    "warn": false
+   },
+   {
+    "ticker": "NUS",
+    "category": "뉴스 재료",
+    "title": "NUS Alert: Monsey Firm of Wohl & Fruchter Investigating Fairness of the Proposed Sale of Nu Skin Enterprises to Sandlot Partners",
+    "url": "https://www.globenewswire.com/news-release/2026/12/09/3418625/0/en/nus-alert-monsey-firm-of-wohl-fruchter-investigating-fairness-of-the-proposed-sale-of-nu-skin-enterprises-to-sandlot-partners.html",
+    "source": "뉴스",
+    "time": "2026-12-09T18:00:00Z",
+    "last_close": 3.61,
+    "last_change": -2.4,
+    "volume": 618207,
+    "warn": false
+   },
+   {
+    "ticker": "VRA",
+    "category": "뉴스 재료",
+    "title": "Vera Bradley Appoints Longtime Retail Executive Molly Langenstein to Board of Directors",
+    "url": "https://www.globenewswire.com/news-release/2026/12/08/3417125/17650/en/vera-bradley-appoints-longtime-retail-executive-molly-langenstein-to-board-of-directors.html",
+    "source": "뉴스",
+    "time": "2026-12-08T13:00:00Z",
+    "last_close": 4.78,
+    "last_change": -8.3,
+    "volume": 510826,
+    "warn": false
+   },
+   {
+    "ticker": "EMAT",
+    "category": "뉴스 재료",
+    "title": "LECTRA : Déclaration mensuelle du nombre total d'actions et de droits de vote composant le capital social (au 30 novembre 2026)",
+    "url": "https://www.globenewswire.com/news-release/2026/12/09/3418576/0/fr/lectra-d%C3%A9claration-mensuelle-du-nombre-total-d-actions-et-de-droits-de-vote-composant-le-capital-social-au-30-novembre-2026.html",
+    "source": "뉴스",
+    "time": "2026-12-09T17:00:00Z",
+    "last_close": 0.7682,
+    "last_change": -8.7,
+    "volume": 382601,
+    "warn": false
+   },
+   {
+    "ticker": "SILO",
+    "category": "뉴스 재료",
+    "title": "Silo Pharma Secures New U.S. Patent for Lead PTSD Drug Candidate SPC-15, Expanding Intellectual Property Protection",
+    "url": "https://www.globenewswire.com/news-release/2026/12/08/3417596/0/en/silo-pharma-secures-new-u-s-patent-for-lead-ptsd-drug-candidate-spc-15-expanding-intellectual-property-protection.html",
+    "source": "뉴스",
+    "time": "2026-12-08T16:00:00Z",
+    "last_close": 2.25,
+    "last_change": 13.6,
+    "volume": 371030,
+    "warn": false
+   },
+   {
+    "ticker": "WFF",
+    "category": "주의",
+    "title": "Univest Securities, LLC Announces Closing of $8 Million Registered Direct Offering for its Client WF Holding Limited (NASDAQ: WFF)",
+    "url": "https://www.globenewswire.com/news-release/2026/12/09/3418780/0/en/univest-securities-llc-announces-closing-of-8-million-registered-direct-offering-for-its-client-wf-holding-limited-nasdaq-wff.html",
+    "source": "뉴스",
+    "time": "2026-12-09T22:30:00Z",
+    "last_close": 0.19,
+    "last_change": 16.6,
+    "volume": 94630181,
+    "warn": true
+   },
+   {
+    "ticker": "RUBI",
+    "category": "주의",
+    "title": "Rubico Inc. Announces Pricing of $3.0 Million Underwritten Offering",
+    "url": "https://www.globenewswire.com/news-release/2026/12/08/3417251/0/en/rubico-inc-announces-pricing-of-3-0-million-underwritten-offering.html",
+    "source": "뉴스",
+    "time": "2026-12-08T14:00:00Z",
+    "last_close": 0.085,
+    "last_change": -9.3,
+    "volume": 20416898,
+    "warn": true
+   },
+   {
+    "ticker": "BZ",
+    "category": "주의",
+    "title": "KANZHUN LIMITED Announces Proposed Offering of Approximately US$480 Million Convertible Senior Notes and Up to Approximately US$190 Million Concurrent Delta Repurchase",
+    "url": "https://www.globenewswire.com/news-release/2026/12/08/3416957/0/en/kanzhun-limited-announces-proposed-offering-of-approximately-us-480-million-convertible-senior-notes-and-up-to-approximately-us-190-million-concurrent-delta-repurchase.html",
+    "source": "뉴스",
+    "time": "2026-12-08T09:00:00Z",
+    "last_close": 14.75,
+    "last_change": 4.2,
+    "volume": 5796713,
     "warn": true
    }
   ]
