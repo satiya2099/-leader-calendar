@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08T22:05-05:00",
+ "updated": "2026-12-09T22:41-05:00",
  "config": {
   "price_min": 0.01,
   "price_max": 20.0,
@@ -3405,6 +3405,251 @@
    "rvol_days_available": 35,
    "rabbit_avg": 2.67,
    "bad": false
+  },
+  {
+   "date": "2026-12-09",
+   "status": "ok",
+   "super": true,
+   "ultra": false,
+   "trap_points": 19,
+   "verdict": "good",
+   "best": "FAMI",
+   "leaders": [
+    {
+     "ticker": "CODX",
+     "name": "Co-Diagnostics, Inc. Common Stock",
+     "prev_close": 1.15,
+     "reg_price": 2.67,
+     "pre_gain": 132.2,
+     "pre_volume": 17879840,
+     "pre_dollar": 50454356,
+     "rvol": 241.6,
+     "shares": 521779,
+     "hold_min": 114,
+     "points": 19,
+     "fake_breaks": 2,
+     "fake_times": [
+      "09:08",
+      "09:12"
+     ],
+     "halts": 1,
+     "halt_dumps": 1,
+     "halt_times": [
+      "09:37"
+     ],
+     "open_fade": 39.3,
+     "open_fade_trap": true,
+     "trap_points": 4,
+     "max_gain": 215.6,
+     "close_gain": -2.6,
+     "passes": 2,
+     "verdict": "normal",
+     "rabbit": true,
+     "source": "장전+장중",
+     "mad": false,
+     "grade": "leader"
+    },
+    {
+     "ticker": "MOBX",
+     "name": "Mobix Labs, Inc. Class A Common Stock",
+     "prev_close": 0.9354,
+     "reg_price": 1.58,
+     "pre_gain": 68.9,
+     "pre_volume": 62851345,
+     "pre_dollar": 98649191,
+     "rvol": 703.7,
+     "shares": 3378082,
+     "hold_min": 386,
+     "points": 6,
+     "fake_breaks": 2,
+     "fake_times": [
+      "07:04",
+      "08:24"
+     ],
+     "halts": 0,
+     "halt_dumps": 0,
+     "halt_times": [],
+     "open_fade": 8.2,
+     "open_fade_trap": false,
+     "trap_points": 2,
+     "max_gain": 119.2,
+     "close_gain": 119.2,
+     "passes": 3,
+     "verdict": "good",
+     "rabbit": false,
+     "source": "장전",
+     "mad": false,
+     "grade": "candidate"
+    },
+    {
+     "ticker": "HUBC",
+     "name": "Hub Cyber Security Ltd. Ordinary Shares",
+     "prev_close": 0.5511,
+     "reg_price": 0.821,
+     "pre_gain": 49.0,
+     "pre_volume": 10943820,
+     "pre_dollar": 10971086,
+     "rvol": 41.9,
+     "shares": 964994,
+     "hold_min": 66,
+     "points": 17,
+     "fake_breaks": 2,
+     "fake_times": [
+      "09:15",
+      "09:17"
+     ],
+     "halts": 4,
+     "halt_dumps": 3,
+     "halt_times": [
+      "09:48",
+      "09:57",
+      "10:03"
+     ],
+     "open_fade": 2.6,
+     "open_fade_trap": false,
+     "trap_points": 5,
+     "max_gain": 166.7,
+     "close_gain": -2.1,
+     "passes": 2,
+     "verdict": "normal",
+     "rabbit": true,
+     "source": "장전",
+     "mad": false,
+     "grade": "candidate"
+    },
+    {
+     "ticker": "FAMI",
+     "name": "Farmmi, Inc. Class A Ordinary Shares",
+     "prev_close": 0.3791,
+     "reg_price": 0.3951,
+     "pre_gain": 4.2,
+     "pre_volume": 37291686,
+     "pre_dollar": 13624615,
+     "rvol": 15.2,
+     "shares": 5481874,
+     "hold_min": 332,
+     "points": 34,
+     "fake_breaks": 6,
+     "fake_times": [
+      "10:01",
+      "10:32",
+      "14:43",
+      "15:28",
+      "15:49",
+      "16:00"
+     ],
+     "halts": 5,
+     "halt_dumps": 1,
+     "halt_times": [
+      "15:34"
+     ],
+     "open_fade": 12.9,
+     "open_fade_trap": false,
+     "trap_points": 7,
+     "max_gain": 612.2,
+     "close_gain": -3.2,
+     "passes": 3,
+     "verdict": "good",
+     "rabbit": false,
+     "source": "장중",
+     "mad": true,
+     "grade": "super"
+    },
+    {
+     "ticker": "XHG",
+     "name": "XChange TEC.INC American Depositary Shares",
+     "prev_close": 3.21,
+     "reg_price": 4.04,
+     "pre_gain": 25.9,
+     "pre_volume": 5524471,
+     "pre_dollar": 21185714,
+     "rvol": 125.8,
+     "shares": 46604623,
+     "hold_min": 479,
+     "points": 24,
+     "fake_breaks": 3,
+     "fake_times": [
+      "08:00",
+      "13:01",
+      "15:35"
+     ],
+     "halts": 9,
+     "halt_dumps": 4,
+     "halt_times": [
+      "13:26",
+      "13:43",
+      "15:35",
+      "15:45"
+     ],
+     "open_fade": 19.3,
+     "open_fade_trap": true,
+     "trap_points": 8,
+     "max_gain": 229.9,
+     "close_gain": 143.0,
+     "passes": 3,
+     "verdict": "good",
+     "rabbit": false,
+     "source": "장중",
+     "mad": false,
+     "grade": "leader"
+    }
+   ],
+   "candidates": 25,
+   "rabbits": [
+    {
+     "ticker": "CODX",
+     "peak_gain": 215.6,
+     "peak_time": "09:14",
+     "drop": 69.7,
+     "bottom_time": "19:39"
+    },
+    {
+     "ticker": "HUBC",
+     "peak_gain": 166.7,
+     "peak_time": "09:17",
+     "drop": 65.3,
+     "bottom_time": "19:39"
+    },
+    {
+     "ticker": "GDHG",
+     "peak_gain": 100.0,
+     "peak_time": "04:02",
+     "drop": 64.3,
+     "bottom_time": "15:47"
+    },
+    {
+     "ticker": "JTAI",
+     "peak_gain": 139.9,
+     "peak_time": "04:00",
+     "drop": 61.9,
+     "bottom_time": "12:11"
+    },
+    {
+     "ticker": "AUID",
+     "peak_gain": 70.3,
+     "peak_time": "07:29",
+     "drop": 50.7,
+     "bottom_time": "15:32"
+    }
+   ],
+   "rabbit_count": 5,
+   "rabbit_base": 25,
+   "mad_rabbits": [
+    {
+     "ticker": "FAMI",
+     "start_time": "16:07",
+     "spike": 72.8,
+     "top_time": "16:08",
+     "top_gain": 89.9,
+     "crash_time": "16:13",
+     "crash_gain": -5.0,
+     "minutes": 5
+    }
+   ],
+   "mad_count": 1,
+   "rvol_days_available": 36,
+   "rabbit_avg": 2.56,
+   "bad": true
   }
  ]
 }

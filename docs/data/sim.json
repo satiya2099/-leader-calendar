@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09T18:34-05:00",
+ "updated": "2026-12-09T22:42-05:00",
  "candidates": {
   "2026-12-07": [
    {
@@ -849,6 +849,18 @@
     "warn": false
    },
    {
+    "ticker": "CULP",
+    "category": "공시·실적",
+    "title": "Culp, Inc. (CULP) Reports Break-Even Earnings for Q2",
+    "url": "https://www.zacks.com/stock/news/3043404/culp-inc-culp-reports-break-even-earnings-for-q2?cid=CS-ZC-FT-fundamental_analysis|yseop_template_4-3043404",
+    "source": "뉴스",
+    "time": "2026-12-09T21:15:02Z",
+    "last_close": 3.15,
+    "last_change": 0.6,
+    "volume": 54716,
+    "warn": false
+   },
+   {
     "ticker": "YQ",
     "category": "공시·실적",
     "title": "17 Education & Technology Group Inc. Announces Third Quarter 2026 Unaudited Financial Results",
@@ -909,6 +921,18 @@
     "warn": false
    },
    {
+    "ticker": "DKNG",
+    "category": "뉴스 재료",
+    "title": "DraftKings Inc. Investor News: If You Have Suffered Losses in DraftKings Inc. (NASDAQ: DKNG), You Are Encouraged to Contact The Rosen Law Firm About Your Rights",
+    "url": "https://www.globenewswire.com/news-release/2026/12/10/3418800/673/en/draftkings-inc-investor-news-if-you-have-suffered-losses-in-draftkings-inc-nasdaq-dkng-you-are-encouraged-to-contact-the-rosen-law-firm-about-your-rights.html",
+    "source": "뉴스",
+    "time": "2026-12-10T01:11:00Z",
+    "last_close": 17.8,
+    "last_change": -0.2,
+    "volume": 6402475,
+    "warn": false
+   },
+   {
     "ticker": "SPCE",
     "category": "뉴스 재료",
     "title": "Predictor Appoints Noam Klivitzky as Chief Marketing Officer",
@@ -918,6 +942,18 @@
     "last_close": 1.24,
     "last_change": 0.8,
     "volume": 5750433,
+    "warn": false
+   },
+   {
+    "ticker": "LKQ",
+    "category": "뉴스 재료",
+    "title": "LKQ Investor News: If You Have Suffered Losses in LKQ Corporation, You Are Encouraged to Contact The Rosen Law Firm About Your Rights",
+    "url": "https://www.globenewswire.com/news-release/2026/12/09/3418787/673/en/lkq-investor-news-if-you-have-suffered-losses-in-lkq-corporation-you-are-encouraged-to-contact-the-rosen-law-firm-about-your-rights.html",
+    "source": "뉴스",
+    "time": "2026-12-09T23:13:00Z",
+    "last_close": 19.1,
+    "last_change": 0.8,
+    "volume": 3955396,
     "warn": false
    },
    {
@@ -981,6 +1017,18 @@
     "warn": false
    },
    {
+    "ticker": "YFOR",
+    "category": "뉴스 재료",
+    "title": "YYForce (NASDAQ: YFOR) 赢得总值 264 万新加坡元的新加坡酒店两年期设施服务合同",
+    "url": "https://www.globenewswire.com/news-release/2026/12/10/3418806/0/zh-hans/yyforce-nasdaq-yfor-%E8%B5%A2%E5%BE%97%E6%80%BB%E5%80%BC-264-%E4%B8%87%E6%96%B0%E5%8A%A0%E5%9D%A1%E5%85%83%E7%9A%84%E6%96%B0%E5%8A%A0%E5%9D%A1%E9%85%92%E5%BA%97%E4%B8%A4%E5%B9%B4%E6%9C%9F%E8%AE%BE%E6%96%BD%E6%9C%8D%E5%8A%A1%E5%90%88%E5%90%8C.html",
+    "source": "뉴스",
+    "time": "2026-12-10T02:18:00Z",
+    "last_close": 0.9087,
+    "last_change": -1.6,
+    "volume": 896927,
+    "warn": false
+   },
+   {
     "ticker": "MUX",
     "category": "뉴스 재료",
     "title": "Los Azules Receives Strategic Project Status from the European Union",
@@ -993,51 +1041,15 @@
     "warn": false
    },
    {
-    "ticker": "NUS",
+    "ticker": "GLSI",
     "category": "뉴스 재료",
-    "title": "NUS Alert: Monsey Firm of Wohl & Fruchter Investigating Fairness of the Proposed Sale of Nu Skin Enterprises to Sandlot Partners",
-    "url": "https://www.globenewswire.com/news-release/2026/12/09/3418625/0/en/nus-alert-monsey-firm-of-wohl-fruchter-investigating-fairness-of-the-proposed-sale-of-nu-skin-enterprises-to-sandlot-partners.html",
+    "title": "Greenwich LifeSciences Announces SABCS 2026 Poster Presentation Showing Reduced Recurrence Rate and Well Tolerated Safety for Open Label Arm of FLAMINGO-01",
+    "url": "https://www.globenewswire.com/news-release/2026/12/09/3418041/0/en/greenwich-lifesciences-announces-sabcs-2026-poster-presentation-showing-reduced-recurrence-rate-and-well-tolerated-safety-for-open-label-arm-of-flamingo-01.html",
     "source": "뉴스",
-    "time": "2026-12-09T18:00:00Z",
-    "last_close": 3.61,
-    "last_change": -2.4,
-    "volume": 618207,
-    "warn": false
-   },
-   {
-    "ticker": "VRA",
-    "category": "뉴스 재료",
-    "title": "Vera Bradley Appoints Longtime Retail Executive Molly Langenstein to Board of Directors",
-    "url": "https://www.globenewswire.com/news-release/2026/12/08/3417125/17650/en/vera-bradley-appoints-longtime-retail-executive-molly-langenstein-to-board-of-directors.html",
-    "source": "뉴스",
-    "time": "2026-12-08T13:00:00Z",
-    "last_close": 4.78,
-    "last_change": -8.3,
-    "volume": 510826,
-    "warn": false
-   },
-   {
-    "ticker": "EMAT",
-    "category": "뉴스 재료",
-    "title": "LECTRA : Déclaration mensuelle du nombre total d'actions et de droits de vote composant le capital social (au 30 novembre 2026)",
-    "url": "https://www.globenewswire.com/news-release/2026/12/09/3418576/0/fr/lectra-d%C3%A9claration-mensuelle-du-nombre-total-d-actions-et-de-droits-de-vote-composant-le-capital-social-au-30-novembre-2026.html",
-    "source": "뉴스",
-    "time": "2026-12-09T17:00:00Z",
-    "last_close": 0.7682,
-    "last_change": -8.7,
-    "volume": 382601,
-    "warn": false
-   },
-   {
-    "ticker": "SILO",
-    "category": "뉴스 재료",
-    "title": "Silo Pharma Secures New U.S. Patent for Lead PTSD Drug Candidate SPC-15, Expanding Intellectual Property Protection",
-    "url": "https://www.globenewswire.com/news-release/2026/12/08/3417596/0/en/silo-pharma-secures-new-u-s-patent-for-lead-ptsd-drug-candidate-spc-15-expanding-intellectual-property-protection.html",
-    "source": "뉴스",
-    "time": "2026-12-08T16:00:00Z",
-    "last_close": 2.25,
-    "last_change": 13.6,
-    "volume": 371030,
+    "time": "2026-12-09T11:00:00Z",
+    "last_close": 18.02,
+    "last_change": -9.9,
+    "volume": 742073,
     "warn": false
    },
    {
@@ -1296,6 +1308,133 @@
     "max": 6.4,
     "close": 3.4,
     "volume": 37307
+   }
+  },
+  "2026-12-09": {
+   "RLAY": {
+    "max": 9.6,
+    "close": 7.8,
+    "volume": 3832712
+   },
+   "MRKR": {
+    "max": 9.5,
+    "close": 1.9,
+    "volume": 144858
+   },
+   "QXL": {
+    "max": 8.7,
+    "close": -6.5,
+    "volume": 1590052
+   },
+   "SGU": {
+    "max": 1.3,
+    "close": 0.2,
+    "volume": 27188
+   },
+   "DOYU": {
+    "max": 0.0,
+    "close": -4.4,
+    "volume": 25660
+   },
+   "YQ": {
+    "max": -3.4,
+    "close": -6.9,
+    "volume": 5423
+   },
+   "VEEA": {
+    "max": 8.4,
+    "close": 0.3,
+    "volume": 331643
+   },
+   "IQ": {
+    "max": 18.3,
+    "close": 16.9,
+    "volume": 9866767
+   },
+   "AGLT": {
+    "max": 10.6,
+    "close": 9.8,
+    "volume": 2858471
+   },
+   "DAN": {
+    "max": 4.1,
+    "close": 1.3,
+    "volume": 1944575
+   },
+   "IRD": {
+    "max": 5.4,
+    "close": 4.3,
+    "volume": 2374743
+   },
+   "SFD": {
+    "max": -0.1,
+    "close": -1.4,
+    "volume": 1804135
+   },
+   "OLMA": {
+    "max": 3.2,
+    "close": -0.1,
+    "volume": 1713058
+   },
+   "PAX": {
+    "max": 2.4,
+    "close": -1.1,
+    "volume": 1309057
+   },
+   "MUX": {
+    "max": 3.5,
+    "close": 3.3,
+    "volume": 1325808
+   },
+   "PSQL": {
+    "max": 16.4,
+    "close": 12.1,
+    "volume": 679722
+   },
+   "IQMX": {
+    "max": 1.8,
+    "close": 0.5,
+    "volume": 570851
+   },
+   "DPU": {
+    "max": 4.7,
+    "close": 1.6,
+    "volume": 707111
+   },
+   "VRA": {
+    "max": 10.7,
+    "close": 10.7,
+    "volume": 758322
+   },
+   "SABS": {
+    "max": 3.8,
+    "close": -0.3,
+    "volume": 379522
+   },
+   "SILO": {
+    "max": 6.2,
+    "close": 0.9,
+    "volume": 97311
+   },
+   "RETO": {
+    "max": -8.9,
+    "close": -16.7,
+    "volume": 15704867
+   },
+   "BZ": {
+    "max": 2.4,
+    "close": 0.3,
+    "volume": 4710360
+   },
+   "RUBI": {
+    "max": -7.1,
+    "close": -7.1,
+    "volume": 37590370
+   },
+   "NXTT": {
+    "max": 12.7,
+    "close": 4.4,
+    "volume": 35326
    }
   }
  }
