@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10T18:45-05:00",
+ "updated": "2026-12-10T22:36-05:00",
  "candidates": {
   "2026-12-07": [
    {
@@ -1331,15 +1331,15 @@
     "warn": false
    },
    {
-    "ticker": "PTLO",
+    "ticker": "AIRJ",
     "category": "뉴스 재료",
-    "title": "NuScale Power Corporation Investors Seeking Lead Plaintiff Role Have Until January 11th to Contact Bragar Eagel & Squire, P.C.",
-    "url": "https://www.globenewswire.com/news-release/2026/12/10/3419668/0/en/nuscale-power-corporation-investors-seeking-lead-plaintiff-role-have-until-january-11th-to-contact-bragar-eagel-squire-p-c.html",
+    "title": "AirJoule Technologies, Data4, and the Net Zero Innovation Hub Deploy First-of-a-Kind Waste-Heat-to-Water System at an Operating Commercial Data Center in France",
+    "url": "https://www.globenewswire.com/news-release/2026/12/10/3418865/0/en/airjoule-technologies-data4-and-the-net-zero-innovation-hub-deploy-first-of-a-kind-waste-heat-to-water-system-at-an-operating-commercial-data-center-in-france.html",
     "source": "뉴스",
-    "time": "2026-12-10T21:57:00Z",
-    "last_close": 5.72,
-    "last_change": 2.3,
-    "volume": 1893222,
+    "time": "2026-12-10T09:00:00Z",
+    "last_close": 1.3,
+    "last_change": -11.0,
+    "volume": 2207436,
     "warn": false
    },
    {
@@ -1713,6 +1713,118 @@
     "max": 12.7,
     "close": 4.4,
     "volume": 35326
+   }
+  },
+  "2026-12-10": {
+   "MRKR": {
+    "max": 5.4,
+    "close": -5.6,
+    "volume": 91920
+   },
+   "BSEM": {
+    "max": 0.8,
+    "close": -3.2,
+    "volume": 35024
+   },
+   "CULP": {
+    "max": 20.3,
+    "close": 13.7,
+    "volume": 210224
+   },
+   "YQ": {
+    "max": -3.7,
+    "close": -11.1,
+    "volume": 3669
+   },
+   "DPU": {
+    "max": -6.2,
+    "close": -21.1,
+    "volume": 197448
+   },
+   "CNH": {
+    "max": -0.5,
+    "close": -5.3,
+    "volume": 14999555
+   },
+   "PTON": {
+    "max": 1.0,
+    "close": -2.7,
+    "volume": 9636615
+   },
+   "XRX": {
+    "max": 3.7,
+    "close": -17.5,
+    "volume": 24788799
+   },
+   "DKNG": {
+    "max": -1.5,
+    "close": -7.1,
+    "volume": 9170466
+   },
+   "SPCE": {
+    "max": 4.1,
+    "close": -0.8,
+    "volume": 4153696
+   },
+   "LKQ": {
+    "max": -1.0,
+    "close": -2.8,
+    "volume": 3660086
+   },
+   "OLMA": {
+    "max": 1.1,
+    "close": -8.5,
+    "volume": 1782188
+   },
+   "AREC": {
+    "max": 1.8,
+    "close": -2.2,
+    "volume": 1666449
+   },
+   "IRD": {
+    "max": 3.2,
+    "close": -1.6,
+    "volume": 1238064
+   },
+   "SFD": {
+    "max": -0.3,
+    "close": -0.5,
+    "volume": 1366158
+   },
+   "DAN": {
+    "max": -0.2,
+    "close": -3.3,
+    "volume": 1416227
+   },
+   "YFOR": {
+    "max": 15.5,
+    "close": 12.2,
+    "volume": 544439
+   },
+   "MUX": {
+    "max": -2.2,
+    "close": -8.8,
+    "volume": 1041567
+   },
+   "GLSI": {
+    "max": 3.5,
+    "close": -1.9,
+    "volume": 164815
+   },
+   "WFF": {
+    "max": 8.9,
+    "close": 7.1,
+    "volume": 108692374
+   },
+   "RUBI": {
+    "max": -19.0,
+    "close": -30.6,
+    "volume": 77423235
+   },
+   "BZ": {
+    "max": 1.1,
+    "close": -0.3,
+    "volume": 5362805
    }
   }
  }
