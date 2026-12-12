@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11T18:32-05:00",
+ "updated": "2026-12-11T22:25-05:00",
  "candidates": {
   "2026-12-07": [
    {
@@ -1429,6 +1429,18 @@
     "warn": false
    },
    {
+    "ticker": "CABO",
+    "category": "뉴스 재료",
+    "title": "CoBank issues statement regarding ongoing litigation with Cable One",
+    "url": "https://www.globenewswire.com/news-release/2026/12/12/3420286/0/en/cobank-issues-statement-regarding-ongoing-litigation-with-cable-one.html",
+    "source": "뉴스",
+    "time": "2026-12-12T00:38:00Z",
+    "last_close": 3.95,
+    "last_change": 154.8,
+    "volume": 55660641,
+    "warn": false
+   },
+   {
     "ticker": "STLA",
     "category": "뉴스 재료",
     "title": "Stellantis, Canada, Ontario and Unifor sign three-year agreement to chart a new future for Brampton Assembly",
@@ -1462,6 +1474,18 @@
     "last_close": 5.05,
     "last_change": -11.4,
     "volume": 27496971,
+    "warn": false
+   },
+   {
+    "ticker": "PASW",
+    "category": "뉴스 재료",
+    "title": "Ping An Biomedical Co., Ltd. Announces Notice of Intent of Controlling Shareholder and Major Shareholder to Purchase Class A Ordinary Shares",
+    "url": "https://www.globenewswire.com/news-release/2026/12/11/3420098/0/en/ping-an-biomedical-co-ltd-announces-notice-of-intent-of-controlling-shareholder-and-major-shareholder-to-purchase-class-a-ordinary-shares.html",
+    "source": "뉴스",
+    "time": "2026-12-11T16:00:00Z",
+    "last_close": 1.21,
+    "last_change": 46.1,
+    "volume": 27148868,
     "warn": false
    },
    {
@@ -1549,51 +1573,27 @@
     "warn": false
    },
    {
-    "ticker": "PTLO",
+    "ticker": "MUX",
     "category": "뉴스 재료",
-    "title": "NuScale Power Corporation Investors Seeking Lead Plaintiff Role Have Until January 11th to Contact Bragar Eagel & Squire, P.C.",
-    "url": "https://www.globenewswire.com/news-release/2026/12/10/3419668/0/en/nuscale-power-corporation-investors-seeking-lead-plaintiff-role-have-until-january-11th-to-contact-bragar-eagel-squire-p-c.html",
+    "title": "Inventus Upsizes Non-Brokered Flow-Through Financing to $2.4 Million",
+    "url": "https://www.globenewswire.com/news-release/2026/12/11/3420242/0/en/inventus-upsizes-non-brokered-flow-through-financing-to-2-4-million.html",
     "source": "뉴스",
-    "time": "2026-12-10T21:57:00Z",
-    "last_close": 5.7,
-    "last_change": 0.0,
-    "volume": 1602714,
+    "time": "2026-12-11T20:56:00Z",
+    "last_close": 9.79,
+    "last_change": 1.0,
+    "volume": 2063096,
     "warn": false
    },
    {
-    "ticker": "CHRS",
+    "ticker": "FNKO",
     "category": "뉴스 재료",
-    "title": "First Patient Dosed with Tagmokitug, an anti-CCR8 cytolytic antibody, and Pasritamig, a T-cell Engaging Bispecific Antibody in Metastatic Castration-Resistant Prostate Cancer (mCRP",
-    "url": "https://www.globenewswire.com/news-release/2026/12/10/3419608/33333/en/first-patient-dosed-with-tagmokitug-an-anti-ccr8-cytolytic-antibody-and-pasritamig-a-t-cell-engaging-bispecific-antibody-in-metastatic-castration-resistant-prostate-cancer-mcrpc.html",
+    "title": "The Modern Man, Mike Bako, Discusses the Best Gifts for the Holiday Season: The Holiday Gift Guide That Makes You Look Like You Had It All Planned",
+    "url": "https://www.globenewswire.com/news-release/2026/12/11/3420268/0/en/the-modern-man-mike-bako-discusses-the-best-gifts-for-the-holiday-season-the-holiday-gift-guide-that-makes-you-look-like-you-had-it-all-planned.html",
     "source": "뉴스",
-    "time": "2026-12-10T20:50:00Z",
-    "last_close": 0.4,
-    "last_change": -1.2,
-    "volume": 1376808,
-    "warn": false
-   },
-   {
-    "ticker": "TAC",
-    "category": "뉴스 재료",
-    "title": "TransAlta Declares Dividends",
-    "url": "https://www.globenewswire.com/news-release/2026/12/11/3420272/0/en/transalta-declares-dividends.html",
-    "source": "뉴스",
-    "time": "2026-12-11T22:08:00Z",
-    "last_close": 14.11,
-    "last_change": -1.5,
-    "volume": 1307024,
-    "warn": false
-   },
-   {
-    "ticker": "DH",
-    "category": "뉴스 재료",
-    "title": "Wayfinder Unveils Simple Mode, Making AI-Powered Crypto Trading as Easy as Asking a Question",
-    "url": "https://www.globenewswire.com/news-release/2026/12/10/3419610/0/en/wayfinder-unveils-simple-mode-making-ai-powered-crypto-trading-as-easy-as-asking-a-question.html",
-    "source": "뉴스",
-    "time": "2026-12-10T20:56:00Z",
-    "last_close": 1.4,
-    "last_change": -4.1,
-    "volume": 1193010,
+    "time": "2026-12-11T22:00:00Z",
+    "last_close": 6.57,
+    "last_change": 8.1,
+    "volume": 1916678,
     "warn": false
    },
    {
@@ -1606,6 +1606,18 @@
     "last_close": 0.439,
     "last_change": 12.5,
     "volume": 21984998,
+    "warn": true
+   },
+   {
+    "ticker": "QNTM",
+    "category": "주의",
+    "title": "Quantum BioPharma Announces Repayment of Secured Convertible Debentures and Termination of Private Placement",
+    "url": "https://www.globenewswire.com/news-release/2026/12/12/3420281/0/en/quantum-biopharma-announces-repayment-of-secured-convertible-debentures-and-termination-of-private-placement.html",
+    "source": "뉴스",
+    "time": "2026-12-12T00:08:00Z",
+    "last_close": 1.105,
+    "last_change": -23.3,
+    "volume": 276127,
     "warn": true
    }
   ]
@@ -2067,6 +2079,123 @@
     "max": 1.1,
     "close": -0.3,
     "volume": 5362805
+   }
+  },
+  "2026-12-11": {
+   "ANNX": {
+    "max": 20.6,
+    "close": 16.9,
+    "volume": 18244626
+   },
+   "FSM": {
+    "max": 2.0,
+    "close": -0.7,
+    "volume": 4868539
+   },
+   "BSEM": {
+    "max": 8.2,
+    "close": -4.0,
+    "volume": 41485
+   },
+   "EH": {
+    "max": 10.9,
+    "close": -1.1,
+    "volume": 1627342
+   },
+   "CULP": {
+    "max": -2.2,
+    "close": -6.7,
+    "volume": 102234
+   },
+   "YB": {
+    "max": 1.9,
+    "close": -1.2,
+    "volume": 18173
+   },
+   "GRAB": {
+    "max": 4.1,
+    "close": 3.0,
+    "volume": 54775551
+   },
+   "SMR": {
+    "max": 3.8,
+    "close": -1.4,
+    "volume": 37052395
+   },
+   "EQX": {
+    "max": 2.4,
+    "close": 0.5,
+    "volume": 9503916
+   },
+   "NUS": {
+    "max": 1.3,
+    "close": 1.1,
+    "volume": 3046536
+   },
+   "PURR": {
+    "max": 0.4,
+    "close": -2.9,
+    "volume": 19469050
+   },
+   "CNH": {
+    "max": 4.0,
+    "close": 2.4,
+    "volume": 17108197
+   },
+   "PTON": {
+    "max": 3.3,
+    "close": -0.1,
+    "volume": 7371574
+   },
+   "SPCE": {
+    "max": 2.1,
+    "close": -3.3,
+    "volume": 6735432
+   },
+   "DKNG": {
+    "max": 2.1,
+    "close": 0.0,
+    "volume": 13799317
+   },
+   "XRX": {
+    "max": 4.9,
+    "close": -1.8,
+    "volume": 13504006
+   },
+   "LKQ": {
+    "max": 4.0,
+    "close": 1.8,
+    "volume": 2981165
+   },
+   "TLRY": {
+    "max": 5.2,
+    "close": 1.1,
+    "volume": 2892812
+   },
+   "AREC": {
+    "max": 0.7,
+    "close": -12.6,
+    "volume": 9931536
+   },
+   "CHRS": {
+    "max": 5.0,
+    "close": -6.8,
+    "volume": 18342124
+   },
+   "AIRJ": {
+    "max": 9.2,
+    "close": 2.7,
+    "volume": 1514937
+   },
+   "WFF": {
+    "max": -13.0,
+    "close": -21.5,
+    "volume": 33769255
+   },
+   "PROK": {
+    "max": 5.3,
+    "close": 4.9,
+    "volume": 4770012
    }
   }
  }

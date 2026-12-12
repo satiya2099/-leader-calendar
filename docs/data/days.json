@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10T22:36-05:00",
+ "updated": "2026-12-11T22:25-05:00",
  "config": {
   "price_min": 0.01,
   "price_max": 20.0,
@@ -3845,6 +3845,287 @@
    "rvol_days_available": 37,
    "rabbit_avg": 2.71,
    "bad": false
+  },
+  {
+   "date": "2026-12-11",
+   "status": "ok",
+   "super": true,
+   "ultra": false,
+   "trap_points": 35,
+   "verdict": "good",
+   "best": "YSXT",
+   "leaders": [
+    {
+     "ticker": "GNLN",
+     "name": "Greenlane Holdings, Inc. Class A Common Stock",
+     "prev_close": 0.485,
+     "reg_price": 1.35,
+     "pre_gain": 178.4,
+     "pre_volume": 39811098,
+     "pre_dollar": 51678066,
+     "rvol": 102.7,
+     "shares": 694544,
+     "hold_min": 630,
+     "points": 16,
+     "fake_breaks": 2,
+     "fake_times": [
+      "08:31",
+      "08:33"
+     ],
+     "halts": 7,
+     "halt_dumps": 3,
+     "halt_times": [
+      "09:46",
+      "09:52",
+      "09:57"
+     ],
+     "open_fade": 11.1,
+     "open_fade_trap": false,
+     "trap_points": 5,
+     "max_gain": 259.7,
+     "close_gain": 204.3,
+     "passes": 3,
+     "verdict": "good",
+     "rabbit": false,
+     "source": "장전+장중",
+     "mad": false,
+     "grade": "leader"
+    },
+    {
+     "ticker": "SLNH",
+     "name": "Soluna Holdings, Inc. Common Stock",
+     "prev_close": 0.3165,
+     "reg_price": 0.5,
+     "pre_gain": 58.0,
+     "pre_volume": 70344700,
+     "pre_dollar": 30425317,
+     "rvol": 21.2,
+     "shares": 246702047,
+     "hold_min": 2,
+     "points": 3,
+     "fake_breaks": 3,
+     "fake_times": [
+      "07:30",
+      "07:37",
+      "08:29"
+     ],
+     "halts": 0,
+     "halt_dumps": 0,
+     "halt_times": [],
+     "open_fade": 22.4,
+     "open_fade_trap": true,
+     "trap_points": 4,
+     "max_gain": 63.5,
+     "close_gain": -5.4,
+     "passes": 1,
+     "verdict": "normal",
+     "rabbit": false,
+     "source": "장전",
+     "mad": false,
+     "grade": "candidate"
+    },
+    {
+     "ticker": "YSXT",
+     "name": "YSX Tech. Co., Ltd Class A Ordinary Shares",
+     "prev_close": 3.34,
+     "reg_price": 4.31,
+     "pre_gain": 29.0,
+     "pre_volume": 36864282,
+     "pre_dollar": 152772488,
+     "rvol": 50.5,
+     "shares": 26705175,
+     "hold_min": 235,
+     "points": 51,
+     "fake_breaks": 8,
+     "fake_times": [
+      "04:01",
+      "08:15",
+      "10:25",
+      "10:38",
+      "11:26",
+      "12:15",
+      "12:30",
+      "12:47"
+     ],
+     "halts": 32,
+     "halt_dumps": 16,
+     "halt_times": [
+      "09:36",
+      "09:46",
+      "10:38",
+      "10:48",
+      "10:58",
+      "11:37",
+      "11:43",
+      "12:58"
+     ],
+     "open_fade": 14.6,
+     "open_fade_trap": false,
+     "trap_points": 24,
+     "max_gain": 347.3,
+     "close_gain": -14.7,
+     "passes": 3,
+     "verdict": "good",
+     "rabbit": false,
+     "source": "장전+장중",
+     "mad": false,
+     "grade": "super"
+    },
+    {
+     "ticker": "CABO",
+     "name": "Cable One, Inc.",
+     "prev_close": 1.47,
+     "reg_price": 1.67,
+     "pre_gain": 13.6,
+     "pre_volume": 14243,
+     "pre_dollar": 22502,
+     "rvol": 85.2,
+     "shares": 5680440,
+     "hold_min": 580,
+     "points": 23,
+     "fake_breaks": 4,
+     "fake_times": [
+      "06:46",
+      "09:38",
+      "10:10",
+      "10:27"
+     ],
+     "halts": 3,
+     "halt_dumps": 2,
+     "halt_times": [
+      "10:33",
+      "10:44"
+     ],
+     "open_fade": 9.0,
+     "open_fade_trap": false,
+     "trap_points": 6,
+     "max_gain": 219.7,
+     "close_gain": 149.1,
+     "passes": 3,
+     "verdict": "good",
+     "rabbit": false,
+     "source": "장중",
+     "mad": false,
+     "grade": "leader"
+    }
+   ],
+   "candidates": 23,
+   "rabbits": [
+    {
+     "ticker": "ELPW",
+     "peak_gain": 117.9,
+     "peak_time": "08:01",
+     "drop": 67.1,
+     "bottom_time": "08:22"
+    },
+    {
+     "ticker": "XHG",
+     "peak_gain": 88.6,
+     "peak_time": "09:38",
+     "drop": 65.3,
+     "bottom_time": "12:20"
+    },
+    {
+     "ticker": "NXAT",
+     "peak_gain": 163.4,
+     "peak_time": "05:48",
+     "drop": 62.3,
+     "bottom_time": "14:02"
+    },
+    {
+     "ticker": "PASW",
+     "peak_gain": 166.6,
+     "peak_time": "04:00",
+     "drop": 60.1,
+     "bottom_time": "09:14"
+    },
+    {
+     "ticker": "RZAI",
+     "peak_gain": 56.9,
+     "peak_time": "05:53",
+     "drop": 56.4,
+     "bottom_time": "05:54"
+    },
+    {
+     "ticker": "PMEC",
+     "peak_gain": 81.1,
+     "peak_time": "04:55",
+     "drop": 55.5,
+     "bottom_time": "04:58"
+    },
+    {
+     "ticker": "BRNX",
+     "peak_gain": 151.0,
+     "peak_time": "04:45",
+     "drop": 55.5,
+     "bottom_time": "05:34"
+    },
+    {
+     "ticker": "NXL",
+     "peak_gain": 42.5,
+     "peak_time": "09:34",
+     "drop": 55.2,
+     "bottom_time": "12:54"
+    }
+   ],
+   "rabbit_count": 8,
+   "rabbit_base": 25,
+   "mad_rabbits": [
+    {
+     "ticker": "OLOX",
+     "start_time": "07:57",
+     "spike": 30.8,
+     "top_time": "08:02",
+     "top_gain": 5.3,
+     "crash_time": "08:03",
+     "crash_gain": -8.8,
+     "minutes": 1
+    },
+    {
+     "ticker": "ELPW",
+     "start_time": "08:00",
+     "spike": 121.1,
+     "top_time": "08:01",
+     "top_gain": 117.9,
+     "crash_time": "08:08",
+     "crash_gain": -6.5,
+     "minutes": 7
+    },
+    {
+     "ticker": "GVH",
+     "start_time": "06:00",
+     "spike": 38.9,
+     "top_time": "06:01",
+     "top_gain": 42.8,
+     "crash_time": "06:04",
+     "crash_gain": -18.8,
+     "minutes": 3
+    },
+    {
+     "ticker": "PMEC",
+     "start_time": "04:54",
+     "spike": 76.5,
+     "top_time": "04:55",
+     "top_gain": 81.1,
+     "crash_time": "04:57",
+     "crash_gain": -11.7,
+     "minutes": 2
+    },
+    {
+     "ticker": "RZAI",
+     "start_time": "05:47",
+     "spike": 34.5,
+     "top_time": "05:52",
+     "top_gain": 51.2,
+     "crash_time": "05:54",
+     "crash_gain": -31.5,
+     "minutes": 2
+    }
+   ],
+   "mad_count": 5,
+   "rvol_days_available": 38,
+   "rabbit_avg": 2.56,
+   "bad": true
   }
  ]
 }
