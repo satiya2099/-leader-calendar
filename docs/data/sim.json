@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14T18:43-05:00",
+ "updated": "2026-12-14T22:37-05:00",
  "candidates": {
   "2026-12-07": [
    {
@@ -1743,6 +1743,42 @@
     "warn": false
    },
    {
+    "ticker": "PLAY",
+    "category": "공시·실적",
+    "title": "Dave & Buster's (PLAY) Reports Q3 Loss, Lags Revenue Estimates",
+    "url": "https://www.zacks.com/stock/news/3045295/dave-buster-s-play-reports-q3-loss-lags-revenue-estimates?cid=CS-ZC-FT-fundamental_analysis|yseop_template_4-3045295",
+    "source": "뉴스",
+    "time": "2026-12-14T21:55:02Z",
+    "last_close": 5.1,
+    "last_change": -6.6,
+    "volume": 4420652,
+    "warn": false
+   },
+   {
+    "ticker": "OGI",
+    "category": "공시·실적",
+    "title": "Kestra Medical Technologies, Ltd. (KMTS) Reports Q2 Loss, Tops Revenue Estimates",
+    "url": "https://www.zacks.com/stock/news/3045297/kestra-medical-technologies-ltd-kmts-reports-q2-loss-tops-revenue-estimates?cid=CS-ZC-FT-fundamental_analysis|yseop_template_4-3045297",
+    "source": "뉴스",
+    "time": "2026-12-14T21:50:01Z",
+    "last_close": 0.577,
+    "last_change": -3.7,
+    "volume": 1448935,
+    "warn": false
+   },
+   {
+    "ticker": "HYFT",
+    "category": "공시·실적",
+    "title": "MindWalk Holdings Corp. (HYFT) Reports Q2 Loss, Misses Revenue Estimates",
+    "url": "https://www.zacks.com/stock/news/3045296/mindwalk-holdings-corp-hyft-reports-q2-loss-misses-revenue-estimates?cid=CS-ZC-FT-fundamental_analysis|yseop_template_4-3045296",
+    "source": "뉴스",
+    "time": "2026-12-14T21:55:01Z",
+    "last_close": 0.4649,
+    "last_change": -15.5,
+    "volume": 693033,
+    "warn": false
+   },
+   {
     "ticker": "RELL",
     "category": "공시·실적",
     "title": "Zedge, Inc. (ZDGE) Reports Break-Even Earnings for Q1",
@@ -1923,27 +1959,27 @@
     "warn": false
    },
    {
-    "ticker": "ETRA",
+    "ticker": "OI",
     "category": "뉴스 재료",
-    "title": "Electra Therapeutics to Highlight Growing U.S. Burden of sHLH and New Data Supporting the Biological Rationale for Ipsoprubart at the 68th ASH Annual Meeting",
-    "url": "https://www.globenewswire.com/news-release/2026/12/13/3420362/0/en/electra-therapeutics-to-highlight-growing-u-s-burden-of-shlh-and-new-data-supporting-the-biological-rationale-for-ipsoprubart-at-the-68th-ash-annual-meeting.html",
+    "title": "NVDA ALERT: Bragar Eagel & Squire, P.C. is Investigating NVIDIA Corporation on Behalf of Long-Term Stockholders and Encourages Investors to Contact the Firm",
+    "url": "https://www.globenewswire.com/news-release/2026/12/14/3421248/0/en/nvda-alert-bragar-eagel-squire-p-c-is-investigating-nvidia-corporation-on-behalf-of-long-term-stockholders-and-encourages-investors-to-contact-the-firm.html",
     "source": "뉴스",
-    "time": "2026-12-13T14:00:00Z",
-    "last_close": 8.4,
-    "last_change": -3.1,
-    "volume": 3011004,
+    "time": "2026-12-14T23:46:00Z",
+    "last_close": 3.91,
+    "last_change": -5.8,
+    "volume": 4890594,
     "warn": false
    },
    {
-    "ticker": "LKQ",
+    "ticker": "STI",
     "category": "뉴스 재료",
-    "title": "LKQ Corporation Divests its Elit Romanian Business",
-    "url": "https://www.globenewswire.com/news-release/2026/12/14/3420730/8053/en/lkq-corporation-divests-its-elit-romanian-business.html",
+    "title": "Solidion Technology (NASDAQ: STI) to Acquire Expion Energy’s (NASDAQ: XPON) Lithium Iron Phosphate Battery Business in All-Cash Deal",
+    "url": "https://www.globenewswire.com/news-release/2026/12/14/3420514/0/en/solidion-technology-nasdaq-sti-to-acquire-expion-energy-s-nasdaq-xpon-lithium-iron-phosphate-battery-business-in-all-cash-deal.html",
     "source": "뉴스",
-    "time": "2026-12-14T14:00:00Z",
-    "last_close": 18.9,
-    "last_change": 1.6,
-    "volume": 2981165,
+    "time": "2026-12-14T11:00:00Z",
+    "last_close": 2.94,
+    "last_change": 8.5,
+    "volume": 3553846,
     "warn": false
    },
    {
@@ -2546,6 +2582,113 @@
     "max": 5.3,
     "close": 4.9,
     "volume": 4770012
+   }
+  },
+  "2026-12-14": {
+   "FSM": {
+    "max": -1.4,
+    "close": -2.7,
+    "volume": 5658753
+   },
+   "ANNX": {
+    "max": 2.8,
+    "close": -6.7,
+    "volume": 7091858
+   },
+   "YB": {
+    "max": 6.9,
+    "close": 4.8,
+    "volume": 93507
+   },
+   "GVH": {
+    "max": -2.8,
+    "close": -32.1,
+    "volume": 956164
+   },
+   "GRAB": {
+    "max": 3.2,
+    "close": 0.4,
+    "volume": 71233868
+   },
+   "CABO": {
+    "max": 11.1,
+    "close": 3.0,
+    "volume": 4344773
+   },
+   "STLA": {
+    "max": 1.5,
+    "close": -8.1,
+    "volume": 77765844
+   },
+   "SMR": {
+    "max": 6.4,
+    "close": 1.5,
+    "volume": 30465155
+   },
+   "UEC": {
+    "max": 7.5,
+    "close": 4.1,
+    "volume": 15691459
+   },
+   "PASW": {
+    "max": 2.5,
+    "close": -13.2,
+    "volume": 534289
+   },
+   "DNN": {
+    "max": 5.9,
+    "close": 3.8,
+    "volume": 25115516
+   },
+   "EQX": {
+    "max": 0.0,
+    "close": -4.6,
+    "volume": 8307457
+   },
+   "PURR": {
+    "max": 10.5,
+    "close": 5.9,
+    "volume": 10661466
+   },
+   "TLRY": {
+    "max": 1.6,
+    "close": 0.5,
+    "volume": 3933248
+   },
+   "YMAT": {
+    "max": 40.6,
+    "close": 3.3,
+    "volume": 6830848
+   },
+   "AIRJ": {
+    "max": 4.9,
+    "close": 0.4,
+    "volume": 908408
+   },
+   "VRA": {
+    "max": 5.6,
+    "close": -3.6,
+    "volume": 587110
+   },
+   "MUX": {
+    "max": 0.7,
+    "close": -1.3,
+    "volume": 1023594
+   },
+   "FNKO": {
+    "max": 10.7,
+    "close": 8.1,
+    "volume": 1472399
+   },
+   "AUID": {
+    "max": 28.2,
+    "close": 7.5,
+    "volume": 17749911
+   },
+   "QNTM": {
+    "max": 17.6,
+    "close": 5.9,
+    "volume": 157944
    }
   }
  }
