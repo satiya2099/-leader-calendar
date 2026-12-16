@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15T18:44-05:00",
+ "updated": "2026-12-15T21:44-05:00",
  "candidates": {
   "2026-12-07": [
    {
@@ -2189,6 +2189,18 @@
     "warn": false
    },
    {
+    "ticker": "DKNG",
+    "category": "뉴스 재료",
+    "title": "DraftKings Inc. Investor News: If You Have Suffered Losses in DraftKings Inc. (NASDAQ: DKNG), You Are Encouraged to Contact The Rosen Law Firm About Your Rights",
+    "url": "https://www.globenewswire.com/news-release/2026/12/16/3422298/673/en/draftkings-inc-investor-news-if-you-have-suffered-losses-in-draftkings-inc-nasdaq-dkng-you-are-encouraged-to-contact-the-rosen-law-firm-about-your-rights.html",
+    "source": "뉴스",
+    "time": "2026-12-16T00:39:00Z",
+    "last_close": 16.1,
+    "last_change": 0.3,
+    "volume": 17186316,
+    "warn": false
+   },
+   {
     "ticker": "VOD",
     "category": "뉴스 재료",
     "title": "Pairpoint Introduces Certless™ in the U.S. to Defend Connected Devices Against AI-Driven Attacks and Quantum Threats",
@@ -2309,6 +2321,18 @@
     "warn": false
    },
    {
+    "ticker": "SMHI",
+    "category": "뉴스 재료",
+    "title": "SMHI and SPWH Shareholders: Amparo Law Firm PLLC Is Investigating Whether Two Pending Sales Deliver the Best Value for Shareholders",
+    "url": "https://www.globenewswire.com/news-release/2026/12/15/3422127/0/en/smhi-and-spwh-shareholders-amparo-law-firm-pllc-is-investigating-whether-two-pending-sales-deliver-the-best-value-for-shareholders.html",
+    "source": "뉴스",
+    "time": "2026-12-15T20:46:00Z",
+    "last_close": 9.25,
+    "last_change": 0.3,
+    "volume": 3270220,
+    "warn": false
+   },
+   {
     "ticker": "LKQ",
     "category": "뉴스 재료",
     "title": "LKQ Corporation Divests its Elit Romanian Business",
@@ -2330,30 +2354,6 @@
     "last_close": 2.52,
     "last_change": -12.8,
     "volume": 2183000,
-    "warn": false
-   },
-   {
-    "ticker": "LZ",
-    "category": "뉴스 재료",
-    "title": "LegalZoom Acquires Nav to Bring Business Credit and Funding Readiness to Small Businesses",
-    "url": "https://www.globenewswire.com/news-release/2026/12/14/3421230/0/en/legalzoom-acquires-nav-to-bring-business-credit-and-funding-readiness-to-small-businesses.html",
-    "source": "뉴스",
-    "time": "2026-12-14T22:37:00Z",
-    "last_close": 4.24,
-    "last_change": -1.2,
-    "volume": 1842744,
-    "warn": false
-   },
-   {
-    "ticker": "TAC",
-    "category": "뉴스 재료",
-    "title": "Department of Energy Mandates Centralia Unit 2 Remain Available for Operation for Additional 90 Days",
-    "url": "https://www.globenewswire.com/news-release/2026/12/14/3421219/0/en/department-of-energy-mandates-centralia-unit-2-remain-available-for-operation-for-additional-90-days.html",
-    "source": "뉴스",
-    "time": "2026-12-14T22:00:00Z",
-    "last_close": 14.79,
-    "last_change": 2.3,
-    "volume": 1543653,
     "warn": false
    },
    {
@@ -3051,6 +3051,168 @@
     "max": 17.6,
     "close": 5.9,
     "volume": 157944
+   }
+  },
+  "2026-12-15": {
+   "EYPT": {
+    "max": 10.9,
+    "close": 10.7,
+    "volume": 4068828
+   },
+   "RLAY": {
+    "max": 18.1,
+    "close": 16.5,
+    "volume": 13259203
+   },
+   "NRIX": {
+    "max": 2.2,
+    "close": 0.6,
+    "volume": 1966000
+   },
+   "AUTL": {
+    "max": 1.3,
+    "close": 0.1,
+    "volume": 3806522
+   },
+   "TCRX": {
+    "max": 17.4,
+    "close": 1.7,
+    "volume": 397757
+   },
+   "KURA": {
+    "max": 3.9,
+    "close": 3.1,
+    "volume": 2545478
+   },
+   "CGEM": {
+    "max": 4.6,
+    "close": -2.6,
+    "volume": 1283388
+   },
+   "CRVS": {
+    "max": 3.4,
+    "close": -2.7,
+    "volume": 1107411
+   },
+   "LYEL": {
+    "max": 11.4,
+    "close": 8.6,
+    "volume": 379738
+   },
+   "GVH": {
+    "max": 14.8,
+    "close": 8.3,
+    "volume": 217675
+   },
+   "PLAY": {
+    "max": 29.7,
+    "close": 18.6,
+    "volume": 8261134
+   },
+   "OGI": {
+    "max": 1.9,
+    "close": -0.4,
+    "volume": 1123803
+   },
+   "HYFT": {
+    "max": 16.2,
+    "close": 7.0,
+    "volume": 738729
+   },
+   "RELL": {
+    "max": 1.7,
+    "close": -3.8,
+    "volume": 145215
+   },
+   "ZDGE": {
+    "max": 5.8,
+    "close": -2.2,
+    "volume": 118952
+   },
+   "CABO": {
+    "max": 20.4,
+    "close": -24.3,
+    "volume": 4640406
+   },
+   "CDE": {
+    "max": 3.6,
+    "close": -0.3,
+    "volume": 37689317
+   },
+   "PASW": {
+    "max": 3.8,
+    "close": -13.3,
+    "volume": 193855
+   },
+   "GERN": {
+    "max": 0.9,
+    "close": -1.1,
+    "volume": 23721743
+   },
+   "UEC": {
+    "max": 2.0,
+    "close": -3.7,
+    "volume": 9359114
+   },
+   "DNN": {
+    "max": 2.1,
+    "close": 0.5,
+    "volume": 22370333
+   },
+   "KDK": {
+    "max": 25.9,
+    "close": 13.3,
+    "volume": 14421522
+   },
+   "XRX": {
+    "max": 2.8,
+    "close": -4.9,
+    "volume": 15266753
+   },
+   "CSHR": {
+    "max": 1.6,
+    "close": -6.5,
+    "volume": 874997
+   },
+   "RZAI": {
+    "max": 8.6,
+    "close": 3.0,
+    "volume": 273506
+   },
+   "ALLO": {
+    "max": 7.9,
+    "close": -1.2,
+    "volume": 7425505
+   },
+   "KGC": {
+    "max": 2.0,
+    "close": -0.9,
+    "volume": 8832334
+   },
+   "AESI": {
+    "max": 1.2,
+    "close": -2.5,
+    "volume": 5522566
+   },
+   "OI": {
+    "max": -0.3,
+    "close": -8.7,
+    "volume": 3971884
+   },
+   "STI": {
+    "max": -2.2,
+    "close": -8.5,
+    "volume": 276590
+   },
+   "AUID": {
+    "max": 4.0,
+    "close": -12.0,
+    "volume": 7935610
+   },
+   "QNTM": {
+    "max": 26.5,
+    "close": 22.2,
+    "volume": 331795
    }
   }
  }
