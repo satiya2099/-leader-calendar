@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16T17:59-05:00",
+ "updated": "2026-12-16T21:44-05:00",
  "candidates": {
   "2026-12-07": [
    {
@@ -2503,6 +2503,30 @@
     "warn": false
    },
    {
+    "ticker": "HCAI",
+    "category": "뉴스 재료",
+    "title": "Huachen AI Parking Management Technology Holding Co., Ltd. (Nasdaq: HCAI) Announces US$27.66M Overseas Structural Steel Supply Agreement and Completes Initial Delivery of Approxima",
+    "url": "https://www.globenewswire.com/news-release/2026/12/16/3422394/0/en/huachen-ai-parking-management-technology-holding-co-ltd-nasdaq-hcai-announces-us-27-66m-overseas-structural-steel-supply-agreement-and-completes-initial-delivery-of-approximately-u.html",
+    "source": "뉴스",
+    "time": "2026-12-16T10:00:00Z",
+    "last_close": 3.64,
+    "last_change": -6.9,
+    "volume": 30475923,
+    "warn": false
+   },
+   {
+    "ticker": "GGB",
+    "category": "뉴스 재료",
+    "title": "Strike at Gerdau AmeriSteel Manitoba Metals ends following Labour Board order",
+    "url": "https://www.globenewswire.com/news-release/2026/12/16/3423195/0/en/strike-at-gerdau-ameristeel-manitoba-metals-ends-following-labour-board-order.html",
+    "source": "뉴스",
+    "time": "2026-12-16T22:54:00Z",
+    "last_close": 4.05,
+    "last_change": -1.7,
+    "volume": 20285372,
+    "warn": false
+   },
+   {
     "ticker": "DKNG",
     "category": "뉴스 재료",
     "title": "DraftKings Inc. Investor News: If You Have Suffered Losses in DraftKings Inc. (NASDAQ: DKNG), You Are Encouraged to Contact The Rosen Law Firm About Your Rights",
@@ -2515,6 +2539,30 @@
     "warn": false
    },
    {
+    "ticker": "ZNB",
+    "category": "뉴스 재료",
+    "title": "ZETA NETWORK GROUP ANNOUNCES REVERSE SHARE SPLIT",
+    "url": "https://www.globenewswire.com/news-release/2026/12/16/3422610/0/en/zeta-network-group-announces-reverse-share-split.html",
+    "source": "뉴스",
+    "time": "2026-12-16T14:00:00Z",
+    "last_close": 0.1375,
+    "last_change": -17.3,
+    "volume": 14763562,
+    "warn": false
+   },
+   {
+    "ticker": "NCLH",
+    "category": "뉴스 재료",
+    "title": "The Ultimate Last-Minute Holiday Gift Guide: Emmy-Award Winning Television Host and Lifestyle Expert, Marisa Brahney, Shares Her Top Holiday Gift Ideas",
+    "url": "https://www.globenewswire.com/news-release/2026/12/16/3423197/0/en/the-ultimate-last-minute-holiday-gift-guide-emmy-award-winning-television-host-and-lifestyle-expert-marisa-brahney-shares-her-top-holiday-gift-ideas.html",
+    "source": "뉴스",
+    "time": "2026-12-16T23:00:00Z",
+    "last_close": 17.87,
+    "last_change": 1.5,
+    "volume": 12950805,
+    "warn": false
+   },
+   {
     "ticker": "LYFT",
     "category": "뉴스 재료",
     "title": "Slate360 Provides Insights on Evaluating Healthcare Tradeshow Sponsorship ROI and 7 Questions To Ask Before Selecting a Tradeshow Sponsorship",
@@ -2524,6 +2572,30 @@
     "last_close": 14.11,
     "last_change": -5.0,
     "volume": 12934576,
+    "warn": false
+   },
+   {
+    "ticker": "PL",
+    "category": "뉴스 재료",
+    "title": "Stock Market Today, Dec. 16: Rocket Lab Falls After FCC Clears Iridium Acquisition Amid Financing Questions",
+    "url": "https://www.fool.com/coverage/stock-market-today/2026/12/16/stock-market-today-dec-16-rocket-lab-falls-after-fcc-clears-iridium-acquisition-amid-financing-questions/?source=iedfolrf0000001",
+    "source": "뉴스",
+    "time": "2026-12-16T22:32:42Z",
+    "last_close": 11.8,
+    "last_change": -1.1,
+    "volume": 10640921,
+    "warn": false
+   },
+   {
+    "ticker": "YMAT",
+    "category": "뉴스 재료",
+    "title": "J-Star Holding Co., Ltd. Regains Compliance with Nasdaq Minimum Publicly Held Shares Requirement",
+    "url": "https://www.globenewswire.com/news-release/2026/12/16/3423172/0/en/j-star-holding-co-ltd-regains-compliance-with-nasdaq-minimum-publicly-held-shares-requirement.html",
+    "source": "뉴스",
+    "time": "2026-12-16T22:00:00Z",
+    "last_close": 2,
+    "last_change": -9.9,
+    "volume": 8243864,
     "warn": false
    },
    {
@@ -2587,78 +2659,6 @@
     "warn": false
    },
    {
-    "ticker": "XP",
-    "category": "뉴스 재료",
-    "title": "XP Adopts Nasdaq Calypso to Support International Growth Strategy",
-    "url": "https://www.globenewswire.com/news-release/2026/12/16/3422372/6948/en/xp-adopts-nasdaq-calypso-to-support-international-growth-strategy.html",
-    "source": "뉴스",
-    "time": "2026-12-16T08:40:00Z",
-    "last_close": 14.62,
-    "last_change": -0.4,
-    "volume": 5002240,
-    "warn": false
-   },
-   {
-    "ticker": "IEP",
-    "category": "뉴스 재료",
-    "title": "Icahn Enterprises L.P. Announces Cash Tender Offer for Up to $300,000,000 in Maximum Aggregate Purchase Price of Certain Outstanding Senior Notes",
-    "url": "https://www.globenewswire.com/news-release/2026/12/16/3422332/0/en/icahn-enterprises-l-p-announces-cash-tender-offer-for-up-to-300-000-000-in-maximum-aggregate-purchase-price-of-certain-outstanding-senior-notes.html",
-    "source": "뉴스",
-    "time": "2026-12-16T05:42:00Z",
-    "last_close": 2.32,
-    "last_change": -22.4,
-    "volume": 4614402,
-    "warn": false
-   },
-   {
-    "ticker": "EYPT",
-    "category": "뉴스 재료",
-    "title": "EyePoint Implements Additional Restructuring to Sharpen Focus on Pivotal Program in Diabetic Macular Edema (DME)",
-    "url": "https://www.globenewswire.com/news-release/2026/12/16/3422453/0/en/eyepoint-implements-additional-restructuring-to-sharpen-focus-on-pivotal-program-in-diabetic-macular-edema-dme.html",
-    "source": "뉴스",
-    "time": "2026-12-16T12:00:00Z",
-    "last_close": 0.236,
-    "last_change": 12.9,
-    "volume": 4068828,
-    "warn": false
-   },
-   {
-    "ticker": "YFOR",
-    "category": "뉴스 재료",
-    "title": "YYForce Inc.(NASDAQ: YFOR), 클래스 A 보통주 7만5748주 자사주 매입 발표",
-    "url": "https://www.globenewswire.com/news-release/2026/12/16/3422328/0/ko/yyforce-inc-nasdaq-yfor-%ED%81%B4%EB%9E%98%EC%8A%A4-a-%EB%B3%B4%ED%86%B5%EC%A3%BC-7%EB%A7%8C5748%EC%A3%BC-%EC%9E%90%EC%82%AC%EC%A3%BC-%EB%A7%A4%EC%9E%85-%EB%B0%9C%ED%91%9C.html",
-    "source": "뉴스",
-    "time": "2026-12-16T04:45:00Z",
-    "last_close": 0.9,
-    "last_change": 28.6,
-    "volume": 3879717,
-    "warn": false
-   },
-   {
-    "ticker": "SMHI",
-    "category": "뉴스 재료",
-    "title": "SMHI and SPWH Shareholders: Amparo Law Firm PLLC Is Investigating Whether Two Pending Sales Deliver the Best Value for Shareholders",
-    "url": "https://www.globenewswire.com/news-release/2026/12/15/3422127/0/en/smhi-and-spwh-shareholders-amparo-law-firm-pllc-is-investigating-whether-two-pending-sales-deliver-the-best-value-for-shareholders.html",
-    "source": "뉴스",
-    "time": "2026-12-15T20:46:00Z",
-    "last_close": 9.25,
-    "last_change": 0.3,
-    "volume": 3270220,
-    "warn": false
-   },
-   {
-    "ticker": "PDSB",
-    "category": "뉴스 재료",
-    "title": "PDS Biotech Receives $10.98 Million in Milestone Closing Proceeds, Completing PIPE Financing and Resulting in Total Gross Proceeds of Approximately $26.2 Million",
-    "url": "https://www.globenewswire.com/news-release/2026/12/16/3422512/37149/en/pds-biotech-receives-10-98-million-in-milestone-closing-proceeds-completing-pipe-financing-and-resulting-in-total-gross-proceeds-of-approximately-26-2-million.html",
-    "source": "뉴스",
-    "time": "2026-12-16T13:00:00Z",
-    "last_close": 0.5051,
-    "last_change": -16.5,
-    "volume": 3233033,
-    "warn": false
-   },
-   {
     "ticker": "LAES",
     "category": "주의",
     "title": "SEALSQ Announces $150.0 Million Registered Direct Offering",
@@ -2668,6 +2668,18 @@
     "last_close": 4.005,
     "last_change": -3.3,
     "volume": 74483818,
+    "warn": true
+   },
+   {
+    "ticker": "TE",
+    "category": "주의",
+    "title": "T1 Energy Announces Launch of Proposed Public Offering",
+    "url": "https://www.globenewswire.com/news-release/2026/12/17/3423210/0/en/t1-energy-announces-launch-of-proposed-public-offering.html",
+    "source": "뉴스",
+    "time": "2026-12-17T00:41:00Z",
+    "last_close": 1.08,
+    "last_change": 4.9,
+    "volume": 15117497,
     "warn": true
    },
    {
@@ -3527,6 +3539,158 @@
     "max": 26.5,
     "close": 22.2,
     "volume": 331795
+   }
+  },
+  "2026-12-16": {
+   "EYPT": {
+    "max": 2.5,
+    "close": -13.1,
+    "volume": 3814867
+   },
+   "AUTL": {
+    "max": 12.5,
+    "close": 8.9,
+    "volume": 4045611
+   },
+   "RLAY": {
+    "max": 3.8,
+    "close": 3.3,
+    "volume": 6757044
+   },
+   "CTMX": {
+    "max": 2.1,
+    "close": -2.3,
+    "volume": 3170532
+   },
+   "CRVS": {
+    "max": 0.8,
+    "close": -1.5,
+    "volume": 3017110
+   },
+   "TCRX": {
+    "max": 5.7,
+    "close": -1.4,
+    "volume": 409660
+   },
+   "LYEL": {
+    "max": 2.4,
+    "close": -3.8,
+    "volume": 218047
+   },
+   "PLAY": {
+    "max": 10.2,
+    "close": 7.4,
+    "volume": 5860742
+   },
+   "OTLK": {
+    "max": 4.1,
+    "close": 4.1,
+    "volume": 2624540
+   },
+   "OGI": {
+    "max": -2.0,
+    "close": -4.8,
+    "volume": 2966549
+   },
+   "HYFT": {
+    "max": 20.6,
+    "close": 12.6,
+    "volume": 550049
+   },
+   "ZDGE": {
+    "max": 0.0,
+    "close": -9.1,
+    "volume": 101713
+   },
+   "HSCS": {
+    "max": 1.7,
+    "close": -4.3,
+    "volume": 34097
+   },
+   "RELL": {
+    "max": 5.9,
+    "close": 4.5,
+    "volume": 421272
+   },
+   "CDE": {
+    "max": -0.6,
+    "close": -2.2,
+    "volume": 16414297
+   },
+   "DKNG": {
+    "max": 0.6,
+    "close": -2.5,
+    "volume": 9808020
+   },
+   "VOD": {
+    "max": 0.0,
+    "close": -0.2,
+    "volume": 5543874
+   },
+   "KGC": {
+    "max": 0.2,
+    "close": -0.5,
+    "volume": 7053653
+   },
+   "NVTS": {
+    "max": 5.8,
+    "close": 3.6,
+    "volume": 10719068
+   },
+   "AESI": {
+    "max": 16.2,
+    "close": 16.0,
+    "volume": 7329152
+   },
+   "KDK": {
+    "max": 4.6,
+    "close": -6.2,
+    "volume": 7617310
+   },
+   "TMC": {
+    "max": 9.0,
+    "close": 2.7,
+    "volume": 15006515
+   },
+   "SPWH": {
+    "max": -0.4,
+    "close": -2.2,
+    "volume": 3542314
+   },
+   "OI": {
+    "max": 4.6,
+    "close": 2.2,
+    "volume": 5769014
+   },
+   "TLRY": {
+    "max": 0.0,
+    "close": -1.1,
+    "volume": 2759581
+   },
+   "STI": {
+    "max": 2.0,
+    "close": -4.8,
+    "volume": 165079
+   },
+   "SMHI": {
+    "max": 0.4,
+    "close": 0.1,
+    "volume": 666968
+   },
+   "LKQ": {
+    "max": -0.3,
+    "close": -2.1,
+    "volume": 3963371
+   },
+   "EH": {
+    "max": -2.3,
+    "close": -7.9,
+    "volume": 1812938
+   },
+   "ERAS": {
+    "max": 1.2,
+    "close": 0.3,
+    "volume": 9804162
    }
   }
  }
