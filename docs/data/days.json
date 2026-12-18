@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16T21:44-05:00",
+ "updated": "2026-12-17T21:45-05:00",
  "config": {
   "price_min": 0.01,
   "price_max": 20.0,
@@ -4807,6 +4807,206 @@
    "super": false,
    "rabbit_avg": 3.0,
    "bad": false
+  },
+  {
+   "date": "2026-12-17",
+   "status": "ok",
+   "super": true,
+   "ultra": false,
+   "trap_points": 24,
+   "verdict": "good",
+   "best": "WIMI",
+   "leaders": [
+    {
+     "ticker": "WIMI",
+     "name": "WiMi Hologram Cloud Inc. Class B Ordinary Shares",
+     "prev_close": 0.399,
+     "reg_price": 1.44,
+     "pre_gain": 260.9,
+     "pre_volume": 134097537,
+     "pre_dollar": 147171720,
+     "rvol": 1048.8,
+     "shares": 17379276,
+     "hold_min": 630,
+     "points": 24,
+     "fake_breaks": 10,
+     "fake_times": [
+      "06:02",
+      "06:16",
+      "06:22",
+      "06:30",
+      "06:46",
+      "07:01",
+      "07:19",
+      "07:22"
+     ],
+     "halts": 20,
+     "halt_dumps": 8,
+     "halt_times": [
+      "09:35",
+      "09:46",
+      "13:58",
+      "14:47",
+      "14:59",
+      "15:26",
+      "15:36",
+      "15:45"
+     ],
+     "open_fade": 11.1,
+     "open_fade_trap": false,
+     "trap_points": 18,
+     "max_gain": 777.2,
+     "close_gain": 461.4,
+     "passes": 3,
+     "verdict": "good",
+     "rabbit": false,
+     "source": "장전+장중",
+     "mad": false,
+     "grade": "super"
+    },
+    {
+     "ticker": "LVWR",
+     "name": "LiveWire Group, Inc.",
+     "prev_close": 0.1463,
+     "reg_price": 0.2912,
+     "pre_gain": 99.0,
+     "pre_volume": 151150306,
+     "pre_dollar": 53725501,
+     "rvol": 57.8,
+     "shares": 205413649,
+     "hold_min": 490,
+     "points": 6,
+     "fake_breaks": 0,
+     "fake_times": [],
+     "halts": 0,
+     "halt_dumps": 0,
+     "halt_times": [],
+     "open_fade": 13.3,
+     "open_fade_trap": false,
+     "trap_points": 0,
+     "max_gain": 473.9,
+     "close_gain": 68.8,
+     "passes": 3,
+     "verdict": "good",
+     "rabbit": true,
+     "source": "장전+장중",
+     "mad": false,
+     "grade": "super"
+    },
+    {
+     "ticker": "IMCC",
+     "name": "IM Cannabis Corp. Common Shares",
+     "prev_close": 0.3656,
+     "reg_price": 0.6029,
+     "pre_gain": 64.9,
+     "pre_volume": 84388250,
+     "pre_dollar": 50697672,
+     "rvol": 54.8,
+     "shares": 614721,
+     "hold_min": 77,
+     "points": 9,
+     "fake_breaks": 4,
+     "fake_times": [
+      "07:09",
+      "07:13",
+      "07:44",
+      "08:04"
+     ],
+     "halts": 0,
+     "halt_dumps": 0,
+     "halt_times": [],
+     "open_fade": 24.0,
+     "open_fade_trap": true,
+     "trap_points": 5,
+     "max_gain": 121.6,
+     "close_gain": 14.3,
+     "passes": 2,
+     "verdict": "normal",
+     "rabbit": true,
+     "source": "장전",
+     "mad": false,
+     "grade": "candidate"
+    },
+    {
+     "ticker": "OPTT",
+     "name": "Ocean Power Technologies, Inc.",
+     "prev_close": 0.215,
+     "reg_price": 0.2471,
+     "pre_gain": 14.9,
+     "pre_volume": 164307,
+     "pre_dollar": 37638,
+     "rvol": 96.1,
+     "shares": 10586732,
+     "hold_min": 92,
+     "points": 22,
+     "fake_breaks": 5,
+     "fake_times": [
+      "09:36",
+      "09:39",
+      "09:46",
+      "09:53",
+      "10:12"
+     ],
+     "halts": 1,
+     "halt_dumps": 1,
+     "halt_times": [
+      "09:52"
+     ],
+     "open_fade": 2.9,
+     "open_fade_trap": false,
+     "trap_points": 6,
+     "max_gain": 196.8,
+     "close_gain": 12.9,
+     "passes": 2,
+     "verdict": "normal",
+     "rabbit": false,
+     "source": "장중",
+     "mad": false,
+     "grade": "leader"
+    }
+   ],
+   "candidates": 25,
+   "rabbits": [
+    {
+     "ticker": "MWYN",
+     "peak_gain": 55.5,
+     "peak_time": "09:39",
+     "drop": 87.9,
+     "bottom_time": "12:00"
+    },
+    {
+     "ticker": "LVWR",
+     "peak_gain": 473.9,
+     "peak_time": "04:00",
+     "drop": 76.2,
+     "bottom_time": "08:39"
+    },
+    {
+     "ticker": "IMCC",
+     "peak_gain": 121.6,
+     "peak_time": "08:05",
+     "drop": 50.9,
+     "bottom_time": "19:58"
+    }
+   ],
+   "rabbit_count": 3,
+   "rabbit_base": 25,
+   "mad_rabbits": [
+    {
+     "ticker": "MWYN",
+     "start_time": "09:31",
+     "spike": 34.1,
+     "top_time": "09:34",
+     "top_gain": 41.4,
+     "crash_time": "09:45",
+     "crash_gain": -6.2,
+     "minutes": 11
+    }
+   ],
+   "mad_count": 1,
+   "rvol_days_available": 42,
+   "rabbit_avg": 2.9,
+   "bad": true
   }
  ]
 }

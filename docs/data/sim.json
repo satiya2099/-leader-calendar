@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17T17:57-05:00",
+ "updated": "2026-12-17T21:45-05:00",
  "candidates": {
   "2026-12-07": [
    {
@@ -2841,6 +2841,18 @@
     "warn": false
    },
    {
+    "ticker": "BDRX",
+    "category": "뉴스 재료",
+    "title": "ADR Ratio Change",
+    "url": "https://www.globenewswire.com/news-release/2026/12/17/3424091/0/en/adr-ratio-change.html",
+    "source": "뉴스",
+    "time": "2026-12-17T21:48:00Z",
+    "last_close": 0.9817,
+    "last_change": 1.2,
+    "volume": 10487167,
+    "warn": false
+   },
+   {
     "ticker": "YMAT",
     "category": "뉴스 재료",
     "title": "J-Star Holding Co., Ltd. Regains Compliance with Nasdaq Minimum Publicly Held Shares Requirement",
@@ -2865,6 +2877,30 @@
     "warn": false
    },
    {
+    "ticker": "MEI",
+    "category": "뉴스 재료",
+    "title": "Methode Electronics Announces Agreement to Sell Hetronic Business to Allgon",
+    "url": "https://www.globenewswire.com/news-release/2026/12/17/3423324/0/en/methode-electronics-announces-agreement-to-sell-hetronic-business-to-allgon.html",
+    "source": "뉴스",
+    "time": "2026-12-17T11:00:00Z",
+    "last_close": 7.81,
+    "last_change": 11.6,
+    "volume": 4639373,
+    "warn": false
+   },
+   {
+    "ticker": "SER",
+    "category": "뉴스 재료",
+    "title": "Serina Therapeutics Reports Positive Unblinded Results from First Two Single-Dose Cohorts of SER-252 Registrational Study in Advanced Parkinson’s Disease",
+    "url": "https://www.globenewswire.com/news-release/2026/12/17/3424137/0/en/serina-therapeutics-reports-positive-unblinded-results-from-first-two-single-dose-cohorts-of-ser-252-registrational-study-in-advanced-parkinson-s-disease.html",
+    "source": "뉴스",
+    "time": "2026-12-17T23:40:00Z",
+    "last_close": 1.57,
+    "last_change": 3.3,
+    "volume": 4062381,
+    "warn": false
+   },
+   {
     "ticker": "MIRA",
     "category": "뉴스 재료",
     "title": "MIRA Pharmaceuticals Reports Favorable Human Blood Stability and Metabolism Results for SKNY-1, Its Oral Obesity Drug Candidate",
@@ -2877,51 +2913,15 @@
     "warn": false
    },
    {
-    "ticker": "AMIX",
+    "ticker": "SOAR",
     "category": "뉴스 재료",
-    "title": "Autonomix Medical Strengthens U.S. Intellectual Property Portfolio with New Neural Sensing and Feedback-Guided Denervation Patent",
-    "url": "https://www.globenewswire.com/news-release/2026/12/17/3423207/0/en/autonomix-medical-strengthens-u-s-intellectual-property-portfolio-with-new-neural-sensing-and-feedback-guided-denervation-patent.html",
+    "title": "SOAR AI Regains Compliance with NYSE American Stockholders’ Equity Standards",
+    "url": "https://www.globenewswire.com/news-release/2026/12/17/3423974/0/en/soar-ai-regains-compliance-with-nyse-american-stockholders-equity-standards.html",
     "source": "뉴스",
-    "time": "2026-12-17T00:00:00Z",
-    "last_close": 1.045,
-    "last_change": -7.5,
-    "volume": 3023698,
-    "warn": false
-   },
-   {
-    "ticker": "GPGI",
-    "category": "뉴스 재료",
-    "title": "Sportfans zu Kunden machen – CompoSecure gibt Partnerschaft mit Fidesmo und Tapeeze bekannt und bringt multifunktionale Fan-Karten aus Metall auf den Markt",
-    "url": "https://www.globenewswire.com/news-release/2026/12/17/3424015/0/de/sportfans-zu-kunden-machen-composecure-gibt-partnerschaft-mit-fidesmo-und-tapeeze-bekannt-und-bringt-multifunktionale-fan-karten-aus-metall-auf-den-markt.html",
-    "source": "뉴스",
-    "time": "2026-12-17T19:55:00Z",
-    "last_close": 16.16,
-    "last_change": -2.1,
-    "volume": 2158627,
-    "warn": false
-   },
-   {
-    "ticker": "RIME",
-    "category": "뉴스 재료",
-    "title": "Algorhythm Completes $3.5 Million Refinancing of Convertible Debt into Non-Convertible Preferred Equity, Reducing Convertible Debt Balance to $2.1 Million",
-    "url": "https://www.globenewswire.com/news-release/2026/12/17/3424033/0/en/algorhythm-completes-3-5-million-refinancing-of-convertible-debt-into-non-convertible-preferred-equity-reducing-convertible-debt-balance-to-2-1-million.html",
-    "source": "뉴스",
-    "time": "2026-12-17T21:00:00Z",
-    "last_close": 0.171,
-    "last_change": 10.3,
-    "volume": 1649063,
-    "warn": false
-   },
-   {
-    "ticker": "FCF",
-    "category": "뉴스 재료",
-    "title": "First Commonwealth Announces Additional Share Repurchase Program",
-    "url": "https://www.globenewswire.com/news-release/2026/12/17/3424092/0/en/first-commonwealth-announces-additional-share-repurchase-program.html",
-    "source": "뉴스",
-    "time": "2026-12-17T21:54:00Z",
-    "last_close": 17.38,
-    "last_change": 0.2,
-    "volume": 1427308,
+    "time": "2026-12-17T18:00:00Z",
+    "last_close": 0.189,
+    "last_change": 6.7,
+    "volume": 3161574,
     "warn": false
    },
    {
@@ -3957,6 +3957,143 @@
     "max": 1.2,
     "close": 0.3,
     "volume": 9804162
+   }
+  },
+  "2026-12-17": {
+   "CTMX": {
+    "max": 10.9,
+    "close": 9.0,
+    "volume": 2818968
+   },
+   "TPST": {
+    "max": 13.4,
+    "close": 13.4,
+    "volume": 1078204
+   },
+   "AKTS": {
+    "max": 10.5,
+    "close": 6.2,
+    "volume": 432919
+   },
+   "ACIU": {
+    "max": 3.2,
+    "close": -2.6,
+    "volume": 239548
+   },
+   "BMNR": {
+    "max": 17.7,
+    "close": 17.4,
+    "volume": 44978578
+   },
+   "SPWH": {
+    "max": 0.0,
+    "close": -0.4,
+    "volume": 3491528
+   },
+   "OTLK": {
+    "max": 3.8,
+    "close": 0.9,
+    "volume": 1819155
+   },
+   "HSCS": {
+    "max": 17.9,
+    "close": 15.2,
+    "volume": 80488
+   },
+   "ATHR": {
+    "max": 4.0,
+    "close": -3.2,
+    "volume": 20387
+   },
+   "WULF": {
+    "max": 10.0,
+    "close": 2.5,
+    "volume": 60203042
+   },
+   "SNAP": {
+    "max": 6.2,
+    "close": 5.1,
+    "volume": 22062057
+   },
+   "HCAI": {
+    "max": -9.3,
+    "close": -16.2,
+    "volume": 1124436
+   },
+   "GGB": {
+    "max": 4.7,
+    "close": 4.2,
+    "volume": 28232444
+   },
+   "DKNG": {
+    "max": 8.4,
+    "close": 8.2,
+    "volume": 11376199
+   },
+   "ZNB": {
+    "max": 15.3,
+    "close": 3.0,
+    "volume": 584005
+   },
+   "NCLH": {
+    "max": 2.1,
+    "close": 2.1,
+    "volume": 12350619
+   },
+   "LYFT": {
+    "max": 2.0,
+    "close": 0.6,
+    "volume": 8154246
+   },
+   "PL": {
+    "max": 5.9,
+    "close": 4.2,
+    "volume": 17235734
+   },
+   "YMAT": {
+    "max": -12.5,
+    "close": -16.0,
+    "volume": 1262804
+   },
+   "IQ": {
+    "max": 5.6,
+    "close": 0.6,
+    "volume": 7925475
+   },
+   "TMC": {
+    "max": 9.8,
+    "close": -5.7,
+    "volume": 11670635
+   },
+   "COLD": {
+    "max": 1.6,
+    "close": -0.4,
+    "volume": 6768146
+   },
+   "XRAY": {
+    "max": 1.9,
+    "close": 1.8,
+    "volume": 5463061
+   },
+   "VOD": {
+    "max": 2.4,
+    "close": 2.3,
+    "volume": 4317342
+   },
+   "LAES": {
+    "max": 4.0,
+    "close": -3.3,
+    "volume": 39704722
+   },
+   "TE": {
+    "max": -8.6,
+    "close": -28.0,
+    "volume": 139506411
+   },
+   "NHP": {
+    "max": 6.1,
+    "close": 4.9,
+    "volume": 3193367
    }
   }
  }
