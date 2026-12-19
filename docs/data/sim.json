@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18T17:59-05:00",
+ "updated": "2026-12-18T21:41-05:00",
  "candidates": {
   "2026-12-07": [
    {
@@ -3023,6 +3023,18 @@
     "warn": false
    },
    {
+    "ticker": "JUNS",
+    "category": "뉴스 재료",
+    "title": "PharmAla Announces Termination of License Agreement with Jupiter Neurosciences and Return of U.S. Rights to ALA-002",
+    "url": "https://www.globenewswire.com/news-release/2026/12/18/3424748/0/en/pharmala-announces-termination-of-license-agreement-with-jupiter-neurosciences-and-return-of-u-s-rights-to-ala-002.html",
+    "source": "뉴스",
+    "time": "2026-12-18T22:28:00Z",
+    "last_close": 3.2,
+    "last_change": -2.7,
+    "volume": 118879228,
+    "warn": false
+   },
+   {
     "ticker": "NOK",
     "category": "뉴스 재료",
     "title": "ERIC Expands Enterprise Communications With RCS & Video Capabilities",
@@ -3071,6 +3083,18 @@
     "warn": false
    },
    {
+    "ticker": "DKNG",
+    "category": "뉴스 재료",
+    "title": "DraftKings Inc. Investor News: If You Have Suffered Losses in DraftKings Inc. (NASDAQ: DKNG), You Are Encouraged to Contact The Rosen Law Firm About Your Rights",
+    "url": "https://www.globenewswire.com/news-release/2026/12/18/3424751/673/en/draftkings-inc-investor-news-if-you-have-suffered-losses-in-draftkings-inc-nasdaq-dkng-you-are-encouraged-to-contact-the-rosen-law-firm-about-your-rights.html",
+    "source": "뉴스",
+    "time": "2026-12-18T22:54:00Z",
+    "last_close": 17.05,
+    "last_change": 1.6,
+    "volume": 17054092,
+    "warn": false
+   },
+   {
     "ticker": "XRX",
     "category": "뉴스 재료",
     "title": "Xerox Investor News: If You Have Suffered Losses in Xerox Holdings Corporation (NASDAQ: XRX), You Are Encouraged to Contact The Rosen Law Firm About Your Rights",
@@ -3092,6 +3116,18 @@
     "last_close": 10,
     "last_change": 1.4,
     "volume": 14115726,
+    "warn": false
+   },
+   {
+    "ticker": "IOVA",
+    "category": "뉴스 재료",
+    "title": "Iovance Biotherapeutics Reports Inducement Grants under NASDAQ Listing Rule 5635(c)(4)",
+    "url": "https://www.globenewswire.com/news-release/2026/12/18/3424745/0/en/iovance-biotherapeutics-reports-inducement-grants-under-nasdaq-listing-rule-5635-c-4.html",
+    "source": "뉴스",
+    "time": "2026-12-18T22:15:00Z",
+    "last_close": 6.13,
+    "last_change": -0.5,
+    "volume": 12720780,
     "warn": false
    },
    {
@@ -3155,42 +3191,6 @@
     "warn": false
    },
    {
-    "ticker": "WRD",
-    "category": "뉴스 재료",
-    "title": "WeRide Unveils the World's First Mass-Produced Right-Hand-Drive Robotaxi, Expanding its Global Market Reach",
-    "url": "https://www.globenewswire.com/news-release/2026/12/18/3424214/0/en/weride-unveils-the-world-s-first-mass-produced-right-hand-drive-robotaxi-expanding-its-global-market-reach.html",
-    "source": "뉴스",
-    "time": "2026-12-18T09:41:00Z",
-    "last_close": 2.87,
-    "last_change": 3.2,
-    "volume": 3271948,
-    "warn": false
-   },
-   {
-    "ticker": "SOAR",
-    "category": "뉴스 재료",
-    "title": "SOAR AI Regains Compliance with NYSE American Stockholders’ Equity Standards",
-    "url": "https://www.globenewswire.com/news-release/2026/12/17/3423974/0/en/soar-ai-regains-compliance-with-nyse-american-stockholders-equity-standards.html",
-    "source": "뉴스",
-    "time": "2026-12-17T18:00:00Z",
-    "last_close": 0.189,
-    "last_change": 6.7,
-    "volume": 3161574,
-    "warn": false
-   },
-   {
-    "ticker": "NAVI",
-    "category": "뉴스 재료",
-    "title": "Navient announces additional $100 million share repurchase authority",
-    "url": "https://www.globenewswire.com/news-release/2026/12/18/3424739/30821/en/navient-announces-additional-100-million-share-repurchase-authority.html",
-    "source": "뉴스",
-    "time": "2026-12-18T22:00:00Z",
-    "last_close": 5.43,
-    "last_change": 4.8,
-    "volume": 2295780,
-    "warn": false
-   },
-   {
     "ticker": "PRLD",
     "category": "주의",
     "title": "Prelude Therapeutics Announces Pricing of $35.0 Million Public Offering",
@@ -3248,6 +3248,18 @@
     "last_close": 2.36,
     "last_change": 0.0,
     "volume": 34290,
+    "warn": true
+   },
+   {
+    "ticker": "THH",
+    "category": "주의",
+    "title": "TryHard Holdings Limited Announces Pricing and Closing of the Public Offering of Ordinary Shares and Common Warrants",
+    "url": "https://www.globenewswire.com/news-release/2026/12/18/3424749/0/en/tryhard-holdings-limited-announces-pricing-and-closing-of-the-public-offering-of-ordinary-shares-and-common-warrants.html",
+    "source": "뉴스",
+    "time": "2026-12-18T22:38:00Z",
+    "last_close": 1.72,
+    "last_change": 12.4,
+    "volume": 29410,
     "warn": true
    }
   ]
@@ -4384,6 +4396,118 @@
     "max": 6.1,
     "close": 4.9,
     "volume": 3193367
+   }
+  },
+  "2026-12-18": {
+   "ACIU": {
+    "max": -0.1,
+    "close": -3.8,
+    "volume": 231924
+   },
+   "FCEL": {
+    "max": -2.6,
+    "close": -6.5,
+    "volume": 17616755
+   },
+   "SPWH": {
+    "max": 0.4,
+    "close": -1.1,
+    "volume": 1603140
+   },
+   "YB": {
+    "max": 10.3,
+    "close": 9.1,
+    "volume": 124571
+   },
+   "NOK": {
+    "max": 2.6,
+    "close": 2.5,
+    "volume": 55733612
+   },
+   "WULF": {
+    "max": 9.6,
+    "close": 9.0,
+    "volume": 55137448
+   },
+   "GGB": {
+    "max": 2.4,
+    "close": 1.4,
+    "volume": 13293151
+   },
+   "ERIC": {
+    "max": 4.0,
+    "close": 2.9,
+    "volume": 11097228
+   },
+   "JBLU": {
+    "max": 3.9,
+    "close": 1.5,
+    "volume": 20447278
+   },
+   "ZNB": {
+    "max": 39.5,
+    "close": 11.2,
+    "volume": 400665
+   },
+   "NCLH": {
+    "max": 7.7,
+    "close": 7.0,
+    "volume": 39145433
+   },
+   "PL": {
+    "max": 7.7,
+    "close": 7.6,
+    "volume": 19740805
+   },
+   "BDRX": {
+    "max": 211.7,
+    "close": 131.2,
+    "volume": 45138178
+   },
+   "YMAT": {
+    "max": -4.2,
+    "close": -25.6,
+    "volume": 507512
+   },
+   "XRAY": {
+    "max": 5.2,
+    "close": 3.0,
+    "volume": 6063043
+   },
+   "MEI": {
+    "max": 17.9,
+    "close": 5.1,
+    "volume": 3384095
+   },
+   "SER": {
+    "max": 31.8,
+    "close": 24.8,
+    "volume": 14190400
+   },
+   "MIRA": {
+    "max": -7.4,
+    "close": -18.9,
+    "volume": 5671088
+   },
+   "SOAR": {
+    "max": 2.8,
+    "close": 2.6,
+    "volume": 1085828
+   },
+   "TE": {
+    "max": 0.3,
+    "close": -5.5,
+    "volume": 233160302
+   },
+   "TARA": {
+    "max": 3.1,
+    "close": -5.7,
+    "volume": 2267303
+   },
+   "PWCM": {
+    "max": 20.8,
+    "close": -2.7,
+    "volume": 341783
    }
   }
  }
