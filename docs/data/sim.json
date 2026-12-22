@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T18:02-05:00",
+ "updated": "2026-12-21T21:50-05:00",
  "candidates": {
   "2026-12-07": [
    {
@@ -3457,6 +3457,18 @@
     "warn": false
    },
    {
+    "ticker": "WBUY",
+    "category": "뉴스 재료",
+    "title": "WEBUY GLOBAL LTD. Announces Altitude Travel Partnership with Zephalto for Stratospheric Tourism in Three Southeast Asian Markets",
+    "url": "https://www.globenewswire.com/news-release/2026/12/21/3424958/0/en/webuy-global-ltd-announces-altitude-travel-partnership-with-zephalto-for-stratospheric-tourism-in-three-southeast-asian-markets.html",
+    "source": "뉴스",
+    "time": "2026-12-21T10:46:00Z",
+    "last_close": 0.485,
+    "last_change": -3.9,
+    "volume": 11392579,
+    "warn": false
+   },
+   {
     "ticker": "RZLV",
     "category": "뉴스 재료",
     "title": "Rezolve Ai Sets Out Five-Point Plan for Profitable Growth in 2027",
@@ -3481,18 +3493,6 @@
     "warn": false
    },
    {
-    "ticker": "NOV",
-    "category": "뉴스 재료",
-    "title": "NOV Announces Key Leadership Changes",
-    "url": "https://www.globenewswire.com/news-release/2026/12/21/3425700/0/en/nov-announces-key-leadership-changes.html",
-    "source": "뉴스",
-    "time": "2026-12-21T22:30:00Z",
-    "last_close": 17.48,
-    "last_change": 0.7,
-    "volume": 7788557,
-    "warn": false
-   },
-   {
     "ticker": "HCAI",
     "category": "주의",
     "title": "Huachen AI Parking Management Technology Holding Co., Ltd Announces Closing of US$4.0 Million Public Offering",
@@ -3514,6 +3514,18 @@
     "last_close": 0.1501,
     "last_change": -24.9,
     "volume": 1077272,
+    "warn": true
+   },
+   {
+    "ticker": "SXTP",
+    "category": "주의",
+    "title": "60 Degrees Pharmaceuticals Announces Pricing of Up to $3.6 Million Public Offering",
+    "url": "https://www.globenewswire.com/news-release/2026/12/22/3425718/0/en/60-degrees-pharmaceuticals-announces-pricing-of-up-to-3-6-million-public-offering.html",
+    "source": "뉴스",
+    "time": "2026-12-22T01:00:00Z",
+    "last_close": 1.23,
+    "last_change": -24.1,
+    "volume": 404415,
     "warn": true
    },
    {
@@ -4786,6 +4798,133 @@
     "max": 20.8,
     "close": -2.7,
     "volume": 341783
+   }
+  },
+  "2026-12-21": {
+   "FCEL": {
+    "max": 3.6,
+    "close": -2.4,
+    "volume": 8099074
+   },
+   "TLRY": {
+    "max": 4.0,
+    "close": -3.2,
+    "volume": 5508065
+   },
+   "SEGG": {
+    "max": 11.1,
+    "close": -1.1,
+    "volume": 541881
+   },
+   "YB": {
+    "max": 0.0,
+    "close": -2.6,
+    "volume": 102453
+   },
+   "MIRA": {
+    "max": 11.6,
+    "close": 11.6,
+    "volume": 3264450
+   },
+   "JUNS": {
+    "max": -25.9,
+    "close": -32.8,
+    "volume": 8262160
+   },
+   "NOK": {
+    "max": 1.0,
+    "close": 0.2,
+    "volume": 42267510
+   },
+   "LAES": {
+    "max": 4.3,
+    "close": -9.5,
+    "volume": 45181840
+   },
+   "JBLU": {
+    "max": 2.6,
+    "close": 0.0,
+    "volume": 14507450
+   },
+   "RIME": {
+    "max": 1.8,
+    "close": -2.0,
+    "volume": 693491
+   },
+   "DKNG": {
+    "max": 3.6,
+    "close": 2.1,
+    "volume": 10341397
+   },
+   "XRX": {
+    "max": 46.7,
+    "close": 42.7,
+    "volume": 37820711
+   },
+   "ERIC": {
+    "max": 2.1,
+    "close": 1.9,
+    "volume": 8216418
+   },
+   "IOVA": {
+    "max": 3.9,
+    "close": 2.3,
+    "volume": 7140722
+   },
+   "BDRX": {
+    "max": 13.2,
+    "close": 2.6,
+    "volume": 3465155
+   },
+   "CMPS": {
+    "max": 2.7,
+    "close": -0.5,
+    "volume": 4198251
+   },
+   "KVYO": {
+    "max": 2.9,
+    "close": 2.4,
+    "volume": 4230804
+   },
+   "MEI": {
+    "max": 1.0,
+    "close": -7.1,
+    "volume": 990745
+   },
+   "SER": {
+    "max": -3.1,
+    "close": -5.1,
+    "volume": 612385
+   },
+   "PRLD": {
+    "max": 5.2,
+    "close": 1.9,
+    "volume": 723260
+   },
+   "FLD": {
+    "max": 59.6,
+    "close": 15.5,
+    "volume": 115682920
+   },
+   "BOLD": {
+    "max": -75.8,
+    "close": -83.8,
+    "volume": 1470004
+   },
+   "PWCM": {
+    "max": 21.3,
+    "close": 21.3,
+    "volume": 97403
+   },
+   "HEPS": {
+    "max": -29.9,
+    "close": -31.5,
+    "volume": 8378593
+   },
+   "THH": {
+    "max": 27.3,
+    "close": 12.8,
+    "volume": 44337
    }
   }
  }
