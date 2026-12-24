@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T18:04-05:00",
+ "updated": "2026-12-23T21:50-05:00",
  "candidates": {
   "2026-12-07": [
    {
@@ -3869,6 +3869,18 @@
     "warn": false
    },
    {
+    "ticker": "DDC",
+    "category": "뉴스 재료",
+    "title": "DDC Enterprise Limited Approves a Tender Offer at an Approximately 84% Premium to the Market Price and Will Reopen Its Share Repurchase Program After the Tender Offer",
+    "url": "https://www.globenewswire.com/news-release/2026/12/23/3426781/0/en/ddc-enterprise-limited-approves-a-tender-offer-at-an-approximately-84-premium-to-the-market-price-and-will-reopen-its-share-repurchase-program-after-the-tender-offer.html",
+    "source": "뉴스",
+    "time": "2026-12-23T14:00:00Z",
+    "last_close": 0.8874,
+    "last_change": -16.7,
+    "volume": 57142352,
+    "warn": false
+   },
+   {
     "ticker": "WULF",
     "category": "뉴스 재료",
     "title": "Anthropic Agreed to Help Pay Interest on TeraWulf's Bond. It's a Major Bullish Sign for the AI Data Center Trade.",
@@ -4025,27 +4037,15 @@
     "warn": false
    },
    {
-    "ticker": "MDXG",
+    "ticker": "PRZO",
     "category": "뉴스 재료",
-    "title": "MIMEDX and Sanara MedTech Announce Termination of FTC Waiting Period in Connection with MIMEDX’s Proposed Acquisition of Sanara MedTech",
-    "url": "https://www.globenewswire.com/news-release/2026/12/22/3426524/0/en/mimedx-and-sanara-medtech-announce-termination-of-ftc-waiting-period-in-connection-with-mimedx-s-proposed-acquisition-of-sanara-medtech.html",
+    "title": "ParaZero Receives First German Order for DefendAir from a Federal German State Homeland Security Agency",
+    "url": "https://www.globenewswire.com/news-release/2026/12/23/3426694/0/en/parazero-receives-first-german-order-for-defendair-from-a-federal-german-state-homeland-security-agency.html",
     "source": "뉴스",
-    "time": "2026-12-22T23:00:00Z",
-    "last_close": 2.92,
-    "last_change": -4.6,
-    "volume": 1286342,
-    "warn": false
-   },
-   {
-    "ticker": "AVXL",
-    "category": "뉴스 재료",
-    "title": "Anavex Life Sciences to Report Fiscal Fourth Quarter and Full Year 2026 Results and Host Conference Call on Tuesday, December 29, 2026",
-    "url": "https://www.globenewswire.com/news-release/2026/12/22/3426430/29248/en/anavex-life-sciences-to-report-fiscal-fourth-quarter-and-full-year-2026-results-and-host-conference-call-on-tuesday-december-29-2026.html",
-    "source": "뉴스",
-    "time": "2026-12-22T21:00:00Z",
-    "last_close": 0.6203,
-    "last_change": 8.8,
-    "volume": 1222690,
+    "time": "2026-12-23T12:37:00Z",
+    "last_close": 2.7,
+    "last_change": 14.4,
+    "volume": 1459219,
     "warn": false
    },
    {
@@ -5579,6 +5579,118 @@
     "max": 13.1,
     "close": 12.1,
     "volume": 17408
+   }
+  },
+  "2026-12-23": {
+   "BIOA": {
+    "max": 5.9,
+    "close": -0.4,
+    "volume": 2959412
+   },
+   "NTHI": {
+    "max": 14.3,
+    "close": -4.7,
+    "volume": 647047
+   },
+   "ADRX": {
+    "max": 4.2,
+    "close": 0.5,
+    "volume": 821584
+   },
+   "PENN": {
+    "max": 1.5,
+    "close": 0.9,
+    "volume": 3077872
+   },
+   "IHT": {
+    "max": 2.5,
+    "close": 0.8,
+    "volume": 4267
+   },
+   "TE": {
+    "max": 7.6,
+    "close": -1.8,
+    "volume": 157193633
+   },
+   "PLUG": {
+    "max": 1.8,
+    "close": 1.8,
+    "volume": 48561161
+   },
+   "WULF": {
+    "max": 6.0,
+    "close": 5.6,
+    "volume": 40756055
+   },
+   "HCAI": {
+    "max": -22.1,
+    "close": -24.9,
+    "volume": 127411298
+   },
+   "XE": {
+    "max": 4.8,
+    "close": 1.7,
+    "volume": 8024872
+   },
+   "QBTS": {
+    "max": 0.9,
+    "close": -4.4,
+    "volume": 13322938
+   },
+   "RCAT": {
+    "max": 5.3,
+    "close": -4.6,
+    "volume": 6413227
+   },
+   "CARS": {
+    "max": 0.5,
+    "close": 0.4,
+    "volume": 1371924
+   },
+   "WBUY": {
+    "max": 2.1,
+    "close": 0.5,
+    "volume": 112537
+   },
+   "BTDR": {
+    "max": 6.7,
+    "close": 6.2,
+    "volume": 9455435
+   },
+   "FMC": {
+    "max": 0.7,
+    "close": -1.5,
+    "volume": 6138643
+   },
+   "HIMS": {
+    "max": 2.0,
+    "close": 1.8,
+    "volume": 8924021
+   },
+   "FRVO": {
+    "max": 7.0,
+    "close": 5.4,
+    "volume": 6017774
+   },
+   "KGC": {
+    "max": 1.8,
+    "close": 1.3,
+    "volume": 4467932
+   },
+   "PACB": {
+    "max": 5.0,
+    "close": 3.1,
+    "volume": 9154569
+   },
+   "SXTP": {
+    "max": 7.8,
+    "close": -3.1,
+    "volume": 209788
+   },
+   "GLSI": {
+    "max": 11.3,
+    "close": 5.7,
+    "volume": 248268
    }
   }
  }
