@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T21:50-05:00",
+ "updated": "2026-12-25T17:59-05:00",
  "candidates": {
   "2026-12-07": [
    {
@@ -4348,6 +4348,212 @@
     "last_close": 4.376,
     "last_change": 5.4,
     "volume": 15684,
+    "warn": true
+   }
+  ],
+  "2026-12-28": [
+   {
+    "ticker": "CMPS",
+    "category": "임상·FDA",
+    "title": "Compass Pathways' COMP360 NDA Wins FDA Acceptance for Priority Review",
+    "url": "https://www.zacks.com/stock/news/3050139/compass-pathways-comp360-nda-wins-fda-acceptance-for-priority-review?cid=CS-ZC-FT-analyst_blog|company_news_medical_sector-3050139",
+    "source": "뉴스",
+    "time": "2026-12-24T11:43:00Z",
+    "last_close": 11.51,
+    "last_change": 3.0,
+    "volume": 2379194,
+    "warn": false
+   },
+   {
+    "ticker": "DNN",
+    "category": "뉴스 재료",
+    "title": "Greenridge Exploration Closes Flow-Through Financing",
+    "url": "https://www.globenewswire.com/news-release/2026/12/24/3427350/0/en/greenridge-exploration-closes-flow-through-financing.html",
+    "source": "뉴스",
+    "time": "2026-12-24T21:05:00Z",
+    "last_close": 2.05,
+    "last_change": 1.5,
+    "volume": 13614411,
+    "warn": false
+   },
+   {
+    "ticker": "UEC",
+    "category": "뉴스 재료",
+    "title": "Greenridge Exploration Closes Flow-Through Financing",
+    "url": "https://www.globenewswire.com/news-release/2026/12/24/3427350/0/en/greenridge-exploration-closes-flow-through-financing.html",
+    "source": "뉴스",
+    "time": "2026-12-24T21:05:00Z",
+    "last_close": 5.95,
+    "last_change": 4.4,
+    "volume": 7224908,
+    "warn": false
+   },
+   {
+    "ticker": "DKNG",
+    "category": "뉴스 재료",
+    "title": "SK hynix Inc. Investor News: If You Have Suffered Losses in SK hynix Inc. (NASDAQ: SKHY), You Are Encouraged to Contact The Rosen Law Firm About Your Rights",
+    "url": "https://www.globenewswire.com/news-release/2026/12/25/3427431/673/en/sk-hynix-inc-investor-news-if-you-have-suffered-losses-in-sk-hynix-inc-nasdaq-skhy-you-are-encouraged-to-contact-the-rosen-law-firm-about-your-rights.html",
+    "source": "뉴스",
+    "time": "2026-12-25T19:21:00Z",
+    "last_close": 17.7,
+    "last_change": 2.8,
+    "volume": 5580677,
+    "warn": false
+   },
+   {
+    "ticker": "NXE",
+    "category": "뉴스 재료",
+    "title": "Greenridge Exploration Closes Flow-Through Financing",
+    "url": "https://www.globenewswire.com/news-release/2026/12/24/3427350/0/en/greenridge-exploration-closes-flow-through-financing.html",
+    "source": "뉴스",
+    "time": "2026-12-24T21:05:00Z",
+    "last_close": 7.41,
+    "last_change": -0.1,
+    "volume": 2490200,
+    "warn": false
+   },
+   {
+    "ticker": "XP",
+    "category": "뉴스 재료",
+    "title": "Nasdaq Announces Mid-Month Open Short Interest Positions in Nasdaq Stocks as of Settlement Date December 15, 2026",
+    "url": "https://www.globenewswire.com/news-release/2026/12/24/3427340/6948/en/nasdaq-announces-mid-month-open-short-interest-positions-in-nasdaq-stocks-as-of-settlement-date-december-15-2026.html",
+    "source": "뉴스",
+    "time": "2026-12-24T19:22:00Z",
+    "last_close": 16.78,
+    "last_change": 1.0,
+    "volume": 1586469,
+    "warn": false
+   },
+   {
+    "ticker": "LKQ",
+    "category": "뉴스 재료",
+    "title": "DraftKings Inc. Investor News: If You Have Suffered Losses in DraftKings Inc. (NASDAQ: DKNG), You Are Encouraged to Contact The Rosen Law Firm About Your Rights",
+    "url": "https://www.globenewswire.com/news-release/2026/12/25/3427430/673/en/draftkings-inc-investor-news-if-you-have-suffered-losses-in-draftkings-inc-nasdaq-dkng-you-are-encouraged-to-contact-the-rosen-law-firm-about-your-rights.html",
+    "source": "뉴스",
+    "time": "2026-12-25T18:43:00Z",
+    "last_close": 19.26,
+    "last_change": 1.3,
+    "volume": 1564871,
+    "warn": false
+   },
+   {
+    "ticker": "ALHC",
+    "category": "뉴스 재료",
+    "title": "SYK INVESTOR ALERT: Hagens Berman Urges Stryker Corporation (NYSE: SYK) Investors with Substantial Losses to Contact Firm Ahead of Feb. 22, 2027 Lead Plaintiff Deadline",
+    "url": "https://www.globenewswire.com/news-release/2026/12/24/3427336/32716/en/syk-investor-alert-hagens-berman-urges-stryker-corporation-nyse-syk-investors-with-substantial-losses-to-contact-firm-ahead-of-feb-22-2027-lead-plaintiff-deadline.html",
+    "source": "뉴스",
+    "time": "2026-12-24T18:33:00Z",
+    "last_close": 7.07,
+    "last_change": 0.1,
+    "volume": 1258697,
+    "warn": false
+   },
+   {
+    "ticker": "CLVT",
+    "category": "뉴스 재료",
+    "title": "BGI Scientists Shine Brightly in 2026 Highly Cited Researchers List",
+    "url": "https://www.globenewswire.com/news-release/2026/12/25/3427373/0/en/bgi-scientists-shine-brightly-in-2026-highly-cited-researchers-list.html",
+    "source": "뉴스",
+    "time": "2026-12-25T03:10:00Z",
+    "last_close": 2.13,
+    "last_change": 2.9,
+    "volume": 1130455,
+    "warn": false
+   },
+   {
+    "ticker": "PLTK",
+    "category": "뉴스 재료",
+    "title": "End of Day Message",
+    "url": "https://www.globenewswire.com/news-release/2026/12/25/3427428/0/en/end-of-day-message.html",
+    "source": "뉴스",
+    "time": "2026-12-25T18:35:00Z",
+    "last_close": 1.94,
+    "last_change": 0.5,
+    "volume": 553076,
+    "warn": false
+   },
+   {
+    "ticker": "LIS",
+    "category": "뉴스 재료",
+    "title": "LIS Technologies Inc. Receives Exemption Grant from the U.S. Nuclear Regulatory Commission for Early Environmental Report Submission for Its U.S.-Origin Laser Enrichment Technology",
+    "url": "https://www.globenewswire.com/news-release/2026/12/24/3427292/0/en/lis-technologies-inc-receives-exemption-grant-from-the-u-s-nuclear-regulatory-commission-for-early-environmental-report-submission-for-its-u-s-origin-laser-enrichment-technology-li.html",
+    "source": "뉴스",
+    "time": "2026-12-24T14:00:00Z",
+    "last_close": 9.825,
+    "last_change": 22.2,
+    "volume": 444199,
+    "warn": false
+   },
+   {
+    "ticker": "QUCY",
+    "category": "뉴스 재료",
+    "title": "Excite Emerges From Stealth With a Bold Vision to Redefine AI and Quantum Technology",
+    "url": "https://www.globenewswire.com/news-release/2026/12/24/3427341/0/en/excite-emerges-from-stealth-with-a-bold-vision-to-redefine-ai-and-quantum-technology.html",
+    "source": "뉴스",
+    "time": "2026-12-24T19:36:00Z",
+    "last_close": 0.695,
+    "last_change": 3.9,
+    "volume": 330923,
+    "warn": false
+   },
+   {
+    "ticker": "TLSA",
+    "category": "뉴스 재료",
+    "title": "Tiziana Life Sciences Announces Acquisition of Shares by Executive Chairman and Founder",
+    "url": "https://www.globenewswire.com/news-release/2026/12/24/3427291/0/en/tiziana-life-sciences-announces-acquisition-of-shares-by-executive-chairman-and-founder.html",
+    "source": "뉴스",
+    "time": "2026-12-24T14:00:00Z",
+    "last_close": 0.721,
+    "last_change": -0.6,
+    "volume": 185257,
+    "warn": false
+   },
+   {
+    "ticker": "COOT",
+    "category": "뉴스 재료",
+    "title": "Australian Oilseeds Holdings Limited Announces Plans to Adopt OpenAI Codex and Anthropic’s Claude Code",
+    "url": "https://www.globenewswire.com/news-release/2026/12/24/3427252/0/en/australian-oilseeds-holdings-limited-announces-plans-to-adopt-openai-codex-and-anthropic-s-claude-code.html",
+    "source": "뉴스",
+    "time": "2026-12-24T11:55:00Z",
+    "last_close": 1.04,
+    "last_change": 2.0,
+    "volume": 177677,
+    "warn": false
+   },
+   {
+    "ticker": "PULM",
+    "category": "뉴스 재료",
+    "title": "Eos SENOLYTIX Completes Merger with Pulmatrix and Receives Nasdaq Initial Listing Approval",
+    "url": "https://www.globenewswire.com/news-release/2026/12/24/3427334/0/en/eos-senolytix-completes-merger-with-pulmatrix-and-receives-nasdaq-initial-listing-approval.html",
+    "source": "뉴스",
+    "time": "2026-12-24T18:30:00Z",
+    "last_close": 1.378,
+    "last_change": -3.6,
+    "volume": 85082,
+    "warn": false
+   },
+   {
+    "ticker": "INLF",
+    "category": "뉴스 재료",
+    "title": "Inlif Announces Update to Its Investor Relations Website",
+    "url": "https://www.globenewswire.com/news-release/2026/12/24/3427297/0/en/inlif-announces-update-to-its-investor-relations-website.html",
+    "source": "뉴스",
+    "time": "2026-12-24T14:30:00Z",
+    "last_close": 1.29,
+    "last_change": 0.0,
+    "volume": 43250,
+    "warn": false
+   },
+   {
+    "ticker": "SEGG",
+    "category": "주의",
+    "title": "SEGG Media Announces 1-for-6 Reverse Stock Split Effective December 29",
+    "url": "https://www.globenewswire.com/news-release/2026/12/24/3427317/0/en/segg-media-announces-1-for-6-reverse-stock-split-effective-december-29.html",
+    "source": "뉴스",
+    "time": "2026-12-24T16:55:00Z",
+    "last_close": 0.345,
+    "last_change": -19.5,
+    "volume": 373198,
     "warn": true
    }
   ]
