@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T21:37-05:00",
+ "updated": "2026-12-28T18:06-05:00",
  "config": {
   "price_min": 0.01,
   "price_max": 20.0,
@@ -6038,6 +6038,10 @@
    "rvol_days_available": 47,
    "rabbit_avg": 2.7,
    "bad": true
+  },
+  {
+   "date": "2026-12-25",
+   "status": "holiday"
   }
  ]
 }
