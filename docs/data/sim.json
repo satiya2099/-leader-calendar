@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T18:07-05:00",
+ "updated": "2026-12-28T23:01-05:00",
  "candidates": {
   "2026-12-07": [
    {
@@ -4619,6 +4619,18 @@
     "warn": false
    },
    {
+    "ticker": "PURR",
+    "category": "뉴스 재료",
+    "title": "Web3 Prop Firm AlphaGem Launches to Rebuild Trader Trust With Transparent Rules and Real-Time Risk Monitoring",
+    "url": "https://www.globenewswire.com/news-release/2026/12/29/3427890/0/en/web3-prop-firm-alphagem-launches-to-rebuild-trader-trust-with-transparent-rules-and-real-time-risk-monitoring.html",
+    "source": "뉴스",
+    "time": "2026-12-29T00:30:00Z",
+    "last_close": 8.16,
+    "last_change": -1.2,
+    "volume": 5711999,
+    "warn": false
+   },
+   {
     "ticker": "DKNG",
     "category": "뉴스 재료",
     "title": "SK hynix Inc. Investor News: If You Have Suffered Losses in SK hynix Inc. (NASDAQ: SKHY), You Are Encouraged to Contact The Rosen Law Firm About Your Rights",
@@ -4691,6 +4703,30 @@
     "warn": false
    },
    {
+    "ticker": "NRXP",
+    "category": "뉴스 재료",
+    "title": "NRx Pharmaceuticals Announces Cooperative Research and Development Agreement to Advance Rapid Depression Trial for Active-Duty Military",
+    "url": "https://www.globenewswire.com/news-release/2026/12/28/3427655/0/en/nrx-pharmaceuticals-announces-cooperative-research-and-development-agreement-to-advance-rapid-depression-trial-for-active-duty-military.html",
+    "source": "뉴스",
+    "time": "2026-12-28T12:00:00Z",
+    "last_close": 2.56,
+    "last_change": 0.0,
+    "volume": 760205,
+    "warn": false
+   },
+   {
+    "ticker": "SLBT",
+    "category": "뉴스 재료",
+    "title": "SL Science Holding Limited Announces Effective Date of Share Consolidation and Dual-Class Share Structure",
+    "url": "https://www.globenewswire.com/news-release/2026/12/28/3427686/0/en/sl-science-holding-limited-announces-effective-date-of-share-consolidation-and-dual-class-share-structure.html",
+    "source": "뉴스",
+    "time": "2026-12-28T13:00:00Z",
+    "last_close": 0.1893,
+    "last_change": -9.9,
+    "volume": 596991,
+    "warn": false
+   },
+   {
     "ticker": "PLTK",
     "category": "뉴스 재료",
     "title": "End of Day Message",
@@ -4700,6 +4736,18 @@
     "last_close": 1.94,
     "last_change": 0.5,
     "volume": 553076,
+    "warn": false
+   },
+   {
+    "ticker": "PBM",
+    "category": "뉴스 재료",
+    "title": "Psyence BioMed Signs Definitive Agreement Securing U.S. Ibogaine License, Supply and Distribution Rights",
+    "url": "https://www.globenewswire.com/news-release/2026/12/28/3427657/0/en/psyence-biomed-signs-definitive-agreement-securing-u-s-ibogaine-license-supply-and-distribution-rights.html",
+    "source": "뉴스",
+    "time": "2026-12-28T12:00:00Z",
+    "last_close": 2,
+    "last_change": -13.6,
+    "volume": 546212,
     "warn": false
    },
    {
@@ -4724,54 +4772,6 @@
     "last_close": 14.78,
     "last_change": 2.3,
     "volume": 353613,
-    "warn": false
-   },
-   {
-    "ticker": "TNXP",
-    "category": "뉴스 재료",
-    "title": "Tonix Pharmaceuticals Announces Another Major Payer Coverage Agreement with a Leading Pharmacy Benefit Manager (PBM) for TONMYA®",
-    "url": "https://www.globenewswire.com/news-release/2026/12/28/3427652/28908/en/tonix-pharmaceuticals-announces-another-major-payer-coverage-agreement-with-a-leading-pharmacy-benefit-manager-pbm-for-tonmya.html",
-    "source": "뉴스",
-    "time": "2026-12-28T12:00:00Z",
-    "last_close": 2.58,
-    "last_change": 0.4,
-    "volume": 328230,
-    "warn": false
-   },
-   {
-    "ticker": "OSS",
-    "category": "뉴스 재료",
-    "title": "One Stop Systems Receives $2.8 Million Order for Next-Generation Expansion Systems from Tier 1 Global Computing Platform Provider",
-    "url": "https://www.globenewswire.com/news-release/2026/12/28/3427685/0/en/one-stop-systems-receives-2-8-million-order-for-next-generation-expansion-systems-from-tier-1-global-computing-platform-provider.html",
-    "source": "뉴스",
-    "time": "2026-12-28T13:00:00Z",
-    "last_close": 6.03,
-    "last_change": -0.3,
-    "volume": 298913,
-    "warn": false
-   },
-   {
-    "ticker": "ZEO",
-    "category": "뉴스 재료",
-    "title": "Zeo Energy Sees Expanded Market Opportunity as Federal Reforms Could Unlock 167 GW of Additional U.S. Solar Capacity",
-    "url": "https://www.globenewswire.com/news-release/2026/12/28/3427717/0/en/zeo-energy-sees-expanded-market-opportunity-as-federal-reforms-could-unlock-167-gw-of-additional-u-s-solar-capacity.html",
-    "source": "뉴스",
-    "time": "2026-12-28T14:00:00Z",
-    "last_close": 0.2122,
-    "last_change": -1.9,
-    "volume": 260661,
-    "warn": false
-   },
-   {
-    "ticker": "EVRL",
-    "category": "뉴스 재료",
-    "title": "Everli Joins Anthropic’s Claude Partner Network to Bring AI to Grocery Retailers",
-    "url": "https://www.globenewswire.com/news-release/2026/12/28/3427678/0/en/everli-joins-anthropic-s-claude-partner-network-to-bring-ai-to-grocery-retailers.html",
-    "source": "뉴스",
-    "time": "2026-12-28T13:00:00Z",
-    "last_close": 0.3442,
-    "last_change": -0.2,
-    "volume": 230009,
     "warn": false
    },
    {
@@ -6542,6 +6542,8 @@
     "close": -4.1,
     "volume": 1604
    }
-  }
+  },
+  "2026-12-25": {},
+  "2026-12-28": {}
  }
 }
