@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T17:59-05:00",
+ "updated": "2026-12-29T21:49-05:00",
  "candidates": {
   "2026-12-07": [
    {
@@ -5017,6 +5017,18 @@
     "warn": false
    },
    {
+    "ticker": "SAGT",
+    "category": "뉴스 재료",
+    "title": "Sagtec Global Limited CEO and Founder Commits US$5.775 Million Investment at US$1.50 Per Share, Above Prevailing Market Price",
+    "url": "https://www.globenewswire.com/news-release/2026/12/29/3427992/0/en/sagtec-global-limited-ceo-and-founder-commits-us-5-775-million-investment-at-us-1-50-per-share-above-prevailing-market-price.html",
+    "source": "뉴스",
+    "time": "2026-12-29T13:00:00Z",
+    "last_close": 1.045,
+    "last_change": 4.5,
+    "volume": 6618556,
+    "warn": false
+   },
+   {
     "ticker": "PURR",
     "category": "뉴스 재료",
     "title": "Web3 Prop Firm AlphaGem Launches to Rebuild Trader Trust With Transparent Rules and Real-Time Risk Monitoring",
@@ -5026,6 +5038,18 @@
     "last_close": 8.16,
     "last_change": -1.2,
     "volume": 5711999,
+    "warn": false
+   },
+   {
+    "ticker": "QNME",
+    "category": "뉴스 재료",
+    "title": "Quanome Advances Plans for Scalable Multi-Site Data Center Access in Florida and Massachusetts to Support Over $300 Million in Contracted and Proposed AI Computing Demand",
+    "url": "https://www.globenewswire.com/news-release/2026/12/29/3428173/0/en/quanome-advances-plans-for-scalable-multi-site-data-center-access-in-florida-and-massachusetts-to-support-over-300-million-in-contracted-and-proposed-ai-computing-demand.html",
+    "source": "뉴스",
+    "time": "2026-12-29T18:00:00Z",
+    "last_close": 2.19,
+    "last_change": -16.7,
+    "volume": 3140254,
     "warn": false
    },
    {
@@ -5074,30 +5098,6 @@
     "last_close": 3.34,
     "last_change": -0.6,
     "volume": 1483704,
-    "warn": false
-   },
-   {
-    "ticker": "PLAB",
-    "category": "뉴스 재료",
-    "title": "Photronics Announces Additional $50 Million Capacity Under Share Repurchase Program",
-    "url": "https://www.globenewswire.com/news-release/2026/12/28/3427719/0/en/photronics-announces-additional-50-million-capacity-under-share-repurchase-program.html",
-    "source": "뉴스",
-    "time": "2026-12-28T14:00:00Z",
-    "last_close": 19.86,
-    "last_change": 4.4,
-    "volume": 1251910,
-    "warn": false
-   },
-   {
-    "ticker": "OSS",
-    "category": "뉴스 재료",
-    "title": "One Stop Systems Receives $2.8 Million Order for Next-Generation Expansion Systems from Tier 1 Global Computing Platform Provider",
-    "url": "https://www.globenewswire.com/news-release/2026/12/28/3427685/0/en/one-stop-systems-receives-2-8-million-order-for-next-generation-expansion-systems-from-tier-1-global-computing-platform-provider.html",
-    "source": "뉴스",
-    "time": "2026-12-28T13:00:00Z",
-    "last_close": 6.22,
-    "last_change": 3.5,
-    "volume": 966596,
     "warn": false
    },
    {
@@ -6870,6 +6870,118 @@
    }
   },
   "2026-12-25": {},
-  "2026-12-28": {}
+  "2026-12-28": {},
+  "2026-12-29": {
+   "RFL": {
+    "max": 45.3,
+    "close": 35.0,
+    "volume": 2643226
+   },
+   "NSPR": {
+    "max": 8.0,
+    "close": -4.1,
+    "volume": 2102353
+   },
+   "LAW": {
+    "max": 4.9,
+    "close": 4.7,
+    "volume": 291386
+   },
+   "LAES": {
+    "max": 7.3,
+    "close": -5.5,
+    "volume": 40390153
+   },
+   "HL": {
+    "max": 0.0,
+    "close": -2.4,
+    "volume": 20012534
+   },
+   "PURR": {
+    "max": 1.1,
+    "close": -8.5,
+    "volume": 14798984
+   },
+   "DKNG": {
+    "max": 0.2,
+    "close": -0.2,
+    "volume": 6214184
+   },
+   "OPTT": {
+    "max": 1.4,
+    "close": -5.4,
+    "volume": 2588175
+   },
+   "MDXG": {
+    "max": 9.9,
+    "close": 1.8,
+    "volume": 3051604
+   },
+   "LKQ": {
+    "max": 0.4,
+    "close": 0.3,
+    "volume": 1897157
+   },
+   "ALHC": {
+    "max": 1.2,
+    "close": 0.3,
+    "volume": 2177703
+   },
+   "HOS": {
+    "max": 1.2,
+    "close": -0.2,
+    "volume": 1825918
+   },
+   "NRXP": {
+    "max": 5.5,
+    "close": -3.5,
+    "volume": 486724
+   },
+   "SLBT": {
+    "max": 1.8,
+    "close": -15.5,
+    "volume": 27611
+   },
+   "PLTK": {
+    "max": 5.4,
+    "close": 4.9,
+    "volume": 1080792
+   },
+   "PBM": {
+    "max": -0.5,
+    "close": -8.0,
+    "volume": 66823
+   },
+   "PLAB": {
+    "max": 0.1,
+    "close": -0.7,
+    "volume": 1033889
+   },
+   "JACK": {
+    "max": 3.2,
+    "close": 3.1,
+    "volume": 456074
+   },
+   "RETO": {
+    "max": 9.4,
+    "close": -3.2,
+    "volume": 29681459
+   },
+   "CHGG": {
+    "max": 4.3,
+    "close": -7.5,
+    "volume": 4322843
+   },
+   "RADX": {
+    "max": 10.1,
+    "close": -10.0,
+    "volume": 67537
+   },
+   "IPDN": {
+    "max": -2.5,
+    "close": -6.9,
+    "volume": 298773
+   }
+  }
  }
 }
