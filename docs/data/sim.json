@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T18:03-05:00",
+ "updated": "2026-12-30T21:49-05:00",
  "candidates": {
   "2026-12-07": [
    {
@@ -5271,6 +5271,18 @@
     "warn": false
    },
    {
+    "ticker": "OXBR",
+    "category": "뉴스 재료",
+    "title": "Oxbridge Announces US$1.1 Million Share Repurchase Program",
+    "url": "https://www.globenewswire.com/news-release/2026/12/30/3428494/0/en/oxbridge-announces-us-1-1-million-share-repurchase-program.html",
+    "source": "뉴스",
+    "time": "2026-12-30T13:00:00Z",
+    "last_close": 0.537,
+    "last_change": 5.2,
+    "volume": 19641262,
+    "warn": false
+   },
+   {
     "ticker": "XPEV",
     "category": "뉴스 재료",
     "title": "XPENG’s 100,000th Overseas Delivery of 2026 Sees a Returning Customer Take Home Norway’s First G9L",
@@ -5292,6 +5304,18 @@
     "last_close": 1.045,
     "last_change": 4.5,
     "volume": 6618556,
+    "warn": false
+   },
+   {
+    "ticker": "BZAI",
+    "category": "뉴스 재료",
+    "title": "Blaize Closes $2.3 Million Senior Secured Convertible Note Financing",
+    "url": "https://www.globenewswire.com/news-release/2026/12/31/3428704/0/en/blaize-closes-2-3-million-senior-secured-convertible-note-financing.html",
+    "source": "뉴스",
+    "time": "2026-12-31T00:00:00Z",
+    "last_close": 0.2216,
+    "last_change": 13.5,
+    "volume": 6408960,
     "warn": false
    },
    {
@@ -5379,51 +5403,27 @@
     "warn": false
    },
    {
-    "ticker": "IAG",
+    "ticker": "DFNS",
     "category": "뉴스 재료",
-    "title": "Major Gold to Commence Trading on the TSX Venture Exchange Under Symbol “MJOR”",
-    "url": "https://www.globenewswire.com/news-release/2026/12/29/3428168/0/en/major-gold-to-commence-trading-on-the-tsx-venture-exchange-under-symbol-mjor.html",
+    "title": "T3 Defense Delivers €1.0 Million in Power-Generation Systems for Integration into International Tactical Defense Program",
+    "url": "https://www.globenewswire.com/news-release/2026/12/30/3428530/0/en/t3-defense-delivers-1-0-million-in-power-generation-systems-for-integration-into-international-tactical-defense-program.html",
     "source": "뉴스",
-    "time": "2026-12-29T17:49:00Z",
-    "last_close": 16.75,
-    "last_change": -2.3,
-    "volume": 2842035,
+    "time": "2026-12-30T14:00:00Z",
+    "last_close": 0.6193,
+    "last_change": -3.2,
+    "volume": 2977102,
     "warn": false
    },
    {
-    "ticker": "ALHC",
+    "ticker": "FUN",
     "category": "뉴스 재료",
-    "title": "Shareholders who lost money in shares of Alignment Healthcare, Inc. (NASDAQ: ALHC) should contact Wolf Haldenstein",
-    "url": "https://www.globenewswire.com/news-release/2026/12/30/3428609/6819/en/shareholders-who-lost-money-in-shares-of-alignment-healthcare-inc-nasdaq-alhc-should-contact-wolf-haldenstein.html",
+    "title": "Six Flags Investor News: If You Have Suffered Losses in Six Flags Entertainment Corporation (NYSE: FUN), You Are Encouraged to Contact The Rosen Law Firm About Your Rights",
+    "url": "https://www.globenewswire.com/news-release/2026/12/30/3428677/673/en/six-flags-investor-news-if-you-have-suffered-losses-in-six-flags-entertainment-corporation-nyse-fun-you-are-encouraged-to-contact-the-rosen-law-firm-about-your-rights.html",
     "source": "뉴스",
-    "time": "2026-12-30T17:41:00Z",
-    "last_close": 6.97,
-    "last_change": -0.3,
-    "volume": 2177703,
-    "warn": false
-   },
-   {
-    "ticker": "OGG",
-    "category": "뉴스 재료",
-    "title": "Osisko Gold Announces Resumption of MSC Construction Activities at the Cariboo Gold Project",
-    "url": "https://www.globenewswire.com/news-release/2026/12/30/3428681/0/en/osisko-gold-announces-resumption-of-msc-construction-activities-at-the-cariboo-gold-project.html",
-    "source": "뉴스",
-    "time": "2026-12-30T22:00:00Z",
-    "last_close": 1.81,
-    "last_change": -1.1,
-    "volume": 1749680,
-    "warn": false
-   },
-   {
-    "ticker": "BTGO",
-    "category": "뉴스 재료",
-    "title": "Virtune passerar 2 miljarder SEK i nettoinflöden under 2026",
-    "url": "https://www.globenewswire.com/news-release/2026/12/30/3428382/0/sv/virtune-passerar-2-miljarder-sek-i-nettoinfl%C3%B6den-under-2026.html",
-    "source": "뉴스",
-    "time": "2026-12-30T08:13:00Z",
-    "last_close": 3.53,
-    "last_change": -2.8,
-    "volume": 1562126,
+    "time": "2026-12-30T21:49:00Z",
+    "last_close": 9.08,
+    "last_change": -3.4,
+    "volume": 2866934,
     "warn": false
    }
   ]
@@ -7259,6 +7259,143 @@
     "max": -2.5,
     "close": -6.9,
     "volume": 298773
+   }
+  },
+  "2026-12-30": {
+   "NSPR": {
+    "max": 2.4,
+    "close": -5.8,
+    "volume": 831308
+   },
+   "RFL": {
+    "max": -17.7,
+    "close": -19.0,
+    "volume": 2171771
+   },
+   "IVA": {
+    "max": 19.8,
+    "close": 10.0,
+    "volume": 6651270
+   },
+   "CADL": {
+    "max": 2.0,
+    "close": -1.2,
+    "volume": 1478920
+   },
+   "CDNL": {
+    "max": 0.3,
+    "close": -0.8,
+    "volume": 1001882
+   },
+   "QS": {
+    "max": 0.4,
+    "close": -2.3,
+    "volume": 14187646
+   },
+   "AVXL": {
+    "max": -11.9,
+    "close": -20.3,
+    "volume": 8986955
+   },
+   "LAW": {
+    "max": 1.6,
+    "close": -0.2,
+    "volume": 250767
+   },
+   "TE": {
+    "max": 0.9,
+    "close": -8.8,
+    "volume": 111829469
+   },
+   "EVRL": {
+    "max": 2.9,
+    "close": -2.9,
+    "volume": 2908551
+   },
+   "RIME": {
+    "max": -6.2,
+    "close": -10.0,
+    "volume": 30929232
+   },
+   "HL": {
+    "max": 0.5,
+    "close": -2.5,
+    "volume": 31405303
+   },
+   "ZEO": {
+    "max": 2.5,
+    "close": -3.9,
+    "volume": 756820
+   },
+   "XPEV": {
+    "max": 0.8,
+    "close": -1.7,
+    "volume": 7060832
+   },
+   "IQ": {
+    "max": 3.1,
+    "close": -1.9,
+    "volume": 6842970
+   },
+   "OPTT": {
+    "max": 2.0,
+    "close": 1.5,
+    "volume": 1373803
+   },
+   "SAGT": {
+    "max": -2.0,
+    "close": -13.3,
+    "volume": 260783
+   },
+   "PURR": {
+    "max": 5.2,
+    "close": 2.4,
+    "volume": 9887580
+   },
+   "QNME": {
+    "max": 1.4,
+    "close": 1.4,
+    "volume": 289214
+   },
+   "ERIC": {
+    "max": 0.3,
+    "close": 0.2,
+    "volume": 5390862
+   },
+   "HOS": {
+    "max": -0.3,
+    "close": -3.7,
+    "volume": 2351919
+   },
+   "IAG": {
+    "max": 0.8,
+    "close": -2.7,
+    "volume": 4615646
+   },
+   "MDXG": {
+    "max": 5.0,
+    "close": 2.1,
+    "volume": 2522055
+   },
+   "RETO": {
+    "max": 4.0,
+    "close": 3.1,
+    "volume": 20980067
+   },
+   "CHGG": {
+    "max": 3.0,
+    "close": -1.6,
+    "volume": 1889280
+   },
+   "IPDN": {
+    "max": -1.8,
+    "close": -11.8,
+    "volume": 111796
+   },
+   "RADX": {
+    "max": 22.3,
+    "close": -18.4,
+    "volume": 87812
    }
   }
  }
